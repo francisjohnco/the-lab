@@ -34,6 +34,13 @@ const robots = fs.existsSync(path.join(dist, 'robots.txt')) ? fs.readFileSync(pa
 const manifest = fs.existsSync(path.join(dist, 'site.json')) ? JSON.parse(fs.readFileSync(path.join(dist, 'site.json'), 'utf8')) : { pages: [] };
 const typeOf = new Map(manifest.pages.map((p) => [p.url, p]));
 const categoryUrls = new Set(manifest.pages.filter((p) => p.type === 'category').map((p) => p.url));
+// Optional homepage deviation (Williamsburg example): homepage H1 is the phrase people search,
+// and the primary category keyword lives on the named category hub instead.
+const homeH1 = manifest.homeH1 || '';
+const primaryHub = manifest.primaryHub || '';
+if (homeH1 && !primaryHub) fail('src/consts.ts', 'homeH1 is set, so primaryHub must name the category hub that carries the primary category keyword.');
+if (primaryHub && !categoryUrls.has(`/${primaryHub}/`)) fail('src/consts.ts', `primaryHub "${primaryHub}" is not a category page.`);
+if (homeH1) console.log(`  note  Homepage H1 deviation in use: "${homeH1}", primary category keyword on /${primaryHub}/.`);
 
 for (const { url, src } of pages) {
   const is404 = url === '/404';
@@ -41,8 +48,14 @@ for (const { url, src } of pages) {
   const noindex = /<meta name="robots" content="noindex"/.test(src);
   const h1s = [...src.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => decode(m[1]));
   if (h1s.length !== 1) fail(url, `has ${h1s.length} H1 tags. Every page needs exactly one.`);
-  if (url === '/' && h1s[0] !== primary) fail(url, `H1 is "${h1s[0]}" but must be the exact primary category "${primary}".`);
-  if (info.type === 'category' && h1s[0] === primary) fail(url, 'category page H1 repeats the primary category word for word. Use the reworded phrase.');
+  if (url === '/' && !homeH1 && h1s[0] !== primary) fail(url, `H1 is "${h1s[0]}" but must be the exact primary category "${primary}".`);
+  if (url === '/' && homeH1 && h1s[0] !== homeH1) fail(url, `H1 is "${h1s[0]}" but homeH1 in src/consts.ts says "${homeH1}".`);
+  if (info.type === 'category' && h1s[0] === primary && url !== `/${primaryHub}/`) fail(url, 'category page H1 repeats the primary category word for word. Use the reworded phrase.');
+
+  // Main menu: service categories and one Locations hub only (LAB quick tip). Never individual services, towns or landmarks.
+  const nav = (src.match(/<nav[\s\S]*?<\/nav>/) || [''])[0];
+  const navBad = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => !['/', '/locations/', '/#about', '/#contact'].includes(h) && !categoryUrls.has(h));
+  if (navBad.length) fail(url, `main menu links to ${[...new Set(navBad)].join(', ')}. The menu lists service categories and one Locations hub only.`);
 
   const title = decode((src.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
   if (!title) fail(url, 'has no title.');
@@ -76,6 +89,11 @@ for (const { url, src } of pages) {
     const own = '/' + info.category + '/';
     const bad = links.filter((h) => h !== '/' && !h.startsWith(own) && !['/privacy-policy/', '/terms/'].includes(h));
     if (bad.length) fail(url, `links outside its own category: ${[...new Set(bad)].join(', ')}. Same-category links only.`);
+  }
+
+  if (info.type === 'location') {
+    const bad = links.filter((h) => /^\/locations\/[^/]+\//.test(h) && h !== url);
+    if (bad.length) fail(url, `links to other location pages: ${[...new Set(bad)].join(', ')}. Location pages never link to each other (landmark pages inside the town are fine).`);
   }
 
   if (!is404 && ['home', 'category', 'service', 'location', 'blog'].includes(info.type)) {

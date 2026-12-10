@@ -18,7 +18,7 @@ const t = SITE.trustBar;
 ---
 <Base seoTitle={d.seoTitle} metaDescription={d.metaDescription} ogImage={d.ogImage} isHome type="home">
   <section class="hero band"><div class="wrap">
-    <h1>{SITE.primaryCategory}</h1>
+    <h1>{SITE.homeH1 || SITE.primaryCategory}</h1>
     <p class="lede">{SITE.positioning}</p>
     <div class="ctas"><a class="btn" href={`tel:${tel}`}>Call {SITE.phone}</a><a class="btn ghost" href="#contact">Request service</a></div>
     <p class="area">{SITE.serviceAreaLine}</p>

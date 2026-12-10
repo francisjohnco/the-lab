@@ -5,6 +5,11 @@ export const SITE = {
   url: 'https://example.com',
   businessName: 'Placeholder Business Name',
   primaryCategory: 'Home Services Contractor', // exact Google Business Profile wording
+  // Optional deviation (Williamsburg Kitchen & Bath example): when people search a different phrase than the
+  // primary category, put that phrase here as the homepage H1 and name the category hub that carries the
+  // primary category keyword instead. Leave both empty to use the standard rule (homepage H1 = primaryCategory).
+  homeH1: '',
+  primaryHub: '', // category id, e.g. 'kitchen-remodeling'
   positioning: 'One-sentence positioning statement placeholder.',
   phone: '(555) 555-0100',
   email: 'hello@example.com',

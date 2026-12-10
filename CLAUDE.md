@@ -19,10 +19,17 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
 ## Rules the build checks for you
 
 - Homepage H1 is the exact primary category. Category pages use the reworded phrase, never the exact one.
+  Allowed deviation (Williamsburg Kitchen & Bath): when people search a different phrase than the primary category,
+  set `homeH1` to that phrase and `primaryHub` to the category hub that carries the primary category keyword.
+  Example: homepage H1 "Kitchen & Bath Remodeler", primary category keyword "Kitchen Remodeling" on /kitchen-remodeling/.
+  Only use it when the research shows people search that phrase, and note why in BUILD-NOTES.md.
+- The main menu lists service categories only, plus one Locations hub. Never individual services, towns or landmarks.
 - One H1 per page. Titles under 60 characters and unique. Meta descriptions 150 to 160 characters and unique.
 - Canonical on every page, og:image on every page.
 - LocalBusiness JSON-LD on the homepage only.
-- The homepage links only to category pages. Category and service pages link only inside their own category.
+- The homepage links only to category pages. Category and service pages link only inside their own category (no links between silos).
+- Location pages never link to other location pages. They may link to landmark pages inside that town
+  (a Williamsburg location page can link to a William & Mary landmark page).
 - Exactly 5 FAQs on every page that has FAQs (Content Writer rule). No question repeats on the site.
 - The thank-you page is noindex, not linked, not in the sitemap.
 - robots.txt is three lines ending with the sitemap.
@@ -51,3 +58,11 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
 - `npm run images` convert photos in `public/images` to WebP
 - `npm run build` gate, build, check
 - `npm run check` check an existing build again
+
+## References
+
+- LAB template: https://lab.doublestack.net
+- LAB example built for real (H1 deviation, categories only in the menu, one Locations hub): https://williamsburgkitchenandbath.com
+- The LAB Checklist (Google Doc from DoubleStack) walks the whole process step by step.
+- Tech stack: Claude Code is the recommendation. WordPress, Webflow and Duda are fine. Wix tends to perform worse.
+  SAJMedia's WordPress clients get the same rules checked through SAJMedia Connect and the TownScore Live site tab.

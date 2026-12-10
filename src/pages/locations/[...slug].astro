@@ -1,0 +1,40 @@
+---
+// Builds only when entries exist in src/content/locations.
+// /locations/ is the one Locations hub (the only location link in the menu); each town gets /locations/town/.
+// LAB rule: location pages never link to other location pages. They may link to landmark pages inside that town.
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Img from '../../components/Img.astro';
+export async function getStaticPaths() {
+  const all = await getCollection('locations');
+  if (!all.length) return [];
+  return [{ params: { slug: undefined }, props: { hub: true, all } }, ...all.map((e) => ({ params: { slug: e.id }, props: { e } }))];
+}
+const { hub, all, e } = Astro.props;
+// The hub's words come from approved copy like every other page: src/content/pages/locations.md
+const hubEntry = hub ? await getEntry('pages', 'locations') : null;
+if (hub && !hubEntry) throw new Error('Location pages exist, so the Locations hub needs its approved copy in src/content/pages/locations.md (seoTitle, metaDescription, h1, body).');
+const HubBody = hubEntry ? (await render(hubEntry)).Content : null;
+const d = e?.data;
+const Content = e ? (await render(e)).Content : null;
+---
+{hub ? (
+  <Base seoTitle={hubEntry.data.seoTitle} metaDescription={hubEntry.data.metaDescription} noindex={hubEntry.data.noindex} type="locations">
+    <section class="section"><div class="wrap prose">
+      <h1>{hubEntry.data.h1}</h1>
+      {HubBody && <HubBody />}
+      <ul>{all.sort((a, b) => a.data.h1.localeCompare(b.data.h1)).map((l) => <li><a href={`/locations/${l.id}/`}>{l.data.h1}</a></li>)}</ul>
+    </div></section>
+  </Base>
+) : (
+  <Base seoTitle={d.seoTitle} metaDescription={d.metaDescription} ogImage={d.ogImage} noindex={d.noindex} type="location">
+    <section class="section"><div class="wrap prose">
+      <h1>{d.h1}</h1>
+      {d.intro && <p class="lede">{d.intro}</p>}
+      {d.image && <Img src={d.image} alt={d.alt || ''} eager />}
+      {Content && <Content />}
+    </div></section>
+    <Faq faqs={d.faqs} />
+  </Base>
+)}
