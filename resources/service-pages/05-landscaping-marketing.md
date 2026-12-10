@@ -1,4 +1,4 @@
-# Landscaping and Lawn Care Marketing in Sioux Falls, SD (DRAFT)
+# Landscaping and Lawn Care Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For lawn care and landscaping companies that want full routes in the neighborhoods they already drive. See what brings in customers, and stop paying for the ones across town.
 

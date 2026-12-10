@@ -1,4 +1,4 @@
-# Window and Siding Marketing in Sioux Falls, SD (DRAFT)
+# Window and Siding Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For window and siding contractors whose buyers take months to decide. Stay in front of them while they research, and see what's bringing them in.
 

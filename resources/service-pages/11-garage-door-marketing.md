@@ -1,4 +1,4 @@
-# Garage Door Marketing in Sioux Falls, SD (DRAFT)
+# Garage Door Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For local garage door companies competing with listings that aren't local at all. Look like the company you are, and see which calls your marketing brings in.
 

@@ -1,4 +1,4 @@
-# Cleaning Business Marketing in Sioux Falls, SD (DRAFT)
+# Cleaning Business Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For house cleaning companies that want first cleans to turn into weekly clients. See where your bookings come from, and stop paying for the ones that never come back.
 

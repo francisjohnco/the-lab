@@ -1,4 +1,4 @@
-# Business Citation Services in Sioux Falls, SD (DRAFT)
+# Business Citation Services in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses with old addresses and wrong phone numbers scattered across the web. Clean it up once, and stop losing calls to bad listings.
 

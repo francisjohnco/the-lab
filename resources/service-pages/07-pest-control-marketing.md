@@ -1,4 +1,4 @@
-# Pest Control Marketing in Sioux Falls, SD (DRAFT)
+# Pest Control Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For pest control companies that want one time calls to turn into service plans. See which calls come from where, and stop paying for the ones that never renew.
 

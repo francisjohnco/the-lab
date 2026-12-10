@@ -1,4 +1,4 @@
-# Contractor Website Design in Sioux Falls, SD (DRAFT)
+# Contractor Website Design in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses with a website that looks fine and brings in nothing you can measure. Get a site built around your Google profile, and see exactly what it brings in.
 

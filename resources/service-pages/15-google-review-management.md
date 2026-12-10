@@ -1,4 +1,4 @@
-# Google Review Management in Sioux Falls, SD (DRAFT)
+# Google Review Management in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses with happy customers and not enough reviews to show for it. Get reviews coming in after every job, and see what they bring in.
 

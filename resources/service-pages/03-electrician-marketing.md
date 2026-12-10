@@ -1,4 +1,4 @@
-# Electrician Marketing in Sioux Falls, SD (DRAFT)
+# Electrician Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For electricians who want more panel upgrades, EV chargers and generators, not just small repair calls. Find out what's working and what you can stop paying for.
 

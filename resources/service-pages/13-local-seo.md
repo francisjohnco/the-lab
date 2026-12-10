@@ -1,4 +1,4 @@
-# Local SEO in Sioux Falls, SD (DRAFT)
+# Local SEO in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses that do good work but don't show up when people nearby search. Find out what's holding your site back, and what you can stop paying for.
 

@@ -1,4 +1,4 @@
-# Website Hosting and Care in Sioux Falls, SD (DRAFT)
+# Website Hosting and Care in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses whose website was built once and then forgotten. Keep it working, keep it growing, and see what it brings in every month.
 

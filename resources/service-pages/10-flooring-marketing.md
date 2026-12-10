@@ -1,4 +1,4 @@
-# Flooring Marketing in Sioux Falls, SD (DRAFT)
+# Flooring Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For flooring stores and installers whose customers browse for weeks. Answer their questions first, and see which visits turn into booked estimates.
 

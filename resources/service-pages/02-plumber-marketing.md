@@ -1,4 +1,4 @@
-# Plumber Marketing in Sioux Falls, SD (DRAFT)
+# Plumber Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For plumbing companies that do good work and still lose the urgent call to whoever shows up first. See where your calls come from and what to stop paying for.
 

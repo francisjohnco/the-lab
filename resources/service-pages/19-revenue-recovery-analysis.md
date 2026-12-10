@@ -1,4 +1,4 @@
-# Revenue Recovery Analysis in Sioux Falls, SD (DRAFT)
+# Revenue Recovery Analysis in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service owners paying for marketing they can't see working. Find your biggest leak and what to stop paying for before you spend another dollar.
 

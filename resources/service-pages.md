@@ -1,10 +1,10 @@
-# SAJMedia service pages (DRAFT, written December 10, 2026 with LAB Writer)
+# SAJMedia service pages (APPROVED December 10, 2026, written with LAB Writer)
 
 Each page below starts with its H1 line. Headlines are H2, FAQ questions are H3. The single page files are in service-pages/.
 
 ---
 
-# HVAC Marketing in Sioux Falls, SD (DRAFT)
+# HVAC Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For heating and cooling companies tired of feast or famine. Find out what's bringing in your calls, and fill the slow months with work you don't have to buy twice.
 
@@ -89,7 +89,7 @@ Quality Score: 85/100
 
 ---
 
-# Plumber Marketing in Sioux Falls, SD (DRAFT)
+# Plumber Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For plumbing companies that do good work and still lose the urgent call to whoever shows up first. See where your calls come from and what to stop paying for.
 
@@ -172,7 +172,7 @@ Quality Score: 85/100
 
 ---
 
-# Electrician Marketing in Sioux Falls, SD (DRAFT)
+# Electrician Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For electricians who want more panel upgrades, EV chargers and generators, not just small repair calls. Find out what's working and what you can stop paying for.
 
@@ -257,7 +257,7 @@ Quality Score: 84/100
 
 ---
 
-# Roofing Marketing in Sioux Falls, SD (DRAFT)
+# Roofing Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For local roofers who lose storm season calls to crews that knock first and leave town after. Show homeowners you're the company that will still be here.
 
@@ -338,7 +338,7 @@ Quality Score: 86/100
 
 ---
 
-# Landscaping and Lawn Care Marketing in Sioux Falls, SD (DRAFT)
+# Landscaping and Lawn Care Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For lawn care and landscaping companies that want full routes in the neighborhoods they already drive. See what brings in customers, and stop paying for the ones across town.
 
@@ -417,7 +417,7 @@ Quality Score: 84/100
 
 ---
 
-# Cleaning Business Marketing in Sioux Falls, SD (DRAFT)
+# Cleaning Business Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For house cleaning companies that want first cleans to turn into weekly clients. See where your bookings come from, and stop paying for the ones that never come back.
 
@@ -498,7 +498,7 @@ Quality Score: 84/100
 
 ---
 
-# Pest Control Marketing in Sioux Falls, SD (DRAFT)
+# Pest Control Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For pest control companies that want one time calls to turn into service plans. See which calls come from where, and stop paying for the ones that never renew.
 
@@ -579,7 +579,7 @@ Quality Score: 84/100
 
 ---
 
-# Painting Contractor Marketing in Sioux Falls, SD (DRAFT)
+# Painting Contractor Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For painters who want a full calendar before the season starts. Show your real work, and see which jobs your marketing actually brings in.
 
@@ -658,7 +658,7 @@ Quality Score: 84/100
 
 ---
 
-# Window and Siding Marketing in Sioux Falls, SD (DRAFT)
+# Window and Siding Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For window and siding contractors whose buyers take months to decide. Stay in front of them while they research, and see what's bringing them in.
 
@@ -735,7 +735,7 @@ Quality Score: 84/100
 
 ---
 
-# Flooring Marketing in Sioux Falls, SD (DRAFT)
+# Flooring Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For flooring stores and installers whose customers browse for weeks. Answer their questions first, and see which visits turn into booked estimates.
 
@@ -816,7 +816,7 @@ Quality Score: 84/100
 
 ---
 
-# Garage Door Marketing in Sioux Falls, SD (DRAFT)
+# Garage Door Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For local garage door companies competing with listings that aren't local at all. Look like the company you are, and see which calls your marketing brings in.
 
@@ -895,7 +895,7 @@ Quality Score: 84/100
 
 ---
 
-# Drain Cleaning Marketing in Sioux Falls, SD (DRAFT)
+# Drain Cleaning Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For drain and sewer companies that want the urgent call and the repeat customer. See which calls come from your marketing, and what to stop paying for.
 
@@ -976,7 +976,7 @@ Quality Score: 84/100
 
 ---
 
-# Local SEO in Sioux Falls, SD (DRAFT)
+# Local SEO in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses that do good work but don't show up when people nearby search. Find out what's holding your site back, and what you can stop paying for.
 
@@ -1057,7 +1057,7 @@ Quality Score: 85/100
 
 ---
 
-# Google Business Profile Optimization in Sioux Falls, SD (DRAFT)
+# Google Business Profile Optimization in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses whose Google profile looks forgotten. Make it the first thing people see, and find out what it's bringing in each month.
 
@@ -1138,7 +1138,7 @@ Quality Score: 85/100
 
 ---
 
-# Google Review Management in Sioux Falls, SD (DRAFT)
+# Google Review Management in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses with happy customers and not enough reviews to show for it. Get reviews coming in after every job, and see what they bring in.
 
@@ -1219,7 +1219,7 @@ Quality Score: 85/100
 
 ---
 
-# Business Citation Services in Sioux Falls, SD (DRAFT)
+# Business Citation Services in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses with old addresses and wrong phone numbers scattered across the web. Clean it up once, and stop losing calls to bad listings.
 
@@ -1298,7 +1298,7 @@ Quality Score: 84/100
 
 ---
 
-# Contractor Website Design in Sioux Falls, SD (DRAFT)
+# Contractor Website Design in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses with a website that looks fine and brings in nothing you can measure. Get a site built around your Google profile, and see exactly what it brings in.
 
@@ -1373,7 +1373,7 @@ Quality Score: 85/100
 
 ---
 
-# Website Hosting and Care in Sioux Falls, SD (DRAFT)
+# Website Hosting and Care in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses whose website was built once and then forgotten. Keep it working, keep it growing, and see what it brings in every month.
 
@@ -1450,7 +1450,7 @@ Quality Score: 83/100
 
 ---
 
-# Revenue Recovery Analysis in Sioux Falls, SD (DRAFT)
+# Revenue Recovery Analysis in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service owners paying for marketing they can't see working. Find your biggest leak and what to stop paying for before you spend another dollar.
 

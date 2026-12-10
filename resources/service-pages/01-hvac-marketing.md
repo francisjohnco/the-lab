@@ -1,4 +1,4 @@
-# HVAC Marketing in Sioux Falls, SD (DRAFT)
+# HVAC Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For heating and cooling companies tired of feast or famine. Find out what's bringing in your calls, and fill the slow months with work you don't have to buy twice.
 

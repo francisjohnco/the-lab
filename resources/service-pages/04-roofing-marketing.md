@@ -1,4 +1,4 @@
-# Roofing Marketing in Sioux Falls, SD (DRAFT)
+# Roofing Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For local roofers who lose storm season calls to crews that knock first and leave town after. Show homeowners you're the company that will still be here.
 

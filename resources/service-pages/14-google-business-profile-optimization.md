@@ -1,4 +1,4 @@
-# Google Business Profile Optimization in Sioux Falls, SD (DRAFT)
+# Google Business Profile Optimization in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For home service businesses whose Google profile looks forgotten. Make it the first thing people see, and find out what it's bringing in each month.
 

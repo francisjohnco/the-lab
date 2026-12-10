@@ -1,4 +1,4 @@
-# Painting Contractor Marketing in Sioux Falls, SD (DRAFT)
+# Painting Contractor Marketing in Sioux Falls, SD (APPROVED December 10, 2026)
 
 Subhead: For painters who want a full calendar before the season starts. Show your real work, and see which jobs your marketing actually brings in.
 
