@@ -1,0 +1,15 @@
+---
+// Links to every other service in the same category. Never outside the category.
+import { getCollection } from 'astro:content';
+interface Props { category: string; current: string; categoryTitle: string }
+const { category, current, categoryTitle } = Astro.props;
+const list = (await getCollection('services', (s) => s.data.category === category && s.id !== current))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+{list.length > 0 && (
+  <section class="section siblings"><div class="wrap">
+    <span class="eyebrow">More in {categoryTitle}</span>
+    <h2>Related services</h2>
+    <ul>{list.map((s) => <li><a href={`/${category}/${s.id}/`}>{s.data.h1}</a></li>)}</ul>
+  </div></section>
+)}

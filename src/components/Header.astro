@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../consts';
+const cats = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const services = await getCollection('services');
+const tel = SITE.phone.replace(/[^0-9+]/g, '');
+---
+<header class="site-header band">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/logo.svg" alt="" width="40" height="40" /><span>{SITE.businessName}</span></a>
+    <nav class="nav" aria-label="Main">
+      <details>
+        <summary>Services</summary>
+        <ul>
+          {cats.map((c) => (
+            <li>
+              <a href={`/${c.id}/`}>{c.data.navLabel || c.data.h1}</a>
+              <ul class="sub">{services.filter((s) => s.data.category === c.id).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)).map((s) => <li><a href={`/${c.id}/${s.id}/`}>{s.data.h1}</a></li>)}</ul>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <a class="text-link" href="/#about">About</a>
+      <a class="text-link" href="/#contact">Contact</a>
+    </nav>
+    <a class="btn call" href={`tel:${tel}`}>Call {SITE.phone}</a>
+  </div>
+</header>

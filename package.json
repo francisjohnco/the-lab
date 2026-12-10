@@ -1,0 +1,23 @@
+{
+  "name": "the-lab",
+  "type": "module",
+  "version": "1.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/research-gate.mjs && astro build && node scripts/check-site.mjs",
+    "preview": "astro preview",
+    "images": "node scripts/optimize-images.mjs",
+    "new-site": "node scripts/new-site.mjs",
+    "check": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "marked": "^18.4.1",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0"
+  }
+}

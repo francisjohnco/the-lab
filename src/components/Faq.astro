@@ -1,0 +1,11 @@
+---
+interface Props { faqs?: { question: string; answer: string }[]; heading?: string }
+const { faqs = [], heading = 'Frequently asked questions' } = Astro.props;
+---
+{faqs.length > 0 && (
+  <section class="section faq"><div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>{heading}</h2>
+    {faqs.map((f) => <details><summary>{f.question}</summary><p>{f.answer}</p></details>)}
+  </div></section>
+)}

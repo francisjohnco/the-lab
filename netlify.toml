@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# After each successful deploy, tell TownScore so it can read /site.json and record what changed.
+[[plugins]]
+  package = "/netlify/plugins/townscore-report"
+
+# 301 redirects from resources/redirects.md go below this line.

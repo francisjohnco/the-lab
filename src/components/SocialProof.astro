@@ -1,0 +1,15 @@
+---
+interface Props { proof?: { eyebrow?: string; heading: string; reviews?: { quote: string; author: string; source?: string }[]; credentials?: string[] } }
+const { proof } = Astro.props;
+---
+{proof && (
+  <section class="section"><div class="wrap">
+    <span class="eyebrow">{proof.eyebrow || 'Reviews'}</span>
+    <h2>{proof.heading}</h2>
+    {proof.reviews?.length ? (
+      <div class="reviews">{proof.reviews.map((r) => <blockquote class="review"><p>{r.quote}</p><cite>{r.author}{r.source ? `, ${r.source}` : ''}</cite></blockquote>)}</div>
+    ) : (
+      <ul>{(proof.credentials || []).map((c) => <li>{c}</li>)}</ul>
+    )}
+  </div></section>
+)}

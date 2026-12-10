@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../consts';
+const cats = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const tel = SITE.phone.replace(/[^0-9+]/g, '');
+const a = SITE.address;
+---
+<footer class="site-footer band">
+  <div class="wrap cols">
+    <div>
+      <strong>{SITE.businessName}</strong>
+      <p>{a.street}<br />{a.city}, {a.state} {a.zip}</p>
+      <p><a href={`tel:${tel}`}>{SITE.phone}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+    <div>
+      <strong>Services</strong>
+      <ul>{cats.map((c) => <li><a href={`/${c.id}/`}>{c.data.navLabel || c.data.h1}</a></li>)}</ul>
+    </div>
+    <div>
+      <strong>Hours</strong>
+      <ul>{SITE.hours.map((h) => <li>{h.days} {h.open} to {h.close}</li>)}</ul>
+    </div>
+    <div>
+      <ul><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li></ul>
+      <p>&copy; {new Date().getFullYear()} {SITE.businessName}</p>
+    </div>
+  </div>
+</footer>

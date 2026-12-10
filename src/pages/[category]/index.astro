@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ZigzagRows from '../../components/ZigzagRows.astro';
+import Faq from '../../components/Faq.astro';
+import Img from '../../components/Img.astro';
+import { SITE } from '../../consts';
+export async function getStaticPaths() {
+  return (await getCollection('categories')).map((c) => ({ params: { category: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const d = c.data;
+const { Content } = await render(c);
+const tel = SITE.phone.replace(/[^0-9+]/g, '');
+---
+<Base seoTitle={d.seoTitle} metaDescription={d.metaDescription} ogImage={d.ogImage} noindex={d.noindex} type="category">
+  <section class="hero band"><div class="wrap about">
+    <div>
+      <span class="eyebrow">{d.eyebrow}</span>
+      <h1>{d.h1}</h1>
+      <p class="lede">{d.intro}</p>
+      <div class="ctas"><a class="btn" href={`tel:${tel}`}>Call {SITE.phone}</a><a class="btn ghost" href="/#contact">Request service</a></div>
+    </div>
+    <Img src={d.image} alt={d.alt} eager label={d.h1} />
+  </div></section>
+  <section class="section"><div class="wrap"><div class="prose"><Content /></div><ZigzagRows rows={d.rows} /></div></section>
+  <Faq faqs={d.faqs} />
+</Base>

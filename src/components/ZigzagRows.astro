@@ -1,0 +1,22 @@
+---
+import { marked } from 'marked';
+import Img from './Img.astro';
+interface Row { heading: string; image: string; alt: string; body: string; button: { label: string; href: string }; image_side?: 'left' | 'right' }
+const { rows } = Astro.props as { rows: Row[] };
+const generic = (l: string) => /^(learn more|read more|more|details|see more)$/i.test(l.trim());
+---
+<div class="rows">
+  {rows.map((r, i) => {
+    const side = r.image_side || (i % 2 === 0 ? 'right' : 'left');
+    return (
+      <div class={`row ${side}`}>
+        <div class="text">
+          <h2>{r.heading}</h2>
+          <div set:html={marked.parse(r.body)} />
+          <a class="btn" href={r.button.href} aria-label={generic(r.button.label) ? `Learn more about ${r.heading}` : undefined}>{r.button.label}</a>
+        </div>
+        <div class="media"><Img src={r.image} alt={r.alt} label={r.heading} /></div>
+      </div>
+    );
+  })}
+</div>

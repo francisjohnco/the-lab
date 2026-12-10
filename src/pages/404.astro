@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+---
+<Base seoTitle={`Page not found | ${SITE.businessName}`} metaDescription={`That page could not be found. Head back to the ${SITE.businessName} homepage to find the service you need, or call us and we will point you the right way.`} noindex type="404">
+  <section class="section"><div class="wrap prose"><h1>Page not found</h1><p>That page moved or never existed.</p><a class="btn" href="/">Go to the homepage</a></div></section>
+</Base>
