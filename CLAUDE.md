@@ -1,6 +1,6 @@
 # The LAB starter, SAJMedia edition
 
-Read this before touching anything. These rules come from DoubleStack LAB (SETUP.md, STARTER.md, the Content Writer and Content Ranker skills) plus SAJMedia's additions.
+Read this before touching anything. These rules come from DoubleStack LAB (SETUP.md, STARTER.md and the LAB Writer skill v1.0, which replaced the Content Writer and Content Ranker) plus SAJMedia's additions. LAB Writer lives in `.claude/skills/lab-writer` and every client repo gets a copy.
 
 ## The order, every client, no exceptions
 
@@ -8,7 +8,8 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
    - `resources/voc.md` Voice of Customer research, with a Sources section
    - `resources/geo.md` Geographic research, with a Sources section
    - `resources/gbp-structure.md` primary category, additional categories, services under each
-   - `resources/copy.md` the approved copy for every page, written with the Content Writer skill
+   - `resources/strategy-brief.md` the locked LAB Writer Client Strategy Brief: business model, service area, ideal client, main VoC pain point, Secret Sauce Benefit, the locked Impact Hook, GBP structure, primary CTA. Saved so every session writes from the same brief.
+   - `resources/copy.md` the approved copy for every page, written with LAB Writer in its recommended order (Impact Hook, Kicker, Homepage Hero, category hub descriptions, category pages, service descriptions, service pages, location and landmark pages)
    Nice to have when Francis has them, not required: `resources/interview-transcript.md` (the client interview) and `resources/business-profile.md` (the filled Business Profile Template).
 2. Fill `src/consts.ts` with the business facts exactly as they appear on the Google profile (from `business-profile.md` when there is one). `primaryCategory` is the exact Google profile wording.
 3. Put the approved copy into `src/content`. Delete every sample file.
@@ -24,13 +25,13 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
   Example: homepage H1 "Kitchen & Bath Remodeler", primary category keyword "Kitchen Remodeling" on /kitchen-remodeling/.
   Only use it when the research shows people search that phrase, and note why in BUILD-NOTES.md.
 - The main menu lists service categories only, plus one Locations hub. Never individual services, towns or landmarks.
-- One H1 per page. Titles under 60 characters and unique. Meta descriptions 150 to 160 characters and unique.
+- One H1 per page. Titles under 60 characters and unique. Meta descriptions under 155 characters (LAB Writer), at least 120, and unique.
 - Canonical on every page, og:image on every page.
 - LocalBusiness JSON-LD on the homepage only.
 - The homepage links only to category pages. Category and service pages link only inside their own category (no links between silos).
 - Location pages never link to other location pages. They may link to landmark pages inside that town
   (a Williamsburg location page can link to a William & Mary landmark page).
-- Exactly 5 FAQs on every page that has FAQs (Content Writer rule). No question repeats on the site.
+- Exactly 5 FAQs on every page that has FAQs (LAB Writer service pages: Top 5 FAQs, answer first, up to 125 words). No question repeats on the site.
 - The thank-you page is noindex, not linked, not in the sitemap.
 - robots.txt is three lines ending with the sitemap.
 - Zero JavaScript files. No em dashes or en dashes in the copy.
@@ -38,7 +39,10 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
 
 ## Rules the build cannot check
 
-- Claude never writes the copy. Copy comes from `resources/copy.md` word for word. If a field is missing, ask; never fill it in.
+- Claude never writes the copy in the build step. Copy comes from `resources/copy.md` word for word. If a field is missing, ask; never fill it in. New copy is written in a separate LAB Writer session and approved before it goes into copy.md.
+- LAB Writer rules that apply everywhere: no em dashes, no AI virtue words (honest, genuine, transparent, seamless, tailored, trusted, premier and the like), no truism openers, no "without the hassle" style cliches, no invented stats, owner voice that passes the read aloud test.
+- Keep `resources/used-local-facts.md`: every local fact used on a page or post, so no fact repeats across the site.
+- Posts: Facebook 30 to 65 words with the page link in the body (page promotion) or 40 to 80 words (standalone); Google updates 100 to 300 characters. No emojis or hashtags. GBP business description 650 to 725 characters, 750 max.
 - One keyword per page, never shared between pages.
 - No invented numbers, reviews, licenses or claims. Flag anything that cannot be verified.
 - Every client site looks different from the last one. Change the palette and fonts in `src/styles/global.css` only.

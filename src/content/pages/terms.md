@@ -1,6 +1,6 @@
 ---
 seoTitle: "Terms of Service | Placeholder Business"
-metaDescription: "Sample meta for terms of service. Replace this line with the approved copy from the resources copy file before launch so every page keeps a unique description h"
+metaDescription: "Sample meta for terms of service. Replace this line with the approved copy from the resources copy file before launch so every page keeps a unique des."
 h1: "Terms of Service"
 
 ---

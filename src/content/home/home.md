@@ -1,6 +1,6 @@
 ---
 seoTitle: "Sample Category in City, ST | Placeholder Business"
-metaDescription: "Sample meta for the homepage. Replace this line with the approved copy from the resources copy file before launch so every page keeps a unique description here."
+metaDescription: "Sample meta for the homepage. Replace this line with the approved copy from the resources copy file before launch so every page keeps a unique descrip."
 sample: true
 rows:
   - heading: "Sample Category"

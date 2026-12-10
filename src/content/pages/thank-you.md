@@ -1,6 +1,6 @@
 ---
 seoTitle: "Thank You | Placeholder Business"
-metaDescription: "Sample meta for thank you. Replace this line with the approved copy from the resources copy file before launch so every page keeps a unique description here."
+metaDescription: "Sample meta for thank you. Replace this line with the approved copy from the resources copy file before launch so every page keeps a unique descriptio."
 h1: "Thank You"
 noindex: true
 ---

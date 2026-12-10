@@ -1,6 +1,6 @@
 ---
 seoTitle: "Sample Service Two in City, ST"
-metaDescription: "Sample meta for sample service two. Replace this line with the approved copy from the resources copy file before launch so every page keeps a unique description"
+metaDescription: "Sample meta for sample service two. Replace this line with the approved copy from the resources copy file before launch so every page keeps a unique d."
 sample: true
 category: sample-category
 order: 2

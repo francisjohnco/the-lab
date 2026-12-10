@@ -21,6 +21,7 @@ const need = [
   ['voc.md', 'Voice of Customer research (trigger moments, customer words, fears, outcomes, sources)', 800],
   ['geo.md', 'Geographic research (towns, neighborhoods, local conditions, sources)', 500],
   ['gbp-structure.md', 'the Google Business Profile structure (primary category, categories, services)', 200],
+  ['strategy-brief.md', 'the locked LAB Writer Client Strategy Brief, including the Impact Hook', 150],
   ['copy.md', 'the approved copy for every page', 1000],
 ];
 const problems = [];
@@ -36,6 +37,10 @@ for (const [file, what, min] of need) {
   if (words < min / 5) problems.push(`resources/${file} looks empty (${words} words). It should hold ${what}.`);
   if (/\bTODO\b|\bTBD\b|\[fill in\]/i.test(text)) problems.push(`resources/${file} still has TODO, TBD or [fill in] in it.`);
 }
+// The brief must carry the locked Impact Hook, since every headline is built from it.
+const brief = path.join(root, 'resources/strategy-brief.md');
+if (fs.existsSync(brief) && !/impact hook/i.test(fs.readFileSync(brief, 'utf8'))) problems.push('resources/strategy-brief.md has no Impact Hook. Lock it with LAB Writer first.');
+if (!fs.existsSync(path.join(root, 'resources/used-local-facts.md'))) console.log('  note  resources/used-local-facts.md is not there yet. Start it so local facts never repeat across pages.');
 // Sources must be listed for the two research files.
 for (const f of ['voc.md', 'geo.md']) {
   const p = path.join(root, 'resources', f);

@@ -13,3 +13,7 @@ The interview and the business profile are optional now. The gate notes when the
 Menu lists service categories only, plus one Locations hub (/locations/) when location pages exist. The hub reads its copy from src/content/pages/locations.md.
 Homepage H1 deviation option (homeH1 and primaryHub in src/consts.ts), from the Williamsburg Kitchen & Bath example.
 Rule check now also fails a menu with anything but categories and the Locations hub, and location pages that link to other location pages.
+
+## v1.2.0
+
+LAB Writer v1.0 replaces the Content Writer and Content Ranker. The skill ships in .claude/skills/lab-writer. Meta descriptions now under 155 characters (120 floor). The research gate also needs resources/strategy-brief.md with the locked Impact Hook, and notes when used-local-facts.md is missing.

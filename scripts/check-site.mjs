@@ -66,7 +66,7 @@ for (const { url, src } of pages) {
   const meta = decode((src.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
   if (!is404) {
     if (!meta) fail(url, 'has no meta description.');
-    else if (meta.length < 150 || meta.length > 160) fail(url, `meta description is ${meta.length} characters. It must be 150 to 160.`);
+    else if (meta.length < 120 || meta.length > 154) fail(url, `meta description is ${meta.length} characters. LAB Writer wants it under 155, and 120 or more so it is not thin.`);
     if (meta) { if (metas.has(meta)) fail(url, `meta description is the same as ${metas.get(meta)}.`); else metas.set(meta, url); }
     const canon = (src.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
     if (!canon) fail(url, 'has no canonical link.');
@@ -98,7 +98,7 @@ for (const { url, src } of pages) {
 
   if (!is404 && ['home', 'category', 'service', 'location', 'blog'].includes(info.type)) {
     const faqs = (main.match(/<details>\s*<summary>/g) || []).length;
-    if (faqs && faqs !== 5) fail(url, `has ${faqs} FAQs. Every page gets exactly 5 (LAB Content Writer).`);
+    if (faqs && faqs !== 5) fail(url, `has ${faqs} FAQs. Every page gets exactly 5 (LAB Writer).`);
     if (!faqs) warn(url, 'has no FAQs. Pages get 5.');
   }
 
