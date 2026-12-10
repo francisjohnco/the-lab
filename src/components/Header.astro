@@ -1,0 +1,27 @@
+---
+// LAB rule: the main menu lists service categories only, plus one Locations hub. Never individual services or towns.
+import { getCollection } from 'astro:content';
+import { SITE } from '../consts';
+const cats = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const hasLocations = (await getCollection('locations')).length > 0;
+const tel = SITE.phone.replace(/[^0-9+]/g, '');
+---
+<header class="site-header band">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/logo.svg" alt="" width="40" height="40" /><span>{SITE.businessName}</span></a>
+    <nav class="nav" aria-label="Main">
+      <details>
+        <summary>Services</summary>
+        <ul>
+          {cats.map((c) => (
+            <li><a href={`/${c.id}/`}>{c.data.navLabel || c.data.h1}</a></li>
+          ))}
+        </ul>
+      </details>
+      {hasLocations && <a class="text-link" href="/locations/">Locations</a>}
+      <a class="text-link" href="/#about">About</a>
+      <a class="text-link" href="/#contact">Contact</a>
+    </nav>
+    <a class="btn call" href={`tel:${tel}`} aria-label={`Call ${SITE.phone}`}>Call<span class="num"> {SITE.phone}</span></a>
+  </div>
+</header>

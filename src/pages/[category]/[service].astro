@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import { marked } from 'marked';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Img from '../../components/Img.astro';
+import SiblingServices from '../../components/SiblingServices.astro';
+import { SITE } from '../../consts';
+export async function getStaticPaths() {
+  return (await getCollection('services')).map((s) => ({ params: { category: s.data.category, service: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const d = s.data;
+const cat = await getEntry('categories', d.category);
+if (!cat) throw new Error(`Service ${s.id} points to missing category ${d.category}`);
+const { Content } = await render(s);
+const tel = SITE.phone.replace(/[^0-9+]/g, '');
+---
+<Base seoTitle={d.seoTitle} metaDescription={d.metaDescription} ogImage={d.ogImage} noindex={d.noindex} type="service">
+  <section class="hero band"><div class="wrap about">
+    <div>
+      <a class="eyebrow" href={`/${cat.id}/`}>{cat.data.navLabel || cat.data.h1}</a>
+      <h1>{d.h1}</h1>
+      <p class="lede">{d.intro}</p>
+      <div class="ctas"><a class="btn" href={`tel:${tel}`}>Call {SITE.phone}</a><a class="btn ghost" href="/#contact">Request service</a></div>
+    </div>
+    <Img src={d.image} alt={d.alt} eager label={d.h1} />
+  </div></section>
+  <section class="section"><div class="wrap sections">
+    <div class="prose"><p>{d.description}</p><Content /></div>
+    {d.sections.map((x) => <article><h2>{x.heading}</h2><div set:html={marked.parse(x.body)} /></article>)}
+  </div></section>
+  <SiblingServices category={cat.id} current={s.id} categoryTitle={cat.data.navLabel || cat.data.h1} />
+  <Faq faqs={d.faqs} />
+</Base>

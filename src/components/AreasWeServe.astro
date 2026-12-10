@@ -1,0 +1,10 @@
+---
+import { SITE } from '../consts';
+---
+<section class="section band-2"><div class="wrap">
+  <span class="eyebrow">Areas we serve</span>
+  <h2>{SITE.serviceAreaLine}</h2>
+  <ul class="towns">{SITE.serviceArea.map((t) => <li>{t}</li>)}</ul>
+</div>
+{SITE.mapEmbedUrl && <iframe class="map" src={SITE.mapEmbedUrl} title={`Map of ${SITE.businessName}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>}
+</section>

@@ -1,0 +1,38 @@
+---
+import { SITE } from '../consts';
+interface Props { seoTitle: string; metaDescription: string; ogImage?: string; noindex?: boolean; isHome?: boolean }
+const { seoTitle, metaDescription, ogImage, noindex, isHome } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const og = new URL(ogImage || '/og.jpg', SITE.url).href;
+const a = SITE.address;
+const schema = isHome ? {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: SITE.businessName, url: SITE.url, telephone: SITE.phone, email: SITE.email,
+  image: og,
+  address: { '@type': 'PostalAddress', streetAddress: a.street, addressLocality: a.city, addressRegion: a.state, postalCode: a.zip, addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.latitude, longitude: SITE.geo.longitude },
+  openingHours: SITE.hours.map((h) => `${h.days} ${h.open}-${h.close}`),
+  areaServed: SITE.serviceArea,
+  sameAs: SITE.sameAs,
+} : null;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{seoTitle}</title>
+<meta name="description" content={metaDescription} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={seoTitle} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={og} />
+<meta property="og:site_name" content={SITE.businessName} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={seoTitle} />
+<meta name="twitter:description" content={metaDescription} />
+<meta name="twitter:image" content={og} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+{SITE.townscore.trackerKey && <script src={`${SITE.townscore.url}/t.js`} data-site={SITE.townscore.trackerKey} defer></script>}
+{SITE.clickyId && <script async data-id={SITE.clickyId} src="//static.getclicky.com/js"></script>}

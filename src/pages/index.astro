@@ -1,0 +1,52 @@
+---
+// Homepage order (STARTER.md): hero, trust bar, category rows, social proof, about, areas, FAQ, contact.
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ZigzagRows from '../components/ZigzagRows.astro';
+import SocialProof from '../components/SocialProof.astro';
+import AreasWeServe from '../components/AreasWeServe.astro';
+import Faq from '../components/Faq.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Img from '../components/Img.astro';
+import { marked } from 'marked';
+import { SITE } from '../consts';
+const home = await getEntry('home', 'home');
+if (!home) throw new Error('src/content/home/home.md is missing');
+const d = home.data;
+const tel = SITE.phone.replace(/[^0-9+]/g, '');
+const t = SITE.trustBar;
+---
+<Base seoTitle={d.seoTitle} metaDescription={d.metaDescription} ogImage={d.ogImage} isHome type="home">
+  <section class="hero band"><div class="wrap">
+    <h1>{SITE.homeH1 || SITE.primaryCategory}</h1>
+    <p class="lede">{SITE.positioning}</p>
+    <div class="ctas"><a class="btn" href={`tel:${tel}`}>Call {SITE.phone}</a><a class="btn ghost" href="#contact">Request service</a></div>
+    <p class="area">{SITE.serviceAreaLine}</p>
+    <ul class="hours">{SITE.hours.map((h) => <li>{h.days} {h.open} to {h.close}</li>)}</ul>
+  </div></section>
+  {(t.yearsInBusiness || t.homesServed || t.reviewCount) ? (
+    <section class="band-2"><div class="wrap trust">
+      {t.yearsInBusiness ? <div><b>{t.yearsInBusiness}+</b><span>Years in business</span></div> : null}
+      {t.homesServed ? <div><b>{t.homesServed.toLocaleString()}+</b><span>Homes served</span></div> : null}
+      {t.reviewCount ? <div><b>{t.reviewCount}</b><span>Reviews</span></div> : null}
+    </div></section>
+  ) : null}
+  <section class="section"><div class="wrap"><ZigzagRows rows={d.rows} /></div></section>
+  <SocialProof proof={d.socialProof} />
+  <section class="section" id="about"><div class="wrap about">
+    <div>
+      <span class="eyebrow">{d.about.eyebrow || 'About us'}</span>
+      <h2>{d.about.heading}</h2>
+      <div set:html={marked.parse(d.about.body)} />
+      {d.about.achievements?.length ? <ul>{d.about.achievements.map((x) => <li>{x}</li>)}</ul> : null}
+    </div>
+    <Img src={d.about.image} alt={d.about.alt} label="About photo" />
+  </div></section>
+  <AreasWeServe />
+  <Faq faqs={d.faqs} />
+  <section class="section band" id="contact"><div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2>Request service</h2>
+    <ContactForm />
+  </div></section>
+</Base>

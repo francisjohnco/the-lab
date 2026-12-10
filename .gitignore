@@ -1,0 +1,8 @@
+node_modules/
+dist/
+scratch/*
+!scratch/.gitkeep
+.env
+.DS_Store
+.astro/
+SETUP-PROGRESS.md
