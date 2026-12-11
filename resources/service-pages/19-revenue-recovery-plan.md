@@ -1,4 +1,4 @@
-# Revenue Recovery Plan in Sioux Falls, SD (DRAFT December 11, 2026, renamed from Revenue Recovery Analysis, for Francis to approve)
+# Revenue Recovery Plan in Sioux Falls, SD (APPROVED December 11, 2026, renamed from Revenue Recovery Analysis)
 
 Subhead: For home service owners paying for marketing they can't see working. See where your revenue is leaking and what it takes to win it back before you spend another dollar.
 

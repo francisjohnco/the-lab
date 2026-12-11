@@ -294,5 +294,5 @@ Quality Score: 86/100
 
 - Primary category page uses the reworded H1 "Home Service Marketing in Sioux Falls, SD"; the other three use the exact Google category name plus location, as LAB requires.
 - The trade, service and analysis headings must match the service names on the Google profile word for word. The profile's Website designer services change to "Contractor website design" and "Website hosting and care", "Business citations" becomes "Business citation services", and the old Local Starter and Local Pro package services come off.
-- Francis to confirm: "fix what breaks" under Website hosting and care, and that the Revenue Recovery Plan call is free (renamed from Revenue Recovery Analysis on December 11, 2026; the $249 deep analysis is no longer on the page).
+- Francis confirmed December 11, 2026 that the Revenue Recovery Plan call is free (renamed from Revenue Recovery Analysis on December 11, 2026; the $249 deep analysis is no longer on the page).
 - Local facts used are logged in used-local-facts.md.
