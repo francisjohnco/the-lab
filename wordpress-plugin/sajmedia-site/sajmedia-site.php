@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SAJMedia Site
  * Description: SAJMedia website: homepage, four category hubs mirroring the Google Business Profile, 19 service pages, redirects from old pages, daily article publishing and live Google rating. Adds the "SAJMedia Design (full page)" template.
- * Version: 2.3.0
+ * Version: 2.3.1
  * Author:      SAJMedia
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAJ_VER', '2.3.0' );
+define( 'SAJ_VER', '2.3.1' );
 define( 'SAJ_FILE', __FILE__ );
 define( 'SAJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAJ_URL', plugin_dir_url( __FILE__ ) );
@@ -79,6 +79,13 @@ function saj_url( $path ) {
 /* RevenueIQ website tracker (visits, phone taps, form sends) on every front end page.
    Mandatory on every site SAJMedia builds. Logged in editors are skipped so your own visits do not count. */
 add_action( 'wp_footer', 'saj_revenueiq_tracker', 99 );
+
+/* Favicon and phone home screen icon (the S mark) when WordPress has no Site Icon set. */
+add_action( 'wp_head', function () {
+	if ( has_site_icon() ) return;
+	echo '<link rel="icon" type="image/png" href="' . esc_url( SAJ_URL . 'assets/favicon.png' ) . '">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( SAJ_URL . 'assets/apple-touch-icon.png' ) . '">' . "\n";
+}, 3 );
 function saj_revenueiq_tracker() {
 	if ( is_admin() || current_user_can( 'edit_posts' ) ) return;
 	$raw = (string) saj_opt( 'riq_site' );
