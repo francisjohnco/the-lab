@@ -1,0 +1,267 @@
+<?php
+/**
+ * Plugin Name: SAJMedia Site
+ * Description: SAJMedia website: homepage, four category hubs mirroring the Google Business Profile, 19 service pages, redirects from old pages, daily article publishing and live Google rating. Adds the "SAJMedia Design (full page)" template.
+ * Version: 2.0.0
+ * Author:      SAJMedia
+ * Requires at least: 6.0
+ * Requires PHP: 7.4
+ * License:     GPL-2.0+
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'SAJ_VER', '2.0.0' );
+define( 'SAJ_FILE', __FILE__ );
+define( 'SAJ_DIR', plugin_dir_path( __FILE__ ) );
+define( 'SAJ_URL', plugin_dir_url( __FILE__ ) );
+define( 'SAJ_TEMPLATE', 'saj-page.php' );
+
+/* ───────── Settings ───────── */
+function saj_defaults() {
+	return array(
+		'phone'         => '',
+		'email'         => 'sajmediaco@gmail.com',
+		'hours'         => '7:00 am to 5:00 pm',
+		'days'          => 'Monday to Friday',
+		'book_url'      => '/call/',
+		'pricing_url'   => '/pricing/',
+		'calc_url'      => '/revenue-calculator/',
+		'hub_url'       => '/home-service-marketing/',
+		'rra_url'       => '/marketing-consultant/revenue-recovery-analysis/',
+		'redirects_on'  => 1,
+		'founder_photo' => '',
+		'linkedin'      => '',
+		'facebook'      => '',
+		'logo_mode'     => 'auto',
+		'logo_url'      => '',
+		'logo_h'        => 52,
+		'dequeue_theme' => 1,
+		'old_links'     => 1,
+		'article_cta'   => 1,
+		'noindex'       => array(),
+		'review_count'  => 0,
+		'review_rating' => '',
+		'gplaces_key'   => '',
+		'place_id'      => '',
+		'pub_on'        => 1,
+		'pub_hour'      => 9,
+		'gbp_on'        => 1,
+		'gbp_day'       => 5,
+		'gbp_hour'      => 9,
+		'gbp_send'      => 'auto',
+		'riq_site'      => '3rev4a2rn688',
+		'riq_src'       => 'https://mytownscore.com/t.js',
+	);
+}
+function saj_settings() {
+	static $s = null;
+	if ( null === $s ) {
+		$saved = get_option( 'saj_settings', array() );
+		$s     = wp_parse_args( is_array( $saved ) ? $saved : array(), saj_defaults() );
+	}
+	return $s;
+}
+function saj_opt( $key ) {
+	$s = saj_settings();
+	return isset( $s[ $key ] ) ? $s[ $key ] : '';
+}
+function saj_phone() { return trim( (string) saj_opt( 'phone' ) ); }
+function saj_tel() {
+	$d = preg_replace( '/\D+/', '', saj_phone() );
+	return $d ? 'tel:' . ( strlen( $d ) === 10 ? '+1' . $d : '+' . $d ) : '';
+}
+function saj_url( $path ) {
+	if ( preg_match( '#^(https?:|tel:|mailto:|\#)#', $path ) ) return $path;
+	return home_url( '/' . ltrim( $path, '/' ) );
+}
+
+/* RevenueIQ website tracker (visits, phone taps, form sends) on every front end page.
+   Mandatory on every site SAJMedia builds. Logged in editors are skipped so your own visits do not count. */
+add_action( 'wp_footer', 'saj_revenueiq_tracker', 99 );
+function saj_revenueiq_tracker() {
+	if ( is_admin() || current_user_can( 'edit_posts' ) ) return;
+	$raw = (string) saj_opt( 'riq_site' );
+	// Accept the whole script tag too: take the key out of data-site="...".
+	if ( preg_match( '/data-site\s*=\s*["\']?([A-Za-z0-9_-]+)/', $raw, $mm ) ) $raw = $mm[1];
+	$key = preg_replace( '/[^A-Za-z0-9_-]/', '', $raw );
+	$src = esc_url( (string) saj_opt( 'riq_src' ) );
+	if ( ! $key || ! $src ) return;
+	echo "\n" . '<script src="' . $src . '" data-site="' . esc_attr( $key ) . '" defer></script>' . "\n"; // phpcs:ignore
+}
+
+/* Booking page: every booking and form sent there also lands in the TownScore leads inbox.
+   Calendly bookings send the invitee link, and TownScore looks up the name and email with your Calendly token.
+   Any other form on the page (not our own forms, which already send their leads) is copied as it is sent. */
+add_action( 'wp_footer', 'saj_booking_capture', 98 );
+function saj_booking_capture() {
+	if ( is_admin() ) return;
+	$book = (string) wp_parse_url( saj_url( saj_opt( 'book_url' ) ), PHP_URL_PATH );
+	$here = (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH );
+	if ( ! $book || untrailingslashit( $book ) !== untrailingslashit( $here ) ) return;
+	$api = esc_url( untrailingslashit( (string) apply_filters( 'saj_townscore_url', 'https://mytownscore.com' ) ) . '/ops-api/' );
+	?>
+<script>
+(function () {
+  var API = <?php echo wp_json_encode( $api ); ?>, sent = {};
+  function send(path, data) {
+    var body = JSON.stringify(data), url = API + path;
+    if (sent[url + body]) return; sent[url + body] = 1;
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+    try { fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+  }
+  window.addEventListener('message', function (e) {
+    if (!/calendly\.com$/.test((function () { try { return new URL(e.origin).hostname; } catch (x) { return ''; } })())) return;
+    var d = e.data || {};
+    if (d.event === 'calendly.event_scheduled' && d.payload && d.payload.invitee) send('lead/calendly', { invitee: d.payload.invitee.uri, event: d.payload.event && d.payload.event.uri, page: location.href });
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (!f || !f.querySelector || f.querySelector('[name="saj_type"]') || f.getAttribute('role') === 'search') return;
+    var get = function (re, type, not) { var els = f.querySelectorAll('input,textarea,select'); for (var i = 0; i < els.length; i++) { var el = els[i], n = (el.name || el.id || '') + ' ' + (el.getAttribute('placeholder') || '') + ' ' + (el.getAttribute('autocomplete') || ''); if (el.type === 'hidden' || el.type === 'password') continue; if (not && not.test(n)) continue; if ((type && el.type === type) || re.test(n)) { if (el.value) return el.value; } } return ''; };
+    var email = get(/e-?mail/i, 'email'), phone = get(/phone|tel/i, 'tel');
+    if (!email && !phone) return;
+    var msg = ''; f.querySelectorAll('textarea').forEach(function (t) { if (t.value) msg += t.value + '\n'; });
+    send('lead', { source: 'book', name: get(/name|first|last/i, '', /business|company|organi|user|e-?mail/i).slice(0, 120), email: email, phone: phone, business: get(/business|company|organi/i), website: get(/website|url|site/i), message: msg.slice(0, 2000), summary: 'Booking page form on ' + location.hostname, link: location.href });
+  }, true);
+})();
+</script>
+	<?php
+}
+
+/* Page registry (install source for pages) */
+function saj_registry() {
+	static $r = null;
+	if ( null === $r ) $r = include SAJ_DIR . 'content/pages.php';
+	return $r;
+}
+/* Trade data (shared by trade pages, hub, homepage grid and articles) */
+function saj_trades() {
+	static $t = null;
+	if ( null === $t ) $t = include SAJ_DIR . 'content/trades.php';
+	return $t;
+}
+/* Trade name for use inside a sentence (HVAC stays capitalized). */
+function saj_trade_lc( $key ) {
+	$t = saj_trades();
+	if ( ! isset( $t[ $key ] ) ) return '';
+	return 'hvac' === $key ? 'HVAC' : strtolower( $t[ $key ]['name'] );
+}
+/* Page and menu title for a trade, e.g. "Window and Siding Marketing". */
+/* Towns in the service area, used on the homepage, Locations page and schema. */
+function saj_towns() {
+	return array( 'Sioux Falls', 'Brandon', 'Harrisburg', 'Tea', 'Hartford', 'Dell Rapids', 'Canton', 'Lennox', 'Crooks', 'Baltic', 'Renner', 'Worthing' );
+}
+/* Trade pages live under the Home Service Marketing hub (v2.0). */
+function saj_trade_url( $t ) {
+	return '/home-service-marketing/' . $t['slug'] . '/';
+}
+function saj_trade_title( $t ) {
+	$map = array( 'cleaning-business-marketing' => 'Cleaning Business Marketing', 'painting-contractor-marketing' => 'Painting Contractor Marketing', 'drain-cleaning-marketing' => 'Drain Cleaning Marketing', 'plumber-marketing' => 'Plumber Marketing', 'electrician-marketing' => 'Electrician Marketing', 'garage-door-marketing' => 'Garage Door Marketing', 'window-and-siding-marketing' => 'Window and Siding Marketing', 'landscaping-and-lawn-care-marketing' => 'Landscaping and Lawn Care Marketing' );
+	if ( isset( $map[ $t['slug'] ] ) ) return $map[ $t['slug'] ];
+	return str_replace( array( 'Hvac', ' And ' ), array( 'HVAC', ' and ' ), ucwords( $t['name'] ) ) . ' Marketing';
+}
+/* Article registry */
+function saj_articles() {
+	static $a = null;
+	if ( null === $a ) {
+		$a = array();
+		foreach ( glob( SAJ_DIR . 'content/articles/*.php' ) as $f ) {
+			$list = include $f;
+			if ( is_array( $list ) ) $a = array_merge( $a, $list );
+		}
+	}
+	return $a;
+}
+
+/*
+ * A link is shown as a link only if the address is the homepage, an anchor,
+ * an outside address, or a published page or post on this site. Anything else
+ * renders as plain text for visitors, so staged publishing never creates a 404.
+ * Editors still see links so previews look complete.
+ */
+function saj_link_ok( $url ) {
+	static $cache = array();
+	if ( isset( $cache[ $url ] ) ) return $cache[ $url ];
+	if ( preg_match( '#^(https?:|tel:|mailto:|\#)#', $url ) && 0 !== strpos( $url, home_url() ) ) return $cache[ $url ] = true;
+	$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	$home_path = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+	if ( $home_path && 0 === strpos( $path, $home_path ) ) $path = trim( substr( $path, strlen( $home_path ) ), '/' );
+	if ( '' === $path ) return $cache[ $url ] = true;
+	$ok   = false;
+	$page = get_page_by_path( $path );
+	if ( $page && 'publish' === $page->post_status ) $ok = true;
+	if ( ! $ok ) {
+		$posts = get_posts( array( 'name' => basename( $path ), 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $posts ) $ok = true;
+	}
+	if ( ! $ok ) $ok = current_user_can( 'edit_pages' );
+	return $cache[ $url ] = $ok;
+}
+
+/* ───────── Icons (24px line icons) ───────── */
+function saj_icon( $name ) {
+	$p = array(
+		'arrow'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'down'   => '<path d="M6 9l6 6 6-6"/>',
+		'phone'  => '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+		'check'  => '<path d="M5 12l5 5 9-10"/>',
+		'shield' => '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+		'ring'   => '<path d="M15.5 3.5a7 7 0 0 1 5 5M15 7.5a3 3 0 0 1 1.5 1.5"/><path d="M21 16.4v2.6a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3h2.6a2 2 0 0 1 2 1.6c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2l-1.1 1.1a15 15 0 0 0 5.6 5.6l1.1-1.1a2 2 0 0 1 2-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.6 2z"/>',
+		'cycle'  => '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 3v5h5M4 13a8 8 0 0 0 14.3 4.9L20 16M20 21v-5h-5"/>',
+		'x'      => '<path d="M6 6l12 12M18 6L6 18"/>',
+		'pin'    => '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+		'star'   => '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+		'globe'  => '<rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18M8 21h8M12 18v3"/>',
+		'search' => '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+		'clock'  => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		'mail'   => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+		'map'    => '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+		'chat'   => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+		'doc'    => '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+		'link'   => '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+		'hvac'   => '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6.5l2.5-2M9.5 19.5 12 17.5l2.5 2"/>',
+		'pipe'   => '<path d="M4 4h6v6h6a4 4 0 0 1 4 4v6M4 4v6M14 20h8"/>',
+		'bolt'   => '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+		'roof'   => '<path d="M2 12 12 4l10 8M5 10v10h14V10M10 20v-5h4v5"/>',
+		'leaf'   => '<path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16zM5 21l8-8"/>',
+		'spark'  => '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+		'bug'    => '<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4l1.5 2M15 4l-1.5 2M3 11h4M17 11h4M3 17h4M17 17h4"/>',
+		'brush'  => '<rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h3v5h-9v3M10 14h4v7h-4z"/>',
+		'window' => '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>',
+		'floor'  => '<path d="M3 6h8v6H3zM11 6h10v6H11zM3 12h12v6H3zM15 12h6v6h-6z"/>',
+		'garage' => '<path d="M3 21V9l9-5 9 5v12M7 21v-9h10v9M7 15h10M7 18h10"/>',
+		'drop'   => '<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',
+	);
+	$inner = isset( $p[ $name ] ) ? $p[ $name ] : $p['arrow'];
+	return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $inner . '</svg>';
+}
+
+require_once SAJ_DIR . 'includes/class-saj-seo.php';
+require_once SAJ_DIR . 'includes/class-saj-reviews.php';
+require_once SAJ_DIR . 'includes/class-saj-template.php';
+require_once SAJ_DIR . 'includes/class-saj-shortcodes.php';
+require_once SAJ_DIR . 'includes/class-saj-blocks.php';
+require_once SAJ_DIR . 'includes/class-saj-publisher.php';
+require_once SAJ_DIR . 'includes/class-saj-installer.php';
+require_once SAJ_DIR . 'includes/class-saj-leads.php';
+require_once SAJ_DIR . 'includes/class-saj-gbp.php';
+require_once SAJ_DIR . 'includes/class-saj-menu.php';
+require_once SAJ_DIR . 'includes/class-saj-admin.php';
+require_once SAJ_DIR . 'includes/class-saj-redirects.php';
+
+SAJ_SEO::init();
+SAJ_Reviews::init();
+SAJ_Template::init();
+SAJ_Shortcodes::init();
+SAJ_Blocks::init();
+SAJ_Publisher::init();
+SAJ_Leads::init();
+SAJ_GBP::init();
+SAJ_Menu::init();
+SAJ_Redirects::init();
+if ( is_admin() ) SAJ_Admin::init();
+
+register_deactivation_hook( __FILE__, function () {
+	wp_clear_scheduled_hook( SAJ_Reviews::HOOK );
+	wp_clear_scheduled_hook( SAJ_Publisher::HOOK );
+} );

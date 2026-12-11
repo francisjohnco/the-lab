@@ -1,0 +1,23 @@
+/* SAJMedia Site: blocks added to pages that use the theme design */
+.saj-blk{margin:56px 0 24px;padding:36px;border-radius:22px;background:#0c302c;color:#e9f5f0;font-family:inherit;clear:both}
+.saj-blk *{box-sizing:border-box}
+.saj-blk__k{display:block;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#14f29c;margin-bottom:10px}
+.saj-blk h2{color:#fff!important;font-size:clamp(26px,3vw,34px)!important;line-height:1.15!important;margin:0 0 10px!important}
+.saj-blk p{color:#a9c6be!important;margin:0 0 22px!important;max-width:640px}
+.saj-blk__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.saj-blk__t{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff!important;text-decoration:none!important;font-weight:600;font-size:15px;transition:background .3s,border-color .3s,transform .3s}
+.saj-blk__t:hover{background:rgba(20,242,156,.1);border-color:rgba(20,242,156,.45);transform:translateY(-2px)}
+.saj-blk__t i{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(20,242,156,.14);color:#14f29c}
+.saj-blk__t svg{width:18px;height:18px}
+.saj-blk__all{display:inline-block;margin-top:20px;color:#14f29c!important;font-weight:600;text-decoration:none!important}
+.saj-blk--cta{background:linear-gradient(135deg,#0f3b36,#0a2a26)}
+.saj-blk__btns{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.saj-blk__btn{display:inline-block;padding:15px 24px;border-radius:12px;background:linear-gradient(100deg,#12908a,#14f29c);color:#08241f!important;font-weight:700;text-decoration:none!important;transition:transform .3s,box-shadow .3s;box-shadow:0 10px 30px -10px rgba(20,242,156,.6)}
+.saj-blk__btn:hover{transform:translateY(-2px)}
+.saj-blk__link{color:#14f29c!important;font-weight:600;text-decoration:none!important}
+@media (max-width:600px){.saj-blk{padding:26px 20px}.saj-blk__grid{grid-template-columns:1fr 1fr}.saj-blk__btn{width:100%;text-align:center}}
+.saj-gbp{font-size:1.08em}
+.saj-gbp__go{margin:1.6em 0 .8em}
+.saj-gbp__go .saj-blk__btn{font-size:1.05em;padding:17px 28px;box-sizing:border-box;max-width:100%;white-space:normal;text-align:center}
+@media(max-width:600px){.saj-gbp__go .saj-blk__btn{display:block;width:100%;padding:16px 18px;font-size:1em}}
+.saj-gbp__more{font-size:.9em;opacity:.75}

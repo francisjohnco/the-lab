@@ -1,0 +1,90 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+/*
+ * Install source for every page this plugin manages.
+ * kind: home | hub | trade | library
+ * After install, pages can be edited in WordPress like any other page.
+ */
+require_once SAJ_DIR . 'content/builders.php';
+require_once SAJ_DIR . 'content/v2.php';
+
+$c = saj_copy();
+$cat = function ( $k ) use ( $c ) { return $c['cats'][ $k ]; };
+$svc = function ( $k ) use ( $c ) { return $c['services'][ $k ]; };
+
+$pages = array(
+	'home' => array(
+		'title' => 'Home', 'nav' => 'Homepage', 'slug' => 'home', 'kind' => 'home',
+		'seo_title' => 'Marketing Agency in Sioux Falls, SD | SAJMedia',
+		'seo_desc'  => 'Marketing for home service businesses in Sioux Falls, SD. Find out what is worth paying for and get more calls from your own Google profile.',
+		'keyword'   => 'marketing agency sioux falls',
+		'content'   => saj_v2_home(),
+	),
+);
+/* Hubs first, so their pages exist before the pages that sit under them. */
+$hubs = array(
+	'hub'     => array( 'hsm', 'home-service-marketing', 'Home Service Marketing', 'home service marketing' ),
+	'hub-im'  => array( 'im', 'internet-marketing-service', 'Internet Marketing Service', 'internet marketing service sioux falls' ),
+	'hub-web' => array( 'web', 'website-designer', 'Website Designer', 'website designer sioux falls' ),
+	'hub-mc'  => array( 'mc', 'marketing-consultant', 'Marketing Consultant', 'marketing consultant sioux falls' ),
+);
+foreach ( $hubs as $hk => $h ) {
+	$cc = $cat( $h[0] );
+	$pages[ $hk ] = array(
+		'title' => $h[2], 'nav' => $h[2], 'slug' => $h[1], 'kind' => 'hub',
+		'seo_title' => $cc['title'], 'seo_desc' => $cc['meta'], 'keyword' => $h[3],
+		'content'   => saj_v2_hub( $hk, $h[0] ),
+	);
+}
+$slugs = saj_v2_slugs();
+foreach ( saj_v2_silos() as $hk => $keys ) {
+	foreach ( $keys as $key ) {
+		$sc = $svc( saj_v2_svc_copy_key( $key ) );
+		$name = preg_replace( '/ in Sioux Falls, SD$/', '', $sc['h1'] );
+		$entry = array(
+			'title' => $name, 'nav' => $name, 'slug' => $slugs[ $key ], 'parent' => $hk, 'kind' => 'rra' === $key ? 'landing' : ( 0 === strpos( $key, 'trade-' ) ? 'trade' : 'service' ),
+			'seo_title' => $sc['title'], 'seo_desc' => $sc['meta'], 'keyword' => strtolower( $name ),
+			'content'   => saj_v2_service( $key, $hk, $hubs[ $hk ][2], '/' . $hubs[ $hk ][1] . '/' ),
+		);
+		if ( 0 === strpos( $key, 'trade-' ) ) $entry['trade'] = substr( $key, 6 );
+		$pages[ $key ] = $entry;
+	}
+}
+$pages['locations'] = array(
+	'title' => 'Locations', 'nav' => 'Locations', 'slug' => 'locations', 'kind' => 'locations',
+	'seo_title' => 'Areas We Serve Around Sioux Falls, SD | SAJMedia',
+	'seo_desc'  => 'SAJMedia works with home service businesses in Sioux Falls, Brandon, Harrisburg, Tea, Hartford, Dell Rapids, Canton, Lennox and nearby towns.',
+	'keyword'   => 'marketing agency near sioux falls',
+	'content'   => saj_v2_locations(),
+);
+$pages['library'] = array(
+	'title' => 'Home Service Marketing Articles', 'nav' => 'Articles library', 'slug' => 'home-service-marketing-articles', 'kind' => 'library',
+	'seo_title' => 'Marketing Guides for Home Service Businesses | SAJMedia',
+	'seo_desc'  => 'Plain English guides on Google Business Profile, reviews, local SEO and websites for contractors and home service companies. New guides every week.',
+	'keyword'   => 'marketing guides for home service',
+	'content'   => saj_build_library(),
+);
+require_once SAJ_DIR . 'content/landing.php';
+$pages['reviewapp'] = array(
+	'title' => 'Free Review App', 'nav' => 'Free Review App', 'slug' => 'free-review-app', 'kind' => 'landing',
+	'seo_title' => 'Free Review App for Google Reviews | SAJMedia',
+	'seo_desc'  => 'Ask customers for Google reviews by text, email or QR code with the free RankAPro review app. We build it for you and call to set it up. No cost, no contract.',
+	'keyword'   => 'free review app',
+	'content'   => saj_build_review_app(),
+);
+require_once SAJ_DIR . 'content/community.php';
+$pages['community'] = array(
+	'title' => 'Community Recommends', 'nav' => 'Community Recommends', 'slug' => 'community-recommends', 'kind' => 'community',
+	'seo_title' => 'Community Recommends, Sioux Falls Businesses We Love | SAJMedia',
+	'seo_desc'  => 'Sioux Falls businesses and resources we think locals should know about, and why we recommend them. No paid placement.',
+	'keyword'   => 'sioux falls businesses we recommend',
+	'content'   => saj_build_community_hub(),
+);
+foreach ( saj_community_features() as $key => $b ) {
+	$pages[ 'cr-' . $key ] = array(
+		'title' => 'Community Recommend: ' . $b['name'], 'nav' => 'Feature: ' . $b['name'], 'slug' => saj_cr_slug( $key ), 'kind' => 'feature',
+		'seo_title' => $b['seo_title'], 'seo_desc' => $b['seo_desc'], 'keyword' => $b['keyword'],
+		'content'   => saj_build_community_feature( $key ),
+	);
+}
+return $pages;

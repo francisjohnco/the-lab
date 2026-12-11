@@ -93,7 +93,7 @@ Old pages to retire with redirects: Local Starter and Local Pro package pages (o
 
 ## Primary CTA
 
-Book a call with Francis on /call/. Secondary: the deep analysis ($249, credited toward setup) and the free Revenue Recovery Analysis (24 hours, based on availability). Phone number in the footer only.
+Changed by Francis on December 10, 2026: the main button everywhere is the free Revenue Recovery Analysis ("Get my free Revenue Recovery Analysis", short form "Get my free analysis"). The second button is "Book a no-pressure call" to /call/. Buttons no longer say "Book a call with Francis". Phone number in the footer only.
 
 ## Open questions for Francis
 
