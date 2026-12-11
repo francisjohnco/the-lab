@@ -9,6 +9,7 @@ class SAJ_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_saj_action', array( __CLASS__, 'handle' ) );
 		add_action( 'admin_post_saj_save', array( __CLASS__, 'save' ) );
+		add_action( 'admin_post_saj_orphans', array( __CLASS__, 'save_orphans' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( SAJ_FILE ), function ( $l ) {
 			array_unshift( $l, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">Setup</a>' );
 			return $l;
@@ -274,7 +275,35 @@ class SAJ_Admin {
 		echo '<h2>Old addresses that now redirect</h2><p style="max-width:860px">Every old link goes to its new page with a permanent (301) redirect, and links inside your pages and articles are pointed straight at the new address. A redirect only turns on once its new page is live. Turn this off in Settings if you ever need to.</p><table class="widefat striped" style="max-width:1250px"><thead><tr><th>Old address</th><th>Goes to</th><th>Status</th></tr></thead><tbody>';
 		foreach ( SAJ_Redirects::rows() as $r ) echo '<tr><td><code>' . esc_html( $r[0] ) . '</code>' . ( $r[3] ? ' <span style="color:#646970">(old page still published, visitors are redirected; you can move it to the trash)</span>' : '' ) . '</td><td><code>' . esc_html( $r[1] ) . '</code></td><td>' . ( ! saj_opt( 'redirects_on' ) ? '<span style="color:#996800">Redirects off</span>' : ( $r[2] ? '<span style="color:#008a20">Redirecting</span>' : '<span style="color:#996800">Waits until the new page is live</span>' ) ) . '</td></tr>';
 		echo '</tbody></table>';
+		$orph = SAJ_Redirects::orphans();
+		echo '<h2>Old pages with no new home yet</h2>';
+		if ( ! $orph ) echo '<p style="color:#008a20">None. Every published page is either part of the new site, a kept page, an article or redirected.</p>';
+		else {
+			$opts = array( '' => 'Keep it as it is' ); $opts['/'] = 'Homepage';
+			foreach ( saj_registry() as $k => $pg ) if ( ! empty( $pg['slug'] ) && 'home' !== $k ) $opts[ '/' . SAJ_Installer::path( $pg ) . '/' ] = $pg['nav'] . ' (/' . SAJ_Installer::path( $pg ) . '/)';
+			echo '<p style="max-width:860px">These are published, but nothing points them at the new site. Pick where each one should go. Leave a page on Keep it as it is when it is still in use, like a tool or a sign up page. Saving turns the redirect on and moves the old page to draft, so it leaves the sitemap. Nothing is deleted.</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+			wp_nonce_field( 'saj_orphans' ); echo '<input type="hidden" name="action" value="saj_orphans"><table class="widefat striped" style="max-width:1250px"><thead><tr><th>Old page</th><th>Send it to</th></tr></thead><tbody>';
+			foreach ( $orph as $o ) { echo '<tr><td><code>' . esc_html( $o['path'] ) . '</code><br><span style="color:#646970">' . esc_html( $o['title'] ) . '</span></td><td><select name="to[' . (int) $o['id'] . ']">'; foreach ( $opts as $v => $l ) echo '<option value="' . esc_attr( $v ) . '">' . esc_html( $l ) . '</option>'; echo '</select><br><span style="color:#646970">Suggested: <code>' . esc_html( $o['suggest'] ) . '</code></span></td></tr>'; }
+			echo '</tbody></table><p><button class="button button-primary">Save redirects</button></p></form>';
+		}
+		$ret = (array) get_option( 'saj_retired', array() );
+		if ( $ret ) echo '<p style="max-width:860px;color:#646970">Moved to draft because they now redirect: ' . esc_html( implode( ', ', $ret ) ) . '. To bring one back, publish it again from Pages.</p>';
 		echo '<p style="max-width:860px;color:#646970">Pages use the <em>SAJMedia Design (full page)</em> template. Links to anything that is not published yet show to visitors as plain text, so nothing ever points to a missing page. Search titles are written to: <strong>' . esc_html( SAJ_SEO::names() ) . '</strong>.</p>';
+	}
+
+	/* Old pages Francis pointed at the new site: redirect on, old page to draft. */
+	public static function save_orphans() {
+		if ( ! current_user_can( 'edit_pages' ) || ! check_admin_referer( 'saj_orphans' ) ) wp_die( 'Not allowed' );
+		$extra = (array) get_option( 'saj_extra_redirects', array() ); $ret = (array) get_option( 'saj_retired', array() );
+		foreach ( (array) ( $_POST['to'] ?? array() ) as $id => $to ) { // phpcs:ignore
+			$to = sanitize_text_field( wp_unslash( $to ) ); $p = get_post( (int) $id );
+			if ( ! $to || ! $p || 'page' !== $p->post_type ) continue;
+			$path = trim( (string) get_page_uri( $p ), '/' ); $extra[ $path ] = $to;
+			wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) ); update_post_meta( $p->ID, '_saj_retired', current_time( 'mysql' ) ); $ret[ $p->ID ] = '/' . $path . '/';
+		}
+		update_option( 'saj_extra_redirects', $extra, false ); update_option( 'saj_retired', $ret, false );
+		if ( function_exists( 'sg_cachepress_purge_cache' ) ) sg_cachepress_purge_cache();
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url() ); exit;
 	}
 
 	private static function tab_articles() {
