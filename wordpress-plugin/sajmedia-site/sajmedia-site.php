@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SAJMedia Site
  * Description: SAJMedia website: homepage, four category hubs mirroring the Google Business Profile, 19 service pages, redirects from old pages, daily article publishing and live Google rating. Adds the "SAJMedia Design (full page)" template.
- * Version: 2.3.2
+ * Version: 2.3.3
  * Author:      SAJMedia
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAJ_VER', '2.3.2' );
+define( 'SAJ_VER', '2.3.3' );
 define( 'SAJ_FILE', __FILE__ );
 define( 'SAJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAJ_URL', plugin_dir_url( __FILE__ ) );
@@ -79,6 +79,22 @@ function saj_url( $path ) {
 /* RevenueIQ website tracker (visits, phone taps, form sends) on every front end page.
    Mandatory on every site SAJMedia builds. Logged in editors are skipped so your own visits do not count. */
 add_action( 'wp_footer', 'saj_revenueiq_tracker', 99 );
+
+/* SiteGround Speed Optimizer's "Combine JavaScript" folds the tracker into its combined file, where it can no
+   longer find its own site key, so no visit is ever counted. Keep TownScore's tracker out of the combined file. */
+add_filter( 'sgo_javascript_combine_excluded_external_paths', function ( $paths ) {
+	$paths   = (array) $paths;
+	$paths[] = 'mytownscore.com';
+	return array_values( array_unique( $paths ) );
+} );
+
+/* The site key also goes in a meta tag, which speed plugins never combine, so the tracker can always find it. */
+add_action( 'wp_head', function () {
+	if ( is_admin() || current_user_can( 'edit_posts' ) ) return;
+	$raw = (string) saj_opt( 'riq_site' );
+	$key = preg_match( '/data-site\s*=\s*["\']?([A-Za-z0-9_-]+)/', $raw, $m ) ? $m[1] : preg_replace( '/[^A-Za-z0-9_-]/', '', $raw );
+	if ( $key ) echo '<meta name="townscore-site" content="' . esc_attr( $key ) . '">' . "\n";
+}, 2 );
 
 /* 2.3.2: pasting the whole tracker line in 2.3.1 and earlier saved an empty key, which switched the tracker off.
    Put SAJMedia's key back once. Anyone can still clear it on purpose afterwards. */
