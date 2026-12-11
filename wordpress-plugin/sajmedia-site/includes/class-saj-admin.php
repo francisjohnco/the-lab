@@ -385,7 +385,7 @@ class SAJ_Admin {
 		$f( 'days', 'Open days' );
 		$f( 'hours', 'Hours' );
 		echo '</table><h2>Where buttons go</h2><table class="form-table">';
-		$f( 'rra_url', 'Free Revenue Recovery Analysis', 'The main button on every page ("Get my free analysis").' );
+		$f( 'rra_url', 'Free Revenue Recovery Analysis', 'The main button on every page ("Find my revenue leaks").' );
 		$f( 'book_url', 'Booking page', 'Every "Book a no-pressure call" button. Your booking page is /call/. Bookings and forms there also go to your TownScore leads.' );
 		$f( 'pricing_url', 'Pricing page' );
 		$f( 'calc_url', 'Revenue calculator' );

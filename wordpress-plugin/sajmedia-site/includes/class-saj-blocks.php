@@ -72,7 +72,7 @@ class SAJ_Blocks {
 		$t     = saj_trades();
 		$trade = isset( $t[ $key ] ) ? $t[ $key ] : null;
 		$title = $trade ? 'Want more ' . saj_trade_lc( $key ) . ' calls from Google?' : 'Want more calls from Google?';
-		$out   = '<aside class="saj-blk saj-blk--cta"><span class="saj-blk__k">Free Revenue Recovery Analysis</span><h2>' . esc_html( $title ) . '</h2><p>The free version scores your visibility, reviews, authority and repeat customers and shows your biggest revenue leak, usually within 24 hours.</p><div class="saj-blk__btns"><a class="saj-blk__btn" href="' . esc_url( saj_url( saj_opt( 'rra_url' ) ) ) . '">Get my free analysis</a><a class="saj-blk__link" href="' . esc_url( saj_url( saj_opt( 'book_url' ) ) ) . '">Book a no-pressure call</a>';
+		$out   = '<aside class="saj-blk saj-blk--cta"><span class="saj-blk__k">Free Revenue Recovery Analysis</span><h2>' . esc_html( $title ) . '</h2><p>The free version scores your visibility, reviews, authority and repeat customers and shows your biggest revenue leak, usually within 24 hours.</p><div class="saj-blk__btns"><a class="saj-blk__btn" href="' . esc_url( saj_url( saj_opt( 'rra_url' ) ) ) . '">Find my revenue leaks</a><a class="saj-blk__link" href="' . esc_url( saj_url( saj_opt( 'book_url' ) ) ) . '">Book a no-pressure call</a>';
 		if ( $trade && saj_link_ok( saj_trade_url( $trade ) ) ) $out .= '<a class="saj-blk__link" href="' . esc_url( saj_url( saj_trade_url( $trade ) ) ) . '">' . esc_html( saj_trade_title( $trade ) ) . ' &rarr;</a>';
 		return $out . '</div></aside>';
 	}

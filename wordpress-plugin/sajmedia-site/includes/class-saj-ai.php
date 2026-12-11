@@ -11,6 +11,35 @@ class SAJ_AI {
 	public static function init() {
 		add_action( 'parse_request', array( __CLASS__, 'serve' ), 0 );
 		add_action( 'wp_head', array( __CLASS__, 'head_link' ), 2 );
+		add_filter( 'robots_txt', array( __CLASS__, 'robots' ), 20, 2 );
+	}
+
+	/* Point search engines at the sitemap from robots.txt too. */
+	public static function robots( $out, $public ) {
+		if ( ! $public ) return $out;
+		$line = 'Sitemap: ' . home_url( '/sajmedia-sitemap.xml' );
+		return false === strpos( $out, $line ) ? rtrim( $out ) . "\n" . $line . "\n" : $out;
+	}
+
+	/*
+	 * /sajmedia-sitemap.xml lists every live page this plugin builds plus published articles,
+	 * so it works the same whichever SEO plugin is active. Pages hidden from Google,
+	 * the thank-you page and the short GBP posts are left out.
+	 */
+	public static function sitemap() {
+		$hide = (array) saj_opt( 'noindex' );
+		$urls = array( home_url( '/' ) => time() );
+		foreach ( saj_registry() as $key => $p ) {
+			$t = SAJ_Installer::target( $key, $p );
+			if ( ! $t || 'publish' !== $t->post_status || in_array( $t->post_name, $hide, true ) || false !== strpos( $t->post_name, 'thank' ) ) continue;
+			$urls[ get_permalink( $t ) ] = strtotime( $t->post_modified_gmt . ' UTC' );
+		}
+		$args = array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 500, 'meta_query' => array( array( 'key' => '_saj_gbp', 'compare' => 'NOT EXISTS' ) ) );
+		if ( class_exists( 'SAJ_GBP' ) && method_exists( 'SAJ_GBP', 'cat_id' ) && SAJ_GBP::cat_id() ) $args['category__not_in'] = array( SAJ_GBP::cat_id() );
+		foreach ( get_posts( $args ) as $a ) $urls[ get_permalink( $a ) ] = strtotime( $a->post_modified_gmt . ' UTC' );
+		$o = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+		foreach ( $urls as $u => $m ) $o .= '<url><loc>' . esc_url( $u ) . '</loc><lastmod>' . gmdate( 'Y-m-d', $m ? $m : time() ) . '</lastmod></url>' . "\n";
+		return $o . '</urlset>' . "\n";
 	}
 
 	public static function head_link() {
@@ -21,6 +50,12 @@ class SAJ_AI {
 		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore
 		$home = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
 		if ( $home && 0 === strpos( $path, $home ) ) $path = trim( substr( $path, strlen( $home ) ), '/' );
+		if ( 'sajmedia-sitemap.xml' === $path ) {
+			header( 'Content-Type: application/xml; charset=utf-8' );
+			header( 'X-Robots-Tag: noindex, follow' );
+			echo self::sitemap(); // phpcs:ignore
+			exit;
+		}
 		if ( 'llms.txt' !== $path ) return;
 		nocache_headers();
 		header( 'Content-Type: text/plain; charset=utf-8' );

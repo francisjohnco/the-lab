@@ -27,7 +27,7 @@ $saj_tel  = saj_tel();
 	</div>
 </header>
 <div class="drawer" id="saj-drawer">
-	<nav aria-label="Mobile"><?php echo $saj_menu; // phpcs:ignore ?></nav>
+	<nav aria-label="Mobile"><?php echo SAJ_Template::menu( SAJ_Template::mobile_items() ); // phpcs:ignore ?></nav>
 	<div class="drawer__cta">
 		<a href="<?php echo esc_url( $saj_cta[1] ); ?>" class="btn btn-primary"><?php echo esc_html( $saj_cta[0] ); ?> <?php echo saj_icon( 'arrow' ); // phpcs:ignore ?></a>
 	</div>

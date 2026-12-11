@@ -180,21 +180,36 @@ class SAJ_Template {
 		);
 	}
 
-	/* Main button everywhere: the free analysis first. Booking a call is the second step. */
-	public static function cta() {
-		return array( 'Get my free analysis', saj_url( saj_opt( 'rra_url' ) ) );
+	/* Phone menu (Francis, Dec 2026): Home, Services opening to the four categories, Guides, Locations. */
+	public static function mobile_items() {
+		return array(
+			array( 'Home', '/' ),
+			array( 'Services', '#', array(
+				array( 'Home service marketing', saj_opt( 'hub_url' ) ),
+				array( 'Internet marketing', '/internet-marketing-service/' ),
+				array( 'Website design', '/website-designer/' ),
+				array( 'Marketing consulting', '/marketing-consultant/' ),
+			) ),
+			array( 'Guides', '/home-service-marketing-articles/' ),
+			array( 'Locations', '/locations/' ),
+		);
 	}
 
-	public static function menu() {
-		if ( has_nav_menu( 'saj_primary' ) ) {
+	/* Main button everywhere: the free analysis first. Booking a call is the second step. */
+	public static function cta() {
+		return array( 'Find my revenue leaks', saj_url( saj_opt( 'rra_url' ) ) );
+	}
+
+	public static function menu( $items = null ) {
+		if ( null === $items && has_nav_menu( 'saj_primary' ) ) {
 			return wp_nav_menu( array( 'theme_location' => 'saj_primary', 'container' => false, 'menu_class' => 'menu', 'depth' => 2, 'echo' => false, 'fallback_cb' => false ) );
 		}
 		$cur = trailingslashit( (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH ) );
 		$out = '<ul class="menu">';
-		foreach ( self::items() as $i ) {
+		foreach ( ( null === $items ? self::items() : $items ) as $i ) {
 			$kids = array();
 			if ( ! empty( $i[2] ) ) foreach ( $i[2] as $k ) if ( saj_link_ok( $k[1] ) ) $kids[] = $k;
-			$top_ok = saj_link_ok( $i[1] );
+			$top_ok = '#' !== $i[1] && saj_link_ok( $i[1] );
 			if ( ! $top_ok && ! $kids ) continue;
 			$active = ( false === strpos( $i[1], '#' ) && trailingslashit( (string) wp_parse_url( saj_url( $i[1] ), PHP_URL_PATH ) ) === $cur ) ? ' current-menu-item' : '';
 			$out   .= '<li class="' . ( $kids ? 'menu-item-has-children' : '' ) . $active . '">';

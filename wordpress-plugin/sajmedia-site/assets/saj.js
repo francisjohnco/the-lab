@@ -34,7 +34,7 @@
       burger.addEventListener('click', function () { setOpen(!hdr.classList.contains('is-open')); });
       d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hdr.classList.contains('is-open')) setOpen(false); });
       qa('.drawer a').forEach(function (a) {
-        a.addEventListener('click', function () { if ((a.getAttribute('href') || '').indexOf('#') !== -1) setOpen(false); });
+        a.addEventListener('click', function () { var h = a.getAttribute('href') || ''; if (h !== '#' && h.indexOf('#') !== -1) setOpen(false); });
       });
     }
 
