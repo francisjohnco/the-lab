@@ -16,8 +16,8 @@ Under the H1: For home service businesses in Sioux Falls, SD, Brandon, Harrisbur
 
 Hook: You shouldn't keep paying for marketing that doesn't make your phone ring.
 
-Primary button: Book a call with Francis
-Secondary link: Start with a free Revenue Recovery Analysis
+Primary button: Find my revenue leaks (the free leak check)
+Secondary button: Get my Revenue Recovery Plan (books a call)
 
 Notes for the build:
 - The H1 is the exact primary category, as the build check requires. City and state sit in the line under it.
@@ -275,16 +275,16 @@ I look at four things that bring in work for a home service business: whether pe
 
 You get a straight answer on what to keep, what to fix and what to stop paying for. Then you decide what to do, with me or without me.
 
-#### Revenue recovery analysis
+#### Revenue Recovery Plan
 
 You probably know something isn't working. You just can't tell which part.
 
-The free version scores your visibility, reviews, authority and repeat customers and shows your biggest revenue leak, usually within 24 hours. The deep analysis is $249, goes through what to fix and what to stop paying for, and is credited toward setup if you hire me.
+Start with the free leak check, which shows in about a minute what your spots on Google Maps are costing you. Then on the call I show you where your revenue is leaking and which engines would win it back.
 
 SEO
 - Title: Marketing Consultant in Sioux Falls, SD | SAJMedia
 - Meta: Find out what's working in your marketing and what to stop paying for. A Sioux Falls marketing consultant for home service businesses.
-- Links: homepage; Revenue recovery analysis page
+- Links: homepage; Revenue Recovery Plan page
 
 Quality Score: 86/100
 
@@ -294,5 +294,5 @@ Quality Score: 86/100
 
 - Primary category page uses the reworded H1 "Home Service Marketing in Sioux Falls, SD"; the other three use the exact Google category name plus location, as LAB requires.
 - The trade, service and analysis headings must match the service names on the Google profile word for word. The profile's Website designer services change to "Contractor website design" and "Website hosting and care", "Business citations" becomes "Business citation services", and the old Local Starter and Local Pro package services come off.
-- Francis to confirm: "fix what breaks" under Website hosting and care, and that the free Revenue Recovery Analysis is still free and usually back within 24 hours.
+- Francis to confirm: "fix what breaks" under Website hosting and care, and that the Revenue Recovery Plan call is free (renamed from Revenue Recovery Analysis on December 11, 2026; the $249 deep analysis is no longer on the page).
 - Local facts used are logged in used-local-facts.md.

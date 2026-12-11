@@ -60,7 +60,7 @@ Posts and photos keep your profile active, and they show the next homeowner that
 
 You can test one, but you'll usually pay for leads other companies get too. Calls from your own Google profile and website are yours alone.
 
-In a Revenue Recovery Analysis I look at what each lead source costs you per job, so you know which ones to keep.
+In a Revenue Recovery Plan I look at what each lead source costs you per job, so you know which ones to keep.
 
 ### How many reviews does a tree service need to rank well?
 

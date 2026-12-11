@@ -12,7 +12,7 @@ H1: Marketing Agency in Brandon, SD
 
 Hero 1: SAJMedia helps home service businesses in Brandon, the I-90 town just east of Sioux Falls, get more calls from their own Google profile and website. You shouldn't keep paying for marketing that doesn't make your phone ring.
 
-Hero 2: Start with a free Revenue Recovery Analysis, or book a no-pressure call below.
+Hero 2: Start with the free revenue leak check, or get your Revenue Recovery Plan below.
 
 Intro H2: Why Brandon Business Owners Trust SAJMedia
 
@@ -90,7 +90,7 @@ H1: Marketing Agency in Harrisburg, SD
 
 Hero 1: SAJMedia helps home service businesses in Harrisburg, the fast growing town just south of Sioux Falls, turn new neighbors into steady calls. You shouldn't keep paying for marketing that doesn't make your phone ring.
 
-Hero 2: Start with a free Revenue Recovery Analysis, or book a no-pressure call below.
+Hero 2: Start with the free revenue leak check, or get your Revenue Recovery Plan below.
 
 Intro H2: Why Harrisburg Business Owners Trust SAJMedia
 
@@ -168,7 +168,7 @@ H1: Marketing Agency in Tea, SD
 
 Hero 1: SAJMedia helps home service businesses in Tea, the young, growing town on I-29 southwest of Sioux Falls, get found by the families moving in. You shouldn't keep paying for marketing that doesn't make your phone ring.
 
-Hero 2: Start with a free Revenue Recovery Analysis, or book a no-pressure call below.
+Hero 2: Start with the free revenue leak check, or get your Revenue Recovery Plan below.
 
 Intro H2: Why Tea Business Owners Trust SAJMedia
 
@@ -246,7 +246,7 @@ H1: Marketing Agency in Dell Rapids, SD
 
 Hero 1: SAJMedia helps home service businesses in Dell Rapids, the quartzite river town north of Sioux Falls, get calls from neighbors before they search Sioux Falls. You shouldn't keep paying for marketing that doesn't make your phone ring.
 
-Hero 2: Start with a free Revenue Recovery Analysis, or book a no-pressure call below.
+Hero 2: Start with the free revenue leak check, or get your Revenue Recovery Plan below.
 
 Intro H2: Why Dell Rapids Business Owners Trust SAJMedia
 
@@ -324,7 +324,7 @@ H1: Marketing Agency in Canton, SD
 
 Hero 1: SAJMedia helps home service businesses in Canton, the Lincoln County seat on US Highway 18, get calls from their own Google profile and website. You shouldn't keep paying for marketing that doesn't make your phone ring.
 
-Hero 2: Start with a free Revenue Recovery Analysis, or book a no-pressure call below.
+Hero 2: Start with the free revenue leak check, or get your Revenue Recovery Plan below.
 
 Intro H2: Why Canton Business Owners Trust SAJMedia
 

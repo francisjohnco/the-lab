@@ -36,7 +36,7 @@ Why: it is Francis's mission in his own words (owners should not waste money on 
 
 Placement: the hero opens with the Hook sentence alone. The full Impact Hook closes the homepage right before the booking button.
 
-Accuracy rule: "what to fix and what to stop paying for" is the paid deep analysis. No page may call it free. The free Revenue Recovery Analysis can be offered next to it as the lighter first step.
+Accuracy rule: "what to fix and what to stop paying for" is the paid deep analysis. No page may call it free. The free Revenue Recovery Plan can be offered next to it as the lighter first step.
 
 ### Approved lines saved for other sections (not the controlling idea)
 
@@ -85,7 +85,7 @@ The menu lists the four category hubs plus one Locations hub. One keyword per pa
 | 21 | Contractor Website Design | Website designer | contractor website design |
 | 22 | Website Hosting and Care | Website designer | website hosting and maintenance |
 | 23 | Marketing Consulting hub | Marketing consultant | marketing consultant sioux falls |
-| 24 | Revenue Recovery Analysis | Marketing consultant | marketing audit for home service businesses |
+| 24 | Revenue Recovery Plan | Marketing consultant | marketing audit for home service businesses |
 
 Outside the 24 (utility, not counted): /call/ booking page, contact (forms only), pricing, about Francis, Community Recommends (footer only), thank you (noindex), Locations hub. After launch, 2 area pages a month: Brandon, Harrisburg, Tea, Hartford, Dell Rapids, Canton, Lennox, then landmark pages, following the 30% heat map rule.
 
@@ -93,7 +93,7 @@ Old pages to retire with redirects: Local Starter and Local Pro package pages (o
 
 ## Primary CTA
 
-Changed by Francis on December 10, 2026: the main button everywhere is the free Revenue Recovery Analysis ("Get my free Revenue Recovery Analysis", short form "Get my free analysis"). The second button is "Book a no-pressure call" to /call/. Buttons no longer say "Book a call with Francis". Phone number in the footer only.
+Changed by Francis on December 10, 2026: the main button everywhere is the free Revenue Recovery Plan ("Get my free Revenue Recovery Plan", short form "Get my free analysis"). The second button is "Book a no-pressure call" to /call/. Buttons no longer say "Book a call with Francis". Phone number in the footer only.
 
 ## Open questions for Francis
 
