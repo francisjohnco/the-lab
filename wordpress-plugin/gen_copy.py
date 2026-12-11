@@ -56,7 +56,25 @@ for key,start,end in [('hsm','## Page 2.','## Page 15.'),('im','## Page 15.','##
         descs.append([dh.strip(),paras(db)])
     list_h = 'Pick your trade' if key=='hsm' else ''
     cats[key]={'h1':h1,'hook':hook,'intro_h':intro_h.strip(),'intro':paras(intro),'list_h':list_h,'descs':descs,'title':title,'meta':meta}
-out={'services':svc,'cats':cats,'home_desc':home_desc}
+
+# location pages (resources/location-pages.md)
+towns={}
+lp=open(R+'/location-pages.md').read()
+for blk in re.split(r'^## PAGE: ',lp,flags=re.M)[1:]:
+    slug=blk.split('\n',1)[0].strip()
+    g=lambda k: re.search(r'^'+k+r': (.*)$',blk,re.M).group(1).strip()
+    body,seo=blk.split('\nSEO\n')
+    seo=seo.split('\n---')[0]
+    proof=[re.match(r'- \*\*(.*?)\*\*\s*(.*)',l).groups() for l in re.search(r'^Proof:\n((?:- .*\n)+)',body,re.M).group(1).strip().split('\n')]
+    rows=[];extra=[]
+    for p in re.split(r'^### ',body,flags=re.M)[1:]:
+        h,rest=p.split('\n',1); ps=paras(rest)
+        (rows if len(rows)<4 else extra).append([h.strip(),ps])
+    towns[slug]={'h1':g('H1'),'hero':[g('Hero 1'),g('Hero 2')],'intro_h':g('Intro H2'),'intro':g('Intro'),'proof':[list(x) for x in proof],
+        'rows':rows,'extra':extra,'title':re.search(r'- Title: (.*)',seo).group(1).strip(),'meta':re.search(r'- Meta: (.*)',seo).group(1).strip(),
+        'name':g('H1').replace('Marketing Agency in ','').replace(', SD','')}
+    assert len(rows)==4 and len(extra)==4,(slug,len(rows),len(extra))
+out={'services':svc,'cats':cats,'home_desc':home_desc,'towns':towns}
 s=json.dumps(out,ensure_ascii=False,indent=1)
 assert '—' not in s and '–' not in s
 open('/home/claude/saj/build2/sajmedia-site/content/copy.json','w').write(s)

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SAJMedia Site
  * Description: SAJMedia website: homepage, four category hubs mirroring the Google Business Profile, 19 service pages, redirects from old pages, daily article publishing and live Google rating. Adds the "SAJMedia Design (full page)" template.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author:      SAJMedia
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAJ_VER', '2.1.0' );
+define( 'SAJ_VER', '2.2.0' );
 define( 'SAJ_FILE', __FILE__ );
 define( 'SAJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAJ_URL', plugin_dir_url( __FILE__ ) );

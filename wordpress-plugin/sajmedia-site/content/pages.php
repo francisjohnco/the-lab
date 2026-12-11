@@ -7,6 +7,7 @@ defined( 'ABSPATH' ) || exit;
  */
 require_once SAJ_DIR . 'content/builders.php';
 require_once SAJ_DIR . 'content/v2.php';
+require_once SAJ_DIR . 'content/v22.php';
 
 $c = saj_copy();
 $cat = function ( $k ) use ( $c ) { return $c['cats'][ $k ]; };
@@ -33,7 +34,7 @@ foreach ( $hubs as $hk => $h ) {
 	$pages[ $hk ] = array(
 		'title' => $h[2], 'nav' => $h[2], 'slug' => $h[1], 'kind' => 'hub',
 		'seo_title' => $cc['title'], 'seo_desc' => $cc['meta'], 'keyword' => $h[3],
-		'content'   => saj_v2_hub( $hk, $h[0] ),
+		'content'   => saj_v22_hub( $hk, $h[0] ),
 	);
 }
 $slugs = saj_v2_slugs();
@@ -44,7 +45,7 @@ foreach ( saj_v2_silos() as $hk => $keys ) {
 		$entry = array(
 			'title' => $name, 'nav' => $name, 'slug' => $slugs[ $key ], 'parent' => $hk, 'kind' => 'rra' === $key ? 'landing' : ( 0 === strpos( $key, 'trade-' ) ? 'trade' : 'service' ),
 			'seo_title' => $sc['title'], 'seo_desc' => $sc['meta'], 'keyword' => strtolower( $name ),
-			'content'   => saj_v2_service( $key, $hk, $hubs[ $hk ][2], '/' . $hubs[ $hk ][1] . '/' ),
+			'content'   => saj_v22_service( $key, $hk, $hubs[ $hk ][2], '/' . $hubs[ $hk ][1] . '/' ),
 		);
 		if ( 0 === strpos( $key, 'trade-' ) ) $entry['trade'] = substr( $key, 6 );
 		$pages[ $key ] = $entry;
@@ -55,8 +56,16 @@ $pages['locations'] = array(
 	'seo_title' => 'Areas We Serve Around Sioux Falls, SD | SAJMedia',
 	'seo_desc'  => 'SAJMedia works with home service businesses in Sioux Falls, Brandon, Harrisburg, Tea, Hartford, Dell Rapids, Canton, Lennox and nearby towns.',
 	'keyword'   => 'marketing agency near sioux falls',
-	'content'   => saj_v2_locations(),
+	'content'   => saj_v22_locations(),
 );
+/* Town pages under Locations (LAB location page format, resources/location-pages.md). */
+foreach ( $c['towns'] as $tslug => $tw ) {
+	$pages[ 'town-' . $tslug ] = array(
+		'title' => $tw['name'], 'nav' => $tw['name'], 'slug' => $tslug, 'parent' => 'locations', 'kind' => 'town',
+		'seo_title' => $tw['title'], 'seo_desc' => $tw['meta'], 'keyword' => 'marketing agency ' . strtolower( $tw['name'] ),
+		'content'   => saj_v22_town( $tslug ),
+	);
+}
 $pages['library'] = array(
 	'title' => 'Home Service Marketing Articles', 'nav' => 'Articles library', 'slug' => 'home-service-marketing-articles', 'kind' => 'library',
 	'seo_title' => 'Marketing Guides for Home Service Businesses | SAJMedia',

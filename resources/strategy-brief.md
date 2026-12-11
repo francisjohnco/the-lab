@@ -5,7 +5,7 @@ Built from: resources/voc.md, resources/geo.md, the December 2 sales script and 
 
 ## Business name and model
 
-SAJMedia Marketing. A local marketing agency for home service businesses, owned and run by Francis, who takes every sales call himself. Service area business (clients are not seen at an office during posted hours), unless Francis decides otherwise (see Open questions).
+SAJMedia Marketing. A local marketing agency for home service businesses, owned and run by Francis, who takes every sales call himself. Service area business (clients are not seen at an office during posted hours). Francis decided on December 10, 2026 to keep the street address off the Google profile and the website.
 
 ## City, state and service area
 
@@ -99,6 +99,6 @@ Changed by Francis on December 10, 2026: the main button everywhere is the free 
 
 1. Approve the 24 page map, or swap pages.
 3. Hours: 9 to 5 (Sioux Falls Go) or 7 to 5 (profile guide)?
-4. Address: keep 2301 S. Willow Ave public, or hide it as a service area business?
+4. Address: decided December 10, 2026, not public.
 5. Package names on the site: On the Map, Known in Town, Own Your Town (the script still says Get Found and Get Chosen).
 6. Mike McComber's review: still on the profile?

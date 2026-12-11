@@ -52,6 +52,7 @@ class SAJ_Template {
 		if ( ! self::is_saj() ) return;
 		wp_enqueue_style( 'saj', SAJ_URL . 'assets/saj.css', array(), SAJ_VER );
 		wp_enqueue_style( 'saj-v2', SAJ_URL . 'assets/saj-v2.css', array( 'saj' ), SAJ_VER );
+		wp_enqueue_style( 'saj-v22', SAJ_URL . 'assets/saj-v22.css', array( 'saj-v2' ), SAJ_VER );
 		$h = max( 28, min( 80, (int) saj_opt( 'logo_h' ) ) );
 		$f = SAJ_URL . 'assets/fonts/';
 		$css = "body.saj-page{--saj-logo-h:{$h}px}";
