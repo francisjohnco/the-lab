@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SAJMedia Site
  * Description: SAJMedia website: homepage, four category hubs mirroring the Google Business Profile, 19 service pages, redirects from old pages, daily article publishing and live Google rating. Adds the "SAJMedia Design (full page)" template.
- * Version: 2.3.1
+ * Version: 2.3.2
  * Author:      SAJMedia
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAJ_VER', '2.3.1' );
+define( 'SAJ_VER', '2.3.2' );
 define( 'SAJ_FILE', __FILE__ );
 define( 'SAJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAJ_URL', plugin_dir_url( __FILE__ ) );
@@ -79,6 +79,20 @@ function saj_url( $path ) {
 /* RevenueIQ website tracker (visits, phone taps, form sends) on every front end page.
    Mandatory on every site SAJMedia builds. Logged in editors are skipped so your own visits do not count. */
 add_action( 'wp_footer', 'saj_revenueiq_tracker', 99 );
+
+/* 2.3.2: pasting the whole tracker line in 2.3.1 and earlier saved an empty key, which switched the tracker off.
+   Put SAJMedia's key back once. Anyone can still clear it on purpose afterwards. */
+add_action( 'init', function () {
+	if ( get_option( 'saj_riq_fix_232' ) ) return;
+	update_option( 'saj_riq_fix_232', 1, false );
+	$s = get_option( 'saj_settings', array() );
+	if ( is_array( $s ) && isset( $s['riq_site'] ) && '' === trim( (string) $s['riq_site'] ) ) {
+		$s['riq_site'] = saj_defaults()['riq_site'];
+		if ( empty( $s['riq_src'] ) ) $s['riq_src'] = 'https://mytownscore.com/t.js';
+		update_option( 'saj_settings', $s );
+		if ( function_exists( 'sg_cachepress_purge_cache' ) ) sg_cachepress_purge_cache();
+	}
+} );
 
 /* Favicon and phone home screen icon (the S mark) when WordPress has no Site Icon set. */
 add_action( 'wp_head', function () {

@@ -153,7 +153,11 @@ class SAJ_Admin {
 		$tab = isset( $in['tab'] ) ? sanitize_key( $in['tab'] ) : 'settings';
 		$old_hour = (int) $s['pub_hour'];
 		foreach ( array( 'phone', 'email', 'days', 'hours', 'book_url', 'rra_url', 'pricing_url', 'calc_url', 'hub_url', 'founder_photo', 'linkedin', 'facebook', 'logo_url', 'gplaces_key', 'place_id', 'riq_site', 'riq_src' ) as $k ) {
-			if ( isset( $in[ $k ] ) ) $s[ $k ] = sanitize_text_field( $in[ $k ] );
+			if ( ! isset( $in[ $k ] ) ) continue;
+			// The tracker box accepts the whole script line too. Pull the key out before cleaning,
+			// because cleaning removes the script tag and would leave the box empty (tracker off).
+			if ( 'riq_site' === $k && preg_match( '/data-site\s*=\s*["\']?([A-Za-z0-9_-]+)/', wp_unslash( $in[ $k ] ), $mm ) ) { $s[ $k ] = $mm[1]; continue; }
+			$s[ $k ] = sanitize_text_field( $in[ $k ] );
 		}
 		if ( 'settings' === $tab ) {
 			$s['review_count']  = isset( $in['review_count'] ) ? max( 0, (int) $in['review_count'] ) : 0;
