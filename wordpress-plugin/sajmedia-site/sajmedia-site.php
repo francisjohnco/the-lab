@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SAJMedia Site
  * Description: SAJMedia website: homepage, four category hubs mirroring the Google Business Profile, 19 service pages, redirects from old pages, daily article publishing and live Google rating. Adds the "SAJMedia Design (full page)" template.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author:      SAJMedia
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAJ_VER', '2.0.0' );
+define( 'SAJ_VER', '2.1.0' );
 define( 'SAJ_FILE', __FILE__ );
 define( 'SAJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAJ_URL', plugin_dir_url( __FILE__ ) );
@@ -248,6 +248,7 @@ require_once SAJ_DIR . 'includes/class-saj-gbp.php';
 require_once SAJ_DIR . 'includes/class-saj-menu.php';
 require_once SAJ_DIR . 'includes/class-saj-admin.php';
 require_once SAJ_DIR . 'includes/class-saj-redirects.php';
+require_once SAJ_DIR . 'includes/class-saj-ai.php';
 
 SAJ_SEO::init();
 SAJ_Reviews::init();
@@ -259,6 +260,7 @@ SAJ_Leads::init();
 SAJ_GBP::init();
 SAJ_Menu::init();
 SAJ_Redirects::init();
+SAJ_AI::init();
 if ( is_admin() ) SAJ_Admin::init();
 
 register_deactivation_hook( __FILE__, function () {

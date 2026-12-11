@@ -233,6 +233,7 @@ class SAJ_Template {
 				'address'    => array( '@type' => 'PostalAddress', 'addressLocality' => 'Sioux Falls', 'addressRegion' => 'SD', 'addressCountry' => 'US' ),
 				'areaServed' => array_map( function ( $t ) { return array( '@type' => 'City', 'name' => $t . ', SD' ); }, saj_towns() ),
 				'founder'    => array( '@type' => 'Person', 'name' => 'Francis John' ),
+				'knowsAbout' => array( 'Home service marketing', 'Local SEO', 'Google Business Profile optimization', 'Google review management', 'Business citations', 'Contractor website design', 'AI search visibility for local businesses' ),
 			);
 			if ( saj_phone() ) $biz['telephone'] = saj_tel() ? substr( saj_tel(), 4 ) : saj_phone();
 			$same = array_filter( array( saj_opt( 'linkedin' ), saj_opt( 'facebook' ) ) );
@@ -242,6 +243,20 @@ class SAJ_Template {
 				$biz['aggregateRating'] = array( '@type' => 'AggregateRating', 'ratingValue' => SAJ_Reviews::rating_text(), 'reviewCount' => (int) $r['count'] );
 			}
 			$graph[] = $biz;
+		}
+		$kind = get_post_meta( get_queried_object_id(), '_saj_kind', true );
+		$pkey = get_post_meta( get_queried_object_id(), '_saj_page', true );
+		if ( in_array( $kind, array( 'trade', 'service' ), true ) || 'rra' === $pkey ) {
+			$name = preg_replace( '/ in Sioux Falls, SD$/', '', get_the_title( get_queried_object_id() ) );
+			$graph[] = array(
+				'@type'       => 'Service',
+				'name'        => $name,
+				'serviceType' => $name,
+				'url'         => get_permalink( get_queried_object_id() ),
+				'description' => wp_strip_all_tags( get_the_excerpt( get_queried_object_id() ) ),
+				'provider'    => array( '@type' => 'ProfessionalService', '@id' => home_url( '/#business' ), 'name' => 'SAJMedia Marketing', 'url' => home_url( '/' ) ),
+				'areaServed'  => array_map( function ( $t ) { return array( '@type' => 'City', 'name' => $t . ', SD' ); }, saj_towns() ),
+			);
 		}
 		if ( self::$crumbs ) {
 			$items = array(); $i = 1;
