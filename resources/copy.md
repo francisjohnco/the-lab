@@ -158,6 +158,12 @@ A backed up drain is an emergency to the homeowner, and they want to know what i
 
 I build a page for each drain problem you fix, like kitchen sinks, floor drains and main lines, show your pricing where you're comfortable sharing it and give commercial accounts their own page.
 
+#### Tree service marketing
+
+Most homeowners call a tree service once every few years, so they search, read a few reviews and call whoever looks real that day.
+
+I build pages for removals, trimming, stump grinding and storm cleanup, and keep your Google profile full of recent job photos, so you're the name they find first.
+
 SEO
 - Title: Home Service Marketing in Sioux Falls, SD | SAJMedia
 - Meta: Marketing for HVAC, plumbing, roofing and other home service businesses in Sioux Falls. Calls from your own Google profile, not shared leads.
