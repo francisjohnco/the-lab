@@ -15,7 +15,13 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
 3. Put the approved copy into `src/content`. Delete every sample file.
 4. `npm run build`. It runs the research gate, builds, then checks every rule below. Fix every failure it prints.
 5. Push. Netlify deploys, then tells TownScore, which reads `/site.json` and updates the client's page list.
-6. Only after the site is live and indexed does anyone touch the Google profile.
+   The website build card in TownScore ticks each planned page itself when it sees it live. Nobody marks the site done:
+   the package sets what goes live at launch, then the plan adds pages month by month, then the 30% heat map rule.
+6. Get found. In TownScore, tap Send sitemap to Google on the website build card (needs the client's Google connection).
+   TownScore pings Bing and AI search for every new page by itself (IndexNow, key file `/townscore-indexnow.txt`)
+   and checks Google every morning for each page. Only pages Google still has not indexed after a week need a hand:
+   tap Inspect next to the page and Request indexing in Search Console. Google allows no app to do that step.
+7. Only after the site is live and indexed does anyone touch the Google profile.
 
 ## Rules the build checks for you
 
@@ -53,6 +59,7 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
 - `src/consts.ts` business facts and the TownScore connection (`client`, `trackerKey`).
 - `src/content/` home, categories, services, pages, locations, blog. Schema in `src/content.config.ts`.
 - `src/pages/site.json.ts` the manifest TownScore reads. Do not remove it.
+- `src/pages/townscore-indexnow.txt.ts` the IndexNow key file (the TownScore tracker key). Do not remove it.
 - `scripts/research-gate.mjs`, `scripts/check-site.mjs` the two gates. Never weaken them to get a build through.
 - `netlify/plugins/townscore-report` reports each production deploy to TownScore. It never fails a deploy.
 
