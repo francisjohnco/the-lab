@@ -77,3 +77,16 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
 - The LAB Checklist (Google Doc from DoubleStack) walks the whole process step by step.
 - Tech stack: Claude Code is the recommendation. WordPress, Webflow and Duda are fine. Wix tends to perform worse.
   SAJMedia's WordPress clients get the same rules checked through SAJMedia Connect and the TownScore Live site tab.
+
+## Articles and SAJMedia Connect (every site from now on)
+
+- Every WordPress client site gets SAJMedia Connect 1.5.0 or newer at launch (download it from the client's WordPress tab in the
+  Local Lead Nest back office). It lets TownScore send plugin updates and approved articles to the site, and clear the cache.
+- Articles are written in a Claude chat with LAB Writer, then saved with the TownScore tool `save_article`. TownScore checks them
+  (title under 60, meta 120 to 154, exactly 5 FAQs, one keyword per page, no repeated FAQ, no dashes) and they wait for Francis.
+  Francis approves in the Office (Today, or Do the work, Articles) and the article goes to WordPress scheduled for 9 am on its day.
+  Nothing is published without his tap. Never paste articles into WordPress by hand and never ship a plugin just for an article.
+- Article markdown format: `# Title`, then `**Keyword:**`, `**Address:**`, `**SEO title:**`, `**Meta description:**`, `**Publish:**`
+  lines, `---`, the body with `##` sections, a questions section with 5 bold questions each followed by its answer, and `## Sources`.
+- Two articles a month on Own Your Town. After launch wait about a week, then pick each article's area from the red spots on the heat map.
+- Netlify (this starter) sites do not use SAJMedia Connect: an approved article goes into `src/content/blog` word for word and is pushed.
