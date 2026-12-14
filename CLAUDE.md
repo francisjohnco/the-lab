@@ -75,6 +75,7 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
 - LAB template: https://lab.doublestack.net
 - LAB example built for real (H1 deviation, categories only in the menu, one Locations hub): https://williamsburgkitchenandbath.com
 - The LAB Checklist (Google Doc from DoubleStack) walks the whole process step by step.
+- Changing a business name or moving the business: follow `docs/change-business-name.md` in order. The Google profile is always the last step.
 - Tech stack: Claude Code is the recommendation. WordPress, Webflow and Duda are fine. Wix tends to perform worse.
   SAJMedia's WordPress clients get the same rules checked through SAJMedia Connect and the TownScore Live site tab.
 
