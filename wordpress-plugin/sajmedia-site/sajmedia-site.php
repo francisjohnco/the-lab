@@ -346,6 +346,54 @@ add_filter( 'the_content', function ( $html ) {
 	return $html . $sec;
 }, 9 );
 
+/* 2.5.1: old posts and removed pages redirected under the keyword map Francis approved on December 14, 2026.
+   They compete with a service page, are off plan, or no longer exist. Posts stay in WordPress but
+   redirect (301) and drop out of the sitemaps. The redirect only turns on when its target is live. */
+function saj_redirects_251() {
+	return array(
+		'local-seo-in-sioux-falls-how-businesses-actually-win-google'                   => '/internet-marketing-service/local-seo/',
+		'everything-you-need-to-know-about-local-seo'                                   => '/internet-marketing-service/local-seo/',
+		'how-to-master-home-services-marketing-in-sioux-falls'                          => '/home-service-marketing/',
+		'sioux-falls-web-design-that-works'                                             => '/website-designer/',
+		'why-old-school-seo-isnt-enough-anymore'                                        => '/ai-seo-shift/',
+		'why-social-proof-matters-and-how-to-harness-its-power-for-maximum-impact'      => '/ways-to-use-social-proof-statistics-boost-revneue/',
+		'how-sioux-falls-small-businesses-can-dominate-local-marketing'                 => '/',
+		'the-one-marketing-strategy-you-cant-ignore-in-2025'                            => '/blog/',
+		'the-real-estate-marketing-shift-thats-separating-top-agents-from-the-rest'     => '/blog/',
+		'how-to-market-your-holistic-health-practice'                                   => '/blog/',
+		'why-biological-dentists-partner-with-sajmedia'                                 => '/blog/',
+		'local-marketing-playbook-for-professional-services-in-sioux-falls'             => '/blog/',
+		'how-to-grow-your-business-with-the-power-of-reciprocity'                       => '/blog/',
+		// removed pages still getting visits in December 2026
+		'marketing-for-home-watch-companies'                                            => '/home-service-marketing/',
+		'what-is-positioning'                                                           => '/blog/',
+		'wordpress-website-maintenance-services'                                        => '/website-designer/website-hosting-and-care/',
+	);
+}
+add_filter( 'saj_redirect_map', function ( $map ) {
+	foreach ( saj_redirects_251() as $old => $new ) if ( ! isset( $map[ $old ] ) ) $map[ $old ] = $new;
+	return $map;
+} );
+function saj_redirected_post_ids( $ids = array() ) {
+	static $found = null;
+	if ( null === $found ) {
+		$found = array();
+		foreach ( saj_redirects_251() as $old => $new ) {
+			if ( ! saj_link_ok( $new ) ) continue;
+			$p = get_posts( array( 'name' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+			if ( $p ) $found[] = (int) $p[0];
+		}
+	}
+	return array_values( array_unique( array_merge( array_map( 'intval', (array) $ids ), $found ) ) );
+}
+add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', 'saj_redirected_post_ids' );
+add_filter( 'rank_math/sitemap/posts_to_exclude', 'saj_redirected_post_ids' );
+add_filter( 'aioseo_sitemap_exclude_posts', 'saj_redirected_post_ids' );
+add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $type ) {
+	if ( 'post' === $type ) $args['post__not_in'] = array_merge( (array) ( $args['post__not_in'] ?? array() ), saj_redirected_post_ids() );
+	return $args;
+}, 10, 2 );
+
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( SAJ_Reviews::HOOK );
 	wp_clear_scheduled_hook( SAJ_Publisher::HOOK );
