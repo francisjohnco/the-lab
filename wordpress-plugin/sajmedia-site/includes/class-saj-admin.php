@@ -418,8 +418,8 @@ class SAJ_Admin {
 		$f( 'days', 'Open days' );
 		$f( 'hours', 'Hours' );
 		echo '</table><h2>Where buttons go</h2><table class="form-table">';
-		$f( 'rra_url', 'Free Revenue Recovery Analysis', 'The main button on every page ("Find my revenue leaks").' );
-		$f( 'book_url', 'Booking page', 'Every "Book a no-pressure call" button. Your booking page is /call/. Bookings and forms there also go to your TownScore leads.' );
+		$f( 'rra_url', 'Free revenue leak check', 'The main button on every page ("Find my revenue leaks"). Your leak check page is /revenue-leak-check/.' );
+		$f( 'book_url', 'Booking page', 'Every "Get my Revenue Recovery Plan" button. Your booking page is /call/. Bookings and forms there also go to your TownScore leads.' );
 		$f( 'pricing_url', 'Pricing page' );
 		$f( 'calc_url', 'Revenue calculator' );
 		$f( 'hub_url', 'Industries hub' );
@@ -434,7 +434,7 @@ class SAJ_Admin {
 		echo '<tr><th>Theme styles</th><td><label><input type="checkbox" name="dequeue_theme" value="1"' . checked( $s['dequeue_theme'], 1, false ) . '> Skip the theme stylesheet on SAJMedia Design pages (faster, recommended)</label></td></tr>';
 		echo '<tr><th>Old service pages</th><td><label><input type="checkbox" name="old_links" value="1"' . checked( $s['old_links'], 1, false ) . '> Add "Marketing built for your trade" links at the bottom of the existing service pages</label></td></tr>';
 		echo '<tr><th>Redirects</th><td><label><input type="checkbox" name="redirects_on" value="1"' . checked( $s['redirects_on'], 1, false ) . '> Send old page addresses to their new page (recommended)</label></td></tr>';
-		echo '<tr><th>Articles</th><td><label><input type="checkbox" name="article_cta" value="1"' . checked( $s['article_cta'], 1, false ) . '> Add a "Free Revenue Recovery Analysis" box at the end of each article</label></td></tr>';
+		echo '<tr><th>Articles</th><td><label><input type="checkbox" name="article_cta" value="1"' . checked( $s['article_cta'], 1, false ) . '> Add a "Find my revenue leaks" box at the end of each article</label></td></tr>';
 		echo '</table><h2>RevenueIQ tracker</h2><p style="max-width:820px">Counts website visits, phone taps and form sends for your TownScore dashboard. It is added to every page automatically. Your own visits while signed in to WordPress are not counted.</p><table class="form-table">';
 		$f( 'riq_site', 'Site key', 'From Client Ops, in the tracker box for this client. Leave empty to turn the tracker off.' );
 		$f( 'riq_src', 'Tracker address', 'Leave as https://mytownscore.com/t.js' );

@@ -22,7 +22,7 @@ class SAJ_Leads {
 
 	public static function offers() {
 		return array(
-			'rra'       => array( 'name' => 'Free Revenue Recovery Analysis', 'title' => 'Request your free analysis', 'sub' => 'Results usually within 24 hours, based on availability. Then we walk through them with you.', 'button' => 'Get my free analysis', 'done' => 'Thanks. Your request is in. We will run your analysis, usually within 24 hours based on availability, and reach out to walk you through it.' ),
+			'rra'       => array( 'name' => 'Revenue Recovery Plan', 'title' => 'Request your free analysis', 'sub' => 'Results usually within 24 hours, based on availability. Then we walk through them with you.', 'button' => 'Get my free analysis', 'done' => 'Thanks. Your request is in. We will run your analysis, usually within 24 hours based on availability, and reach out to walk you through it.' ),
 			'reviewapp' => array( 'name' => 'Free Review App', 'title' => 'Request your free review app', 'sub' => 'We build it for your business, then call you to set it up.', 'button' => 'Request my free app', 'done' => 'Thanks. Your request is in. We will build your review app and call you to set it up and show you how it works.' ),
 		);
 	}

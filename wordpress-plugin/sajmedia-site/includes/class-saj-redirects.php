@@ -23,7 +23,8 @@ class SAJ_Redirects {
 			'local-starter-website-package'                     => '/website-designer/contractor-website-design/',
 			'local-pro-website-package'                         => '/website-designer/contractor-website-design/',
 			'marketing-consulting'                              => '/marketing-consultant/',
-			'revenue-recovery-analysis'                         => '/marketing-consultant/revenue-recovery-analysis/',
+			'revenue-recovery-analysis'                         => '/marketing-consultant/revenue-recovery-plan/',
+			'marketing-consultant/revenue-recovery-analysis'    => '/marketing-consultant/revenue-recovery-plan/',
 			'landscaping-marketing'                             => '/home-service-marketing/landscaping-and-lawn-care-marketing/',
 			'window-siding-marketing'                           => '/home-service-marketing/window-and-siding-marketing/',
 			// found on the live site in December 2026 with no redirect yet

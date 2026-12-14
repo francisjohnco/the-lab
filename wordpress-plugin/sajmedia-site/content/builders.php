@@ -2,10 +2,10 @@
 defined( 'ABSPATH' ) || exit;
 /* Builds the install content for the hub, trade and library pages. */
 
-function saj_cta_html( $title = 'Start with a free Revenue Recovery Analysis', $text = 'The free version scores your visibility, reviews, authority and repeat customers and shows your biggest revenue leak, usually within 24 hours.', $top = false ) {
+function saj_cta_html( $title = 'Start by finding your revenue leaks', $text = 'The free version scores your visibility, reviews, authority and repeat customers and shows your biggest revenue leak, usually within 24 hours.', $top = false ) {
 	return '<section class="cta' . ( $top ? ' top' : '' ) . '" id="book"><div class="wrap"><div class="cta-box rv">
 <div><h2>' . esc_html( $title ) . '</h2><p>' . esc_html( $text ) . '</p>
-<div class="cta-btns"><a class="btn btn-primary" href="{rra}">Get my free analysis ' . saj_icon( 'arrow' ) . '</a><a class="btn btn-ghost" href="{book}">Book a no-pressure call</a></div></div>
+<div class="cta-btns"><a class="btn btn-primary" href="{rra}">Find my revenue leaks ' . saj_icon( 'arrow' ) . '</a><a class="btn btn-ghost" href="{book}">Get my Revenue Recovery Plan</a></div></div>
 <div class="info">
 <div><i>' . saj_icon( 'pin' ) . '</i><span><b>Sioux Falls, SD</b>Serving Sioux Falls to Brandon, Harrisburg and Tea</span></div>
 <div><i>' . saj_icon( 'clock' ) . '</i><span><b>{days}</b>{hours}</span></div>

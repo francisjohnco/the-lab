@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SAJMedia Site
  * Description: SAJMedia website: homepage, four category hubs mirroring the Google Business Profile, 19 service pages, redirects from old pages, daily article publishing and live Google rating. Adds the "SAJMedia Design (full page)" template.
- * Version: 2.3.4
+ * Version: 2.5.1
  * Author:      SAJMedia
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAJ_VER', '2.3.4' );
+define( 'SAJ_VER', '2.5.1' );
 define( 'SAJ_FILE', __FILE__ );
 define( 'SAJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAJ_URL', plugin_dir_url( __FILE__ ) );
@@ -28,7 +28,7 @@ function saj_defaults() {
 		'pricing_url'   => '/pricing/',
 		'calc_url'      => '/revenue-calculator/',
 		'hub_url'       => '/home-service-marketing/',
-		'rra_url'       => '/marketing-consultant/revenue-recovery-analysis/',
+		'rra_url'       => '/revenue-leak-check/',
 		'redirects_on'  => 1,
 		'founder_photo' => '',
 		'linkedin'      => '',
@@ -107,6 +107,26 @@ add_action( 'init', function () {
 		if ( empty( $s['riq_src'] ) ) $s['riq_src'] = 'https://mytownscore.com/t.js';
 		update_option( 'saj_settings', $s );
 		if ( function_exists( 'sg_cachepress_purge_cache' ) ) sg_cachepress_purge_cache();
+	}
+} );
+
+/* 2.5.0: the free revenue leak check (TownScore's leak.js) on /revenue-leak-check/ only. Its buttons go to the booking page. */
+add_action( 'wp_footer', 'saj_leak_check_scripts', 20 );
+function saj_leak_check_scripts() {
+	if ( is_admin() || ! is_singular( 'page' ) || 'leakcheck' !== get_post_meta( get_the_ID(), '_saj_page', true ) ) return;
+	$base = untrailingslashit( (string) apply_filters( 'saj_townscore_url', 'https://mytownscore.com' ) );
+	echo "\n" . '<script src="' . esc_url( $base . '/bizpick.js' ) . '" defer></script>'; // phpcs:ignore
+	echo "\n" . '<script src="' . esc_url( $base . '/leak.js' ) . '" data-api="' . esc_url( $base ) . '" data-book="' . esc_url( saj_url( saj_opt( 'book_url' ) ) ) . '" data-book-label="Get my Revenue Recovery Plan" data-map-label="Talk through my results" data-source="sajmedia" defer></script>' . "\n"; // phpcs:ignore
+}
+
+/* 2.5.0: the main button used to open the Revenue Recovery Analysis page. Point a saved old address at the leak check once. */
+add_action( 'init', function () {
+	if ( get_option( 'saj_rra_fix_250' ) ) return;
+	update_option( 'saj_rra_fix_250', 1, false );
+	$s = get_option( 'saj_settings', array() );
+	if ( is_array( $s ) && isset( $s['rra_url'] ) && false !== strpos( (string) $s['rra_url'], 'revenue-recovery-analysis' ) ) {
+		$s['rra_url'] = '/revenue-leak-check/';
+		update_option( 'saj_settings', $s );
 	}
 } );
 
@@ -299,6 +319,32 @@ SAJ_Menu::init();
 SAJ_Redirects::init();
 SAJ_AI::init();
 if ( is_admin() ) SAJ_Admin::init();
+
+/* 2.5.1: five approved FAQs on the homepage, the four category pages and the five town pages.
+   Added when the page is shown, right before the closing call to action, in the same style as the
+   service page FAQs. [saj_faq] also adds them to the FAQPage schema. Nothing saved in WordPress changes,
+   and a page that already has its own FAQ section is left alone. */
+function saj_page_faq_key() {
+	if ( ! is_singular( 'page' ) || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() ) return '';
+	if ( is_front_page() ) return 'home';
+	return (string) get_post_meta( get_the_ID(), '_saj_page', true );
+}
+add_filter( 'the_content', function ( $html ) {
+	static $list = null;
+	$key = saj_page_faq_key();
+	if ( '' === $key || false !== strpos( $html, '[saj_faq]' ) || false !== strpos( $html, 'class="z-faq"' ) ) return $html;
+	if ( null === $list ) $list = include SAJ_DIR . 'content/faqs.php';
+	if ( empty( $list[ $key ] ) ) return $html;
+	$f   = $list[ $key ];
+	$sec = '<section class="z-faq"><div class="wrap"><div class="z-faq-h"><h2>' . esc_html( $f['title'] ) . '</h2><a class="btn btn-line" href="{book}">Get my Revenue Recovery Plan</a></div><div>[saj_faq]';
+	foreach ( $f['faqs'] as $q ) $sec .= '[saj_q q="' . esc_attr( $q[0] ) . '"]' . esc_html( $q[1] ) . '[/saj_q]';
+	$sec .= '[/saj_faq]</div></div></section>';
+	foreach ( array( '<section class="z-cta">', '<section class="v2-band">', '<section class="sec dark v2-close"' ) as $at ) {
+		$pos = strrpos( $html, $at );
+		if ( false !== $pos ) return substr( $html, 0, $pos ) . $sec . substr( $html, $pos );
+	}
+	return $html . $sec;
+}, 9 );
 
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( SAJ_Reviews::HOOK );

@@ -42,3 +42,15 @@ Every local fact or statistic used on a page or post. No fact repeats across the
 - Canton: about 3,000 people, 20 miles south; 10 miles east of I-29 on US 18; Community of the Year 2004 and 2011; Canton Industrial Park first Certified Ready Site; courthouse $8.9 million expansion 2009; Commerce City 1866 marker; O.E. Rolvaag at Augustana Academy 1898 to 1901; sod house school 1868 to 1869; Main St and East 5th St; Newton Hills 6 miles south, Sioux River Folk Festival; motto; I-29 Exit 62
 | About 45,000 ash trees still stood on private land, an extreme risk to homes (City of Sioux Falls, September 2024) | siouxfalls.gov news 2024-09-04 | Tree service marketing page |
 | Ash tree deaths on private property keep doubling year over year (city forestry team, September 2026) | Dakota News Now 2026-09-09 | Tree service marketing page |
+
+## FAQs (sajmedia-site 2.5.1, approved December 14, 2026)
+
+| Fact | Source | Used on |
+|---|---|---|
+| A Texas HVAC owner spent about $3,400 on HomeAdvisor leads in one summer, about 60 leads, 7 jobs, same leads sold to four others | r/hvacadvice via ByteSimple | Home Service Marketing page FAQ |
+| Weather and seasonality is the most cited growth limit for service pros | Jobber 2026 via Hook Agency | Home Service Marketing page FAQ |
+| New residential plats filling farmland between Tea and the Sioux Falls line | WorldAtlas | Home Service Marketing page FAQ |
+| 97% of consumers read reviews for local businesses | BrightLocal 2026 | Internet Marketing Service page FAQ |
+| 66% of home service businesses say lead follow up and conversion are their biggest challenges | CallRail 2026 | Marketing Consultant page FAQ |
+| Harrisburg leads South Dakota cities over 1,000 people in annualized growth | World Population Review | Harrisburg page FAQ |
+| Canton city sales tax collections rose 7.3% in calendar 2025 over 2024 | SD Department of Revenue | Canton page FAQ |

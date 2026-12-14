@@ -74,11 +74,25 @@ function saj_v22_visual( $hub_key, $query = '' ) {
 		$h .= '<div class="z-track"><b>Website tracker</b><div><span>Visits</span><em class="z-n n1"></em></div><div><span>Phone taps</span><em class="z-n n2"></em></div><div><span>Form fills</span><em class="z-n n3"></em></div><small>Example numbers</small></div></div>';
 		return $h;
 	}
-	// Marketing consultant: the bills, marked up.
-	$lines = array( array( 'Lead site membership', 'Drop', 'drop' ), array( 'Paid ads', 'Fix', 'fix' ), array( 'Directory listing', 'Drop', 'drop' ), array( 'Google Business Profile', 'Keep', 'keep' ), array( 'Website', 'Fix', 'fix' ) );
-	$h = '<div class="z-vis z-bill" aria-hidden="true"><div class="z-paper"><div class="z-ph2"><b>What you pay for each month</b><small>Example review</small></div><ul>';
-	foreach ( $lines as $k => $l ) $h .= '<li style="--i:' . $k . '"><span>' . esc_html( $l[0] ) . '</span><em class="z-stamp ' . $l[2] . '">' . esc_html( $l[1] ) . '</em></li>';
-	$h .= '</ul></div></div>';
+	// Marketing consultant (2.5.0): the leaking pipe. Money flows in, drips out at three leaks, then each leak
+	// gets fixed and more of it reaches booked jobs. Pure SVG and CSS, an illustration, not a real result.
+	$joints = array( array( 92, 'Shared leads' ), array( 192, 'Missed calls' ), array( 292, 'Slow follow up' ) );
+	$h  = '<div class="z-vis z-pipe" aria-hidden="true"><svg viewBox="0 0 460 440" class="z-pipe-svg">';
+	$h .= '<defs><linearGradient id="zpw" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#12908a"/><stop offset="1" stop-color="#14f29c"/></linearGradient><clipPath id="zpt"><rect x="336" y="280" width="108" height="132" rx="14"/></clipPath></defs>';
+	$h .= '<text class="zp-in" x="8" y="24">Your marketing spend</text>';
+	$h .= '<path class="zp-shell" d="M6 110 H360 Q392 110 392 142 V280"/><path class="zp-core" d="M6 110 H360 Q392 110 392 142 V280"/><path class="zp-flow" d="M6 110 H360 Q392 110 392 142 V280"/>';
+	foreach ( $joints as $k => $j ) {
+		$x  = $j[0];
+		$h .= '<g style="--i:' . $k . '"><rect class="zp-joint" x="' . ( $x - 13 ) . '" y="88" width="26" height="44" rx="5"/>';
+		$h .= '<g class="zp-leak">';
+		for ( $d = 0; $d < 3; $d++ ) $h .= '<circle class="zp-drip" style="--d:' . ( $d * 0.45 ) . 's" cx="' . ( $x + ( $d - 1 ) * 5 ) . '" cy="136" r="5"/>';
+		$h .= '</g><rect class="zp-patch" x="' . ( $x - 17 ) . '" y="84" width="34" height="52" rx="7"/>';
+		$h .= '<text class="zp-tag" x="' . $x . '" y="' . ( $k % 2 ? 72 : 62 ) . '" text-anchor="middle">' . esc_html( $j[1] ) . '</text></g>';
+	}
+	$h .= '<ellipse class="zp-pool" cx="192" cy="350" rx="150" ry="13"/><text class="zp-lost" x="192" y="390" text-anchor="middle">Lost to competitors</text>';
+	$h .= '<rect class="zp-tank" x="336" y="280" width="108" height="132" rx="14"/><g clip-path="url(#zpt)"><rect class="zp-water" x="336" y="280" width="108" height="132" fill="url(#zpw)"/></g>';
+	$h .= '<text class="zp-jobs" x="390" y="434" text-anchor="middle">Booked jobs</text>';
+	$h .= '</svg><p class="z-cap">Example. Each drip is money that never becomes a booked job. Each fix sends more of it to your phone.</p></div>';
 	return $h;
 }
 
@@ -91,7 +105,7 @@ function saj_v22_btns( $rra_href = '{rra}' ) {
 }
 
 function saj_v22_cta() {
-	return '<section class="z-cta"><div class="wrap"><div><h2>Start with a free Revenue Recovery Analysis</h2><p>The free version scores your visibility, reviews, authority and repeat customers and shows your biggest revenue leak, usually within 24 hours.</p></div>' . str_replace( ' rv d3', '', saj_v2_btns( false ) ) . '</div></section>';
+	return '<section class="z-cta"><div class="wrap"><div><h2>Start by finding your revenue leaks</h2><p>The free leak check takes about a minute. It shows where you show up on Google Maps across town and what that costs you in jobs going to competitors.</p></div>' . str_replace( ' rv d3', '', saj_v2_btns( false ) ) . '</div></section>';
 }
 
 /* ───────── Category hub ───────── */
@@ -130,7 +144,7 @@ function saj_v22_service( $key, $hub_key, $hub_name, $hub_url ) {
 	}
 	$visual = 'rra' === $key ? str_replace( 'rr-inst rv d2', 'rr-inst', saj_v2_sample_report() ) : saj_v22_visual( $hub_key, $query );
 	$crumbs = '[saj_crumbs parent="' . esc_attr( $hub_name ) . '" parent_url="' . esc_attr( $hub_url ) . '" current="' . esc_attr( $short ) . '"]';
-	$h = saj_v22_hero( $crumbs, $s['h1'], $s['sub'], $visual, saj_v22_btns( 'rra' === $key ? '#request' : '{rra}' ) );
+	$h = saj_v22_hero( $crumbs, $s['h1'], $s['sub'], $visual, saj_v22_btns() );
 
 	$seed = abs( crc32( $key ) );
 	foreach ( $s['sections'] as $k => $sec ) {
@@ -152,9 +166,8 @@ function saj_v22_service( $key, $hub_key, $hub_name, $hub_url ) {
 				$h .= '<section class="z-s z-split z-cream"><div class="wrap"><h2>' . $t . '</h2><div class="z-prose">' . saj_p( $sec[1] ) . '</div></div></section>';
 		}
 	}
-	if ( 'rra' === $key ) $h .= '<section class="sec cream" id="request"><div class="wrap v2-form">[saj_lead_form type="rra"]</div></section>';
 
-	$h .= '<section class="z-faq"><div class="wrap"><div class="z-faq-h"><h2>' . esc_html( $s['faq_title'] ) . '</h2><a class="btn btn-line" href="{book}">Book a no-pressure call</a></div><div>[saj_faq]';
+	$h .= '<section class="z-faq"><div class="wrap"><div class="z-faq-h"><h2>' . esc_html( $s['faq_title'] ) . '</h2><a class="btn btn-line" href="{book}">Get my Revenue Recovery Plan</a></div><div>[saj_faq]';
 	foreach ( $s['faqs'] as $q ) $h .= '[saj_q q="' . esc_attr( $q[0] ) . '"]' . implode( '<br><br>', array_map( 'esc_html', $q[1] ) ) . '[/saj_q]';
 	$h .= '[/saj_faq]</div></div></section>';
 

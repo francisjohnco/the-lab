@@ -74,6 +74,13 @@ $pages['library'] = array(
 	'content'   => saj_build_library(),
 );
 require_once SAJ_DIR . 'content/landing.php';
+$pages['leakcheck'] = array(
+	'title' => 'Free Revenue Leak Check', 'nav' => 'Revenue leak check', 'slug' => 'revenue-leak-check', 'kind' => 'landing',
+	'seo_title' => 'Free Revenue Leak Check | SAJMedia',
+	'seo_desc'  => 'See what your spots on Google Maps cost you in jobs. The free revenue leak check for Sioux Falls home service businesses takes about a minute.',
+	'keyword'   => 'revenue leak check',
+	'content'   => saj_build_leak_check(),
+);
 $pages['reviewapp'] = array(
 	'title' => 'Free Review App', 'nav' => 'Free Review App', 'slug' => 'free-review-app', 'kind' => 'landing',
 	'seo_title' => 'Free Review App for Google Reviews | SAJMedia',

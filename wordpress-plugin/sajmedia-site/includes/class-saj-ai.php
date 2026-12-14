@@ -73,7 +73,7 @@ class SAJ_AI {
 		$reg = saj_registry();
 		$o  = "# SAJMedia Marketing\n\n";
 		$o .= '> Marketing agency for home service businesses, located in Sioux Falls, South Dakota and serving ' . implode( ', ', array_slice( saj_towns(), 0, -1 ) ) . ' and ' . implode( '', array_slice( saj_towns(), -1 ) ) . ". Owned by Francis John, who takes every sales call himself.\n\n";
-		$o .= "SAJMedia works with home service businesses such as HVAC, plumbing, electrical, roofing, lawn care, cleaning, pest control, painting, windows and siding, flooring, garage door and drain cleaning companies. The work covers the Google Business Profile, Google reviews, local SEO, business citations and websites, run together so owners can see what brings in calls each month. Owners can start with a free Revenue Recovery Analysis that scores visibility, reviews, authority and repeat customers and shows the biggest revenue leak.\n\n";
+		$o .= "SAJMedia works with home service businesses such as HVAC, plumbing, electrical, roofing, lawn care, cleaning, pest control, painting, windows and siding, flooring, garage door and drain cleaning companies. The work covers the Google Business Profile, Google reviews, local SEO, business citations and websites, run together so owners can see what brings in calls each month. Owners can start with a free revenue leak check, which shows in about a minute what their spots on Google Maps cost them, then book a free call for a Revenue Recovery Plan covering visibility, reviews, authority and repeat customers.\n\n";
 		$o .= "Contact: " . home_url( '/call/' ) . ( saj_opt( 'email' ) ? ' or ' . saj_opt( 'email' ) : '' ) . "\n\n";
 		$groups = array(
 			'Home service marketing'     => array_merge( array( 'hub' ), saj_v2_silos()['hub'] ),

@@ -17,14 +17,14 @@ function saj_p( $list ) {
 	return $o;
 }
 
-/* Two buttons used everywhere: the free analysis first, then the call. */
+/* Two buttons used everywhere: the free leak check first, then the Revenue Recovery Plan call. */
 function saj_v2_btns( $dark = true, $rra_href = '{rra}' ) {
-	return '<div class="hero-btns rv d3"><a class="btn btn-primary" href="' . $rra_href . '">Get my free Revenue Recovery Analysis ' . saj_icon( 'arrow' ) . '</a><a class="btn ' . ( $dark ? 'btn-ghost' : 'btn-line' ) . '" href="{book}">Book a no-pressure call</a></div>';
+	return '<div class="hero-btns rv d3"><a class="btn btn-primary" href="' . $rra_href . '">Find my revenue leaks ' . saj_icon( 'arrow' ) . '</a><a class="btn ' . ( $dark ? 'btn-ghost' : 'btn-line' ) . '" href="{book}">Get my Revenue Recovery Plan</a></div>';
 }
 
 /* Closing band on hub and service pages. Uses approved Revenue Recovery wording. */
 function saj_v2_cta() {
-	return '<section class="v2-cta"><div class="wrap rv"><h2>Start with a free Revenue Recovery Analysis</h2><p>The free version scores your visibility, reviews, authority and repeat customers and shows your biggest revenue leak, usually within 24 hours.</p>' . saj_v2_btns( false ) . '</div></section>';
+	return '<section class="v2-cta"><div class="wrap rv"><h2>Start by finding your revenue leaks</h2><p>The free leak check takes about a minute. It shows where you show up on Google Maps across town and what that costs you in jobs going to competitors.</p>' . saj_v2_btns( false ) . '</div></section>';
 }
 
 /* Silo map: which pages belong to which hub. */
@@ -115,7 +115,7 @@ function saj_v2_home() {
 	$h .= saj_v2_areas( 'h2' );
 
 	// Second call to action, Francis's words.
-	$h .= '<section class="v2-band"><div class="wrap rv"><p>Most owners don\'t have a rich daddy to bail them out of a bad marketing year.</p><a class="btn btn-dark" href="{book}">Book a no-pressure call</a></div></section>';
+	$h .= '<section class="v2-band"><div class="wrap rv"><p>Most owners don\'t have a rich daddy to bail them out of a bad marketing year.</p><a class="btn btn-dark" href="{book}">Get my Revenue Recovery Plan</a></div></section>';
 
 	// Close with the full Impact Hook.
 	$h .= '<section class="sec dark v2-close" id="about"><div class="wrap"><img class="rv" src="{founder_photo}" alt="Francis John, owner of SAJMedia" width="600" height="600" loading="lazy"><div class="rv d1"><h2 class="v2-cityh">Marketing agency in Sioux Falls, South Dakota</h2><p class="v2-hook">You shouldn\'t keep paying for marketing that doesn\'t make your phone ring. I\'ll show you what to fix and what to stop paying for, even if you never hire me.</p>' . saj_v2_btns( true ) . '</div></div></section>';
@@ -159,7 +159,7 @@ function saj_v2_child_urls( $hub_key ) {
 	return $out;
 }
 function saj_v2_slugs() {
-	$s = array( 'svc-local-seo' => 'local-seo', 'svc-gbp' => 'google-business-profile-optimization', 'svc-reviews' => 'google-review-management', 'svc-citations' => 'business-citation-services', 'svc-cwd' => 'contractor-website-design', 'svc-hosting' => 'website-hosting-and-care', 'rra' => 'revenue-recovery-analysis' );
+	$s = array( 'svc-local-seo' => 'local-seo', 'svc-gbp' => 'google-business-profile-optimization', 'svc-reviews' => 'google-review-management', 'svc-citations' => 'business-citation-services', 'svc-cwd' => 'contractor-website-design', 'svc-hosting' => 'website-hosting-and-care', 'rra' => 'revenue-recovery-plan' );
 	foreach ( saj_trades() as $k => $t ) $s[ 'trade-' . $k ] = $t['slug'];
 	return $s;
 }
@@ -170,13 +170,12 @@ function saj_v2_service( $key, $hub_key, $hub_name, $hub_url ) {
 	$s  = $c['services'][ saj_v2_svc_copy_key( $key ) ];
 	$short = preg_replace( '/ in Sioux Falls, SD$/', '', $s['h1'] );
 	$h  = '<section class="phero"><div class="wrap"><div>[saj_crumbs parent="' . esc_attr( $hub_name ) . '" parent_url="' . esc_attr( $hub_url ) . '" current="' . esc_attr( $short ) . '"]';
-	$h .= '<h1 class="rv d1">' . esc_html( $s['h1'] ) . '</h1><p class="lead rv d2">' . esc_html( $s['sub'] ) . '</p>' . saj_v2_btns( true, 'rra' === $key ? '#request' : '{rra}' ) . '</div>';
+	$h .= '<h1 class="rv d1">' . esc_html( $s['h1'] ) . '</h1><p class="lead rv d2">' . esc_html( $s['sub'] ) . '</p>' . saj_v2_btns( true ) . '</div>';
 	if ( 'rra' === $key ) $h .= saj_v2_sample_report();
 	$h .= '</div></section>';
 	foreach ( $s['sections'] as $k => $sec ) {
 		$h .= '<section class="v2-row' . ( $k % 2 ? ' alt' : '' ) . '"><div class="wrap"><h2 class="rv">' . esc_html( $sec[0] ) . '</h2><div class="prose rv d1">' . saj_p( $sec[1] ) . '</div></div></section>';
 	}
-	if ( 'rra' === $key ) $h .= '<section class="sec cream" id="request"><div class="wrap v2-form">[saj_lead_form type="rra"]</div></section>';
 	$h .= '<section class="sec"><div class="wrap"><div class="sec-head center"><h2 class="rv">' . esc_html( $s['faq_title'] ) . '</h2></div>[saj_faq]';
 	foreach ( $s['faqs'] as $q ) $h .= '[saj_q q="' . esc_attr( $q[0] ) . '"]' . implode( '<br><br>', array_map( 'esc_html', $q[1] ) ) . '[/saj_q]';
 	$h .= '[/saj_faq]</div></section>';
@@ -196,7 +195,7 @@ function saj_v2_sample_report() {
 	$meter = function ( $name, $v, $leak = false ) {
 		return '<div class="rr-m' . ( $leak ? ' is-leak' : '' ) . '"><div class="rr-mt"><span>' . $name . '</span><em>' . ( $leak ? '<span class="rr-flag">Biggest leak</span>' : '' ) . '<span data-rr-count="' . $v . '">0</span></em></div><div class="rr-bar"><i data-rr-w="' . $v . '"></i></div></div>';
 	};
-	$h  = '<div class="rr-inst rv d2" data-rr-fire><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rr-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12908a"/><stop offset="1" stop-color="#14f29c"/></linearGradient></defs></svg><span class="rr-sample">Sample report</span><div class="rr-ih"><div><b>Revenue Recovery Analysis</b><small>Example plumbing company</small></div><span class="rr-live"><i></i>Scanning</span></div>';
+	$h  = '<div class="rr-inst rv d2" data-rr-fire><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rr-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12908a"/><stop offset="1" stop-color="#14f29c"/></linearGradient></defs></svg><span class="rr-sample">Sample report</span><div class="rr-ih"><div><b>Revenue Recovery Plan</b><small>Example plumbing company</small></div><span class="rr-live"><i></i>Scanning</span></div>';
 	$h .= '<div class="rr-gauge"><div class="rr-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="rr-trk" cx="80" cy="80" r="70" fill="none" stroke-width="14"/><circle class="rr-val" cx="80" cy="80" r="70" fill="none" stroke-width="14" data-rr-to="58"/></svg><div class="rr-ct"><div><b data-rr-count="58">0</b><small>Overall score</small></div></div></div>';
 	$h .= '<div class="rr-leak"><small>Estimated monthly leak</small><b>$<span data-rr-count="3120" data-rr-fmt="1">0</span> <span class="rr-mo">/mo</span></b><p>Most of it from <strong>Reputation</strong>. Fix this first.</p></div></div>';
 	$h .= '<div class="rr-meters">' . $meter( 'Visibility', 71 ) . $meter( 'Authority', 64 ) . $meter( 'Reputation', 32, true ) . $meter( 'Retention', 55 ) . '</div></div>';

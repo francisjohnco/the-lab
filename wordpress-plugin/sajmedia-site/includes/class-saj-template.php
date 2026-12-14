@@ -53,6 +53,7 @@ class SAJ_Template {
 		wp_enqueue_style( 'saj', SAJ_URL . 'assets/saj.css', array(), SAJ_VER );
 		wp_enqueue_style( 'saj-v2', SAJ_URL . 'assets/saj-v2.css', array( 'saj' ), SAJ_VER );
 		wp_enqueue_style( 'saj-v22', SAJ_URL . 'assets/saj-v22.css', array( 'saj-v2' ), SAJ_VER );
+		wp_enqueue_style( 'saj-v25', SAJ_URL . 'assets/saj-v25.css', array( 'saj-v22' ), SAJ_VER );
 		$h = max( 28, min( 80, (int) saj_opt( 'logo_h' ) ) );
 		$f = SAJ_URL . 'assets/fonts/';
 		$css = "body.saj-page{--saj-logo-h:{$h}px}";
@@ -229,7 +230,7 @@ class SAJ_Template {
 		$pick = function ( $list ) { $o = array(); foreach ( $list as $l ) if ( saj_link_ok( $l[1] ) ) $o[] = $l; return $o; };
 		return array(
 			'Services'  => $pick( array( array( 'Home service marketing', saj_opt( 'hub_url' ) ), array( 'Internet marketing service', '/internet-marketing-service/' ), array( 'Website designer', '/website-designer/' ), array( 'Marketing consultant', '/marketing-consultant/' ) ) ),
-			'Start here' => $pick( array( array( 'Free Revenue Recovery Analysis', saj_opt( 'rra_url' ) ), array( 'Book a no-pressure call', saj_opt( 'book_url' ) ), array( 'Free review app', '/free-review-app/' ), array( 'Pricing', saj_opt( 'pricing_url' ) ) ) ),
+			'Start here' => $pick( array( array( 'Free revenue leak check', saj_opt( 'rra_url' ) ), array( 'Revenue Recovery Plan', saj_opt( 'book_url' ) ), array( 'Free review app', '/free-review-app/' ), array( 'Pricing', saj_opt( 'pricing_url' ) ) ) ),
 			'Company'   => $pick( array( array( 'Areas we serve', '/locations/' ), array( 'Marketing guides', '/home-service-marketing-articles/' ), array( 'Community Recommends', '/community-recommends/' ) ) ),
 		);
 	}

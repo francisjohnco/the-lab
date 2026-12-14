@@ -400,4 +400,18 @@ return array(
 	),
 ),
 
+'tree' => array(
+	'name' => 'Tree service', 'slug' => 'tree-service-marketing', 'icon' => 'leaf', 'link' => 'Tree service marketing',
+	'seo_title' => 'Tree Service Marketing in Sioux Falls, SD',
+	'seo_desc'  => 'Marketing for Sioux Falls tree service companies. More removal, trimming and storm calls from your own Google profile, not shared leads.',
+	'keyword'   => 'tree service marketing',
+	'h1' => 'Tree service marketing', 'em' => 'that brings removal and storm calls.',
+	'lede' => 'Homeowners call a tree service once every few years, so they search and call whoever they find first.',
+	'card' => array( 'Rank for tree removal and trimming searches', 'Google Business Profile with real job photos', 'Reviews that name the job and the town', 'Website pages for each tree service' ),
+	'pains' => array(),
+	'searches' => array( 'tree removal near me', 'tree service', 'tree trimming', 'stump grinding', 'emergency tree removal', 'ash tree removal' ),
+	'plan' => array(),
+	'gbp' => array(),
+	'faqs' => array(),
+),
 );

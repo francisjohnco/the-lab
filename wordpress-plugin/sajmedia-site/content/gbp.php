@@ -26,9 +26,9 @@ return array(
 
 'gbp-offer-rra-1' => array(
 	'type' => 'offer', 'offer' => 'rra', 'image' => 'gbp-03-revenue-recovery.jpg',
-	'title' => 'Free Revenue Recovery Analysis',
-	'text'  => 'Where is your business losing customers? We score your visibility, authority, reputation and retention, then show you the biggest revenue leak and what to fix first. It is free, and we walk through the results with you.',
-	'button' => 'Get my free analysis', 'url' => '/marketing-consultant/revenue-recovery-analysis/', 'fallback' => '/call/',
+	'title' => 'Free Revenue Leak Check',
+	'text'  => 'Where is your business losing customers? The free leak check searches Google Maps from spots all around town and shows the jobs going to your competitors. It takes about a minute.',
+	'button' => 'Find my revenue leaks', 'url' => '/revenue-leak-check/', 'fallback' => '/call/',
 ),
 
 'gbp-reviews' => array(
@@ -70,7 +70,7 @@ return array(
 	'type' => 'offer', 'offer' => 'growth', 'image' => 'gbp-09-growth-strategy.jpg',
 	'title' => 'Free Growth Strategy Call',
 	'text'  => 'Not sure what your business needs next, more calls, more reviews or a better website? Book a free 20 minute growth strategy call. We look at where you show up today and the fastest path to more booked jobs.',
-	'button' => 'Book a no-pressure call', 'url' => '/call/', 'fallback' => '/pricing/',
+	'button' => 'Get my Revenue Recovery Plan', 'url' => '/call/', 'fallback' => '/pricing/',
 ),
 
 'gbp-citations' => array(
@@ -90,8 +90,8 @@ return array(
 'gbp-offer-rra-2' => array(
 	'type' => 'offer', 'offer' => 'rra', 'image' => 'gbp-12-revenue-recovery.jpg',
 	'title' => 'Find Where Your Revenue Is Leaking',
-	'text'  => 'Most owners know something is off but not what. Our free Revenue Recovery Analysis scores the four engines behind every local customer and puts a number on the biggest leak, with the math shown. Results within 24 hours, based on availability.',
-	'button' => 'Get my free analysis', 'url' => '/marketing-consultant/revenue-recovery-analysis/', 'fallback' => '/call/',
+	'text'  => 'Most owners know something is off but not what. Run the free leak check, then book a call and I\'ll walk you through your Revenue Recovery Plan: what to keep, what to fix and what to stop paying for.',
+	'button' => 'Find my revenue leaks', 'url' => '/revenue-leak-check/', 'fallback' => '/call/',
 ),
 
 );

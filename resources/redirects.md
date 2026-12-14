@@ -29,7 +29,8 @@ New page structure mirrors the Google profile: each category is a hub page, and 
 | /local-starter-website-package/ | /website-designer/contractor-website-design/ | old package retired |
 | /local-pro-website-package/ | /website-designer/contractor-website-design/ | old package retired |
 | /marketing-consulting/ | /marketing-consultant/ | replaced by the category hub |
-| /revenue-recovery-analysis/ | /marketing-consultant/revenue-recovery-analysis/ | moves under its hub |
+| /revenue-recovery-analysis/ | /marketing-consultant/revenue-recovery-plan/ | renamed Revenue Recovery Plan (December 11) |
+| /marketing-consultant/revenue-recovery-analysis/ | /marketing-consultant/revenue-recovery-plan/ | renamed; Francis changed the page address in WordPress December 14 |
 
 Stay where they are: /, /home-service-marketing/, /pricing/, /call/, /contact/, /free-review-app/, /home-service-marketing-articles/, /community-recommends/ and every article.
 
