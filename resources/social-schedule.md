@@ -36,4 +36,4 @@ Left out: gbp-offer-growth-1 ("Free Growth Strategy Call", 20 minutes). Out of d
 
 ## Still needed
 - New Google posts from Dec 25 on (the morning run writes the next week for Francis's OK when the queue runs low).
-- 605 Drain Solutions: their website auto-posts each new page to Google, and six recent posts went out broken (page code, empty text). Waiting on Francis: turn that off and delete or replace those posts.
+- 605 Drain Solutions: their website auto-posts each new page to Google, and six posts went out broken (page code, empty text). Dec 14, Francis approved replacing them: the Dec 6, 9, 12 and 14 posts were rewritten in place with clean text and a Learn more button. The Nov 30 (Tools vs Kits) and Dec 3 (How-to guides) rewrites were held by a permission check and wait for his OK. The auto-post template on their WordPress still needs changing so new posts come out clean.
