@@ -1,0 +1,39 @@
+# SAJMedia social and Google posting schedule
+
+Source of the posts: sajmedia-site plugin, content/gbp.php (12 written posts with images in assets/gbp/). Images are served from https://www.sajmedia.co/wp-content/plugins/sajmedia-site/assets/gbp/ . Posting runs through Windsor.ai. Own Your Town: a Google post every day, 3 Facebook posts a week.
+
+Left out: gbp-offer-growth-1 ("Free Growth Strategy Call", 20 minutes). Out of date since the offer became the free Revenue Recovery Plan call.
+
+## Google Business Profile (one a day, scheduled task "SAJMedia daily Google post", 9:23 am Central)
+
+| Date | Post |
+|---|---|
+| Dec 14 | Local SEO for Sioux Falls Home Service Companies (posted live by hand) |
+| Dec 15 | Painters, Get Booked Before Spring (button to /home-service-marketing-articles/, the painters guide is not live) |
+| Dec 16 | Free Revenue Leak Check |
+| Dec 17 | More Google Reviews, the Right Way |
+| Dec 18 | Your Website Is the Football, Not the Team |
+| Dec 19 | Free Review App for Local Businesses |
+| Dec 20 | Websites Built to Get Calls |
+| Dec 21 | Winning Emergency Calls From Google |
+| Dec 22 | Consistent Listings Everywhere |
+| Dec 23 | A Marketing Calendar for Lawn and Landscape |
+| Dec 24 | Find Where Your Revenue Is Leaking (last written post; the task then turns itself off and asks for new posts) |
+| Jan 1 to 19, 2027 | The seven 2027 launch posts (scheduled task "2027 launch posts for SAJMedia") |
+
+## Facebook (scheduled on Facebook, 9 am Central)
+
+| Date | Post |
+|---|---|
+| Dec 16 | More Google Reviews, the Right Way |
+| Dec 18 | Free Review App for Local Businesses |
+| Dec 21 | Winning Emergency Calls From Google |
+| Dec 23 | Websites Built to Get Calls |
+| Dec 28 | Free Revenue Leak Check |
+| Dec 30 | Consistent Listings Everywhere |
+| Jan 1, 4, 7, 2027 | Launch posts 1 to 3 (scheduled Dec 9) |
+| Jan 10 to 19, 2027 | Launch posts 4 to 7 (the Jan 1 run schedules them) |
+
+## Still needed
+- New Google posts from Dec 25 on (the morning run writes the next week for Francis's OK when the queue runs low).
+- 605 Drain Solutions: their website auto-posts each new page to Google, and six recent posts went out broken (page code, empty text). Waiting on Francis: turn that off and delete or replace those posts.
