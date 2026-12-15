@@ -1,19 +1,8 @@
-# the-lab build notes
+# 605 Drain Solutions build notes
 
-## v1.0.0
+605drainsolutions.com is a WordPress site. This branch holds drafts and notes for 605 Drain Solutions only (earlier 605 notes live in client/sajmedia resources/social-schedule.md).
 
-Starter built from STARTER.md with SAJMedia additions: research gate, rule check on every build, site manifest at /site.json, TownScore deploy report, TownScore tracker, 5 FAQs per page.
-
-## v1.0.1
-
-The interview and the business profile are optional now. The gate notes when they are missing but still builds.
-
-## v1.1.0
-
-Menu lists service categories only, plus one Locations hub (/locations/) when location pages exist. The hub reads its copy from src/content/pages/locations.md.
-Homepage H1 deviation option (homeH1 and primaryHub in src/consts.ts), from the Williamsburg Kitchen & Bath example.
-Rule check now also fails a menu with anything but categories and the Locations hub, and location pages that link to other location pages.
-
-## v1.2.0
-
-LAB Writer v1.0 replaces the Content Writer and Content Ranker. The skill ships in .claude/skills/lab-writer. Meta descriptions now under 155 characters (120 floor). The research gate also needs resources/strategy-brief.md with the locked Impact Hook, and notes when used-local-facts.md is missing.
+## December 15, 2026, morning run
+- Sioux Falls Go spotlight drafted for Francis's OK: resources/drafts/sfgo-spotlight-605-drain-solutions.md (title, SEO title and description, 5 FAQs, sources noted). Nothing published.
+- Sioux Falls Go listing for 605 corrected to match the Google profile: address 2208 S. Crestwood Road, hours Mon to Sat 7:30 am to 7 pm and Sun 2 to 7 pm, 29 reviews at 5.0.
+- Google reviews checked through Windsor: no new reviews since Nov 15 (Torey, already answered).
