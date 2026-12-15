@@ -71,4 +71,4 @@ Yes. They clear drains for restaurants, businesses, commercial housing and prope
 - Review names are shortened to first name and last initial. Kaitlyn W. is from the research file, Torey M. from Google (Nov 15, 2026).
 - City sewer backup fact and phone numbers: City of Sioux Falls, Sewer Backups page (in 605's geographic research).
 - Hero photo: use one of their own photos from Job Snap, not stock.
-- Sioux Falls Go listing for 605 is out of date (address 2308 vs Google 2208 S. Crestwood Road, hours close 5:30 vs Google 7:00 pm, 47 reviews at 4.9 vs Google 29 at 5.0). Fixed in the Sioux Falls Go repo Dec 15 (see summary).
+- Sioux Falls Go listing for 605 is out of date (address 2308 vs Google 2208 S. Crestwood Road, hours close 5:30 vs Google 7:00 pm, 47 reviews at 4.9 vs Google 29 at 5.0). Fix is on branch listing-fixes-dec-15 of the sioux-falls-go repo, waiting for your OK.
