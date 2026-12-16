@@ -41,3 +41,7 @@ A business that claims a reserved seat sees that the holder gets 7 days, nothing
 ## SFBN Site 1.0.12 (Dec 16 2026)
 
 A member who leaves the directory (for example a reserved seat someone else claimed) gets their old member page forwarded (301) to their own news in the SFBN Newsroom, never to the business that took the seat. Their press releases stay live, their member office closes, and a member who comes back gets their page back. Everything in 1.0.11.
+
+## SFBN Site 1.0.13 (Dec 16 2026)
+
+After paying through the Stripe checkout links ($79, or $49.99 lock-in), members land on a welcome screen on the join page. Everything in 1.0.12.
