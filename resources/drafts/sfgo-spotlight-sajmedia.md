@@ -42,6 +42,13 @@ Owners who have worked with him say the same thing in different words. Ryan Jurr
 
 The first step is free. The revenue leak check on sajmedia.co searches Google Maps from spots all around town and shows where the calls are going to competitors. It takes about a minute. From there, a call with Francis turns it into a Revenue Recovery Plan: what to keep, what to fix and what to stop paying for.
 
+## Not ready to call yet?
+
+That's fine. Two easy reads first:
+
+- [Which of your four revenue engines is leaking?](https://francisjohn.co/journal/which-revenue-engine-is-leaking-four-cylinders-diagnostic) walks through the four engines that decide your revenue, visibility, reputation, authority and retention, and how to tell which one is costing you jobs.
+- [Stop Marketing Blind]([LINK NEEDED]) shows how to see which dollar brings back a job before you spend the next one.
+
 ## Full disclosure
 
 Sioux Falls Go is run by Francis, the owner of SAJMedia Marketing. We would rather you hear that from us.
