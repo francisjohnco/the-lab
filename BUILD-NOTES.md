@@ -54,3 +54,4 @@ Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore p
 - 605 Drain Solutions feature (from 2.5.3) is in this version but stays hidden until Dec 30, 2026, per Francis (spaced two weeks after its Sioux Falls Go spotlight). Install everything after Dec 30 creates its page.
 - After install: tap Install everything once (thank-you page, FAQ trims), then Search titles, Apply all new titles.
 - Not done here, needs Francis: a privacy policy page (WordPress Settings, Privacy can start one), /in-the-press/ has 4 FAQs (needs one more or none), the article /local-seo-for-home-services/ has a cut-off title in WordPress ("Local SEO for Home Service Businesses (Why Your Last"), and the phone number setting if it is meant to show on the site and in the schema.
+- Sioux Falls Go spotlight for SAJMedia drafted (resources/drafts/sfgo-spotlight-sajmedia.md), held for spacing, suggested Dec 23.
