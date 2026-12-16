@@ -55,3 +55,8 @@ Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore p
 - After install: tap Install everything once (thank-you page, FAQ trims), then Search titles, Apply all new titles.
 - Not done here, needs Francis: a privacy policy page (WordPress Settings, Privacy can start one), /in-the-press/ has 4 FAQs (needs one more or none), the article /local-seo-for-home-services/ has a cut-off title in WordPress ("Local SEO for Home Service Businesses (Why Your Last"), and the phone number setting if it is meant to show on the site and in the schema.
 - Sioux Falls Go spotlight for SAJMedia drafted (resources/drafts/sfgo-spotlight-sajmedia.md), held for spacing, suggested Dec 23.
+
+## December 16, 2026, second morning run
+- Search Console: TownScore roadmap still shows the property as https://sajmedia.co/ and the only sitemap send is Dec 13, so the sitemap is not yet in the www property. 3 of 30 pages indexed. Francis taps Send sitemap to Google, then the one week indexing check starts (task plan-8 marked working).
+- Facebook queue checked: 9 posts scheduled Dec 16 to Jan 7. Next week of Facebook posts to draft before Jan 7.
+- Google reviews checked through Windsor: no new reviews in December.
