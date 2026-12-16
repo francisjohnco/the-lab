@@ -1,5 +1,5 @@
 ---
-status: "DRAFT, waiting for Francis's OK and his one real reason (written Dec 15, 2026)"
+status: "DRAFT, Francis gave his reason Dec 16, waiting for his OK on the full page"
 host: "sajmedia.co, /community-recommends-605-drain-solutions/ (new entry in content/community.php)"
 keyword: "605 drain solutions"
 seo_title: "Community Recommend, 605 Drain Solutions | SAJMedia"
@@ -28,7 +28,7 @@ On the do it yourself side, they rent drain snakes for sinks and tubs, a toilet 
 
 ## Why we like it
 
-[FRANCIS: one real reason you would recommend them to your own customers, in your words. Everything else on the page is built around it. Two sentences is plenty.]
+605 Drain Solutions is a top tier drain solution option in our community. We like highlighting excellent local services so our customers can find them when they need them. When a drain backs up, you can choose to have their crew clear it at a price set up front, or rent the machine and watch the video for it first.
 
 ## Who it is for
 

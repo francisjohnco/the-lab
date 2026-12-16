@@ -35,10 +35,10 @@ Left out: gbp-offer-growth-1 ("Free Growth Strategy Call", 20 minutes). Out of d
 | Jan 10 to 19, 2027 | Launch posts 4 to 7 (the Jan 1 run schedules them) |
 
 ## Still needed
-- New Google posts from Dec 25 on (the morning run writes the next week for Francis's OK when the queue runs low).
+- New Google posts after Jan 19, 2027 (Dec 25 to 31 approved and scheduled Dec 16).
 - 605 Drain Solutions: their website auto-posts each new page to Google, and six posts went out broken (page code, empty text). Dec 14, Francis approved replacing them: the Dec 6, 9, 12 and 14 posts were rewritten in place with clean text and a Learn more button. The Nov 30 (Tools vs Kits) and Dec 3 (How-to guides) posts were rewritten after his OK the same day, so all six are fixed. Francis kept auto-posting on and changed its template on Dec 14 from "New post: {{post.title}} - {{post.content}}" to "{{post.title}}", so new posts come out clean. The auto-post template on their WordPress still needs changing so new posts come out clean.
 
-## DRAFT, Google posts Dec 25 to 31 (written Dec 15 for Francis's OK, not scheduled)
+## Google posts Dec 25 to 31 (approved by Francis Dec 16, added to the scheduled task "SAJMedia daily Google post", which now runs through Dec 31)
 
 Text only unless Francis picks images. 100 to 300 characters each, no dashes, no emojis or hashtags. Jan 1 to 19 are already covered by the 2027 launch posts.
 

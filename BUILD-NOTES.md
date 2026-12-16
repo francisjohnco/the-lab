@@ -31,3 +31,9 @@ Started 2026-12-10 from the-lab.
 - Name, address, phone and hours check against the Google profile (Windsor, Dec 15): Google has SAJMedia Marketing, 2301 S Willow Ave, Sioux Falls 57105, (605) 799-7953, Mon to Fri 7 am to 5 pm. Plugin defaults match the hours (7:00 am to 5:00 pm, Monday to Friday). Schema leaves out the street address on purpose (brief, Dec 10) while Google still shows it (Francis's call, Dec 13). Schema has no openingHours. Phone and Facebook link are WordPress settings and the live site could not be read from here, so not confirmed. Google profile website is https://sajmedia.co/ with tracking tags, which redirects to www; changing it to https://www.sajmedia.co/ saves the redirect.
 - Sioux Falls Go listing had hours 9 to 5 and the non www address; corrected and live Dec 16 after Francis's OK.
 - Google reviews checked: no new SAJMedia reviews, 9 total at 5.0.
+
+## December 16, 2026
+- Francis approved the 7 Google posts for Dec 25 to 31; the scheduled task "SAJMedia daily Google post" now runs Dec 15 to 31 and turns itself off after Dec 31.
+- Google profile check: description, 20 services, 12 towns and 4 categories match the approved draft. Task done.
+- Community Recommends 605: Francis gave his reason (top tier drain option, we highlight excellent local services so customers find them). Kept SAJMedia hosting 605; the reverse task is dropped.
+- Sioux Falls Go listing fixes for 605 and SAJMedia merged and live after his OK.
