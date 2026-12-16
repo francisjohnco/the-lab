@@ -37,3 +37,7 @@ Reserved seats include a press release. How a reserved seat works is said the sa
 ## SFBN Site 1.0.11 (Dec 16 2026)
 
 A business that claims a reserved seat sees that the holder gets 7 days, nothing is charged while they wait, and they will hear the outcome. Everything in 1.0.10.
+
+## SFBN Site 1.0.12 (Dec 16 2026)
+
+A member who leaves the directory (for example a reserved seat someone else claimed) gets their old member page forwarded (301) to their own news in the SFBN Newsroom, never to the business that took the seat. Their press releases stay live, their member office closes, and a member who comes back gets their page back. Everything in 1.0.11.
