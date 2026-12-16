@@ -1,5 +1,5 @@
 ---
-status: "DRAFT, waiting for Francis's OK (written Dec 15, 2026)"
+status: "PUBLISHED Dec 16, 2026 on siouxfallsgo.com"
 host: "siouxfallsgo.com, src/content/articles/spotlight-605-drain-solutions.md"
 title: "How 605 Drain Solutions Helps Sioux Falls Clear a Clog"
 category: "drain-cleaning"
