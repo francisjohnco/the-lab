@@ -30,6 +30,7 @@ SAJMedia is not for everyone. It is for owners who see themselves in one of thes
 - **You've bought leads that four other companies got too.** You end up racing competitors to the same phone number.
 - **You've had an agency send reports while the phone stayed quiet.** Charts are nice. Booked jobs are better.
 - **You do great work and most of it comes from word of mouth.** Then the slow months hit and the phone goes quiet.
+- **You want your business named when people ask AI who to call.** More people now ask ChatGPT, Gemini or Google's AI answers for a local recommendation, and you want to be the name that comes up.
 
 ## Meet Francis
 
