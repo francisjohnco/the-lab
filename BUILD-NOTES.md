@@ -29,3 +29,7 @@ Seat sign-ups go to TownScore signed with the SAJMedia Connect key (connect/seat
 ## SFBN Site 1.0.9 (Dec 16 2026)
 
 The free Revenue Recovery Plan replaces the strategy session wording: where revenue is leaking, the 2 steps to take, which engine to turn on, an estimate of what is left on the table. No research runs at sign-up; it starts when they book. Everything in 1.0.8.
+
+## SFBN Site 1.0.10 (Dec 16 2026)
+
+Reserved seats include a press release. How a reserved seat works is said the same way everywhere: held as long as nobody else in the industry asks; a business that asks can only claim it, never reserve it; the holder is told first and gets 7 days to decide. A second business trying to reserve a reserved seat is asked to claim instead, and TownScore emails the holder. Everything in 1.0.9.
