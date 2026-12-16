@@ -17,3 +17,7 @@ Rule check now also fails a menu with anything but categories and the Locations 
 ## v1.2.0
 
 LAB Writer v1.0 replaces the Content Writer and Content Ranker. The skill ships in .claude/skills/lab-writer. Meta descriptions now under 155 characters (120 floor). The research gate also needs resources/strategy-brief.md with the locked Impact Hook, and notes when used-local-facts.md is missing.
+
+## SFBN Site 1.0.7 (Dec 16 2026)
+
+Join page: SFBN Member price $79 a month, read from TownScore. Reserved seats can lock in $49.99 a month if claimed within 30 days (switch and numbers in the Office, SFBN News desk). Reserve, Claim and SAJMedia client side by side. New perk: sponsor a Sioux Falls Go article of your choice. Rank A Pro marked free. Seat board: Appliance repair added, Dentist opens into 8 practice areas. Member office untouched.
