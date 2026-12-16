@@ -45,3 +45,7 @@ A member who leaves the directory (for example a reserved seat someone else clai
 ## SFBN Site 1.0.13 (Dec 16 2026)
 
 After paying through the Stripe checkout links ($79, or $49.99 lock-in), members land on a welcome screen on the join page. Everything in 1.0.12.
+
+## SFBN Site 1.0.14 (Dec 16 2026)
+
+New Start your membership page at /start-membership/ (noindex): seat from ?seat=, lock-in rate from ?rate=lock, everything included, and a button to the Stripe checkout. The join thank-you screen links to it for claims and offers the lock-in to reserved seats. Everything in 1.0.13.
