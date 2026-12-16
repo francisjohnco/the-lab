@@ -25,3 +25,7 @@ Join page: SFBN Member price $79 a month, read from TownScore. Reserved seats ca
 ## SFBN Site 1.0.8 (Dec 16 2026)
 
 Seat sign-ups go to TownScore signed with the SAJMedia Connect key (connect/seat), which sets the business up on its own: Rank A Pro with the Google review link matched from the place they picked, Premium for 30 days then the free app, a TownScore record, and a free map plus AI answers check for the Revenue Recovery Strategy prep. Falls back to the plain lead, then email. Join page lists 1 month of Rank A Pro Premium and the free strategy session; the thank-you screen links to the booking page. Homepage hero unchanged.
+
+## SFBN Site 1.0.9 (Dec 16 2026)
+
+The free Revenue Recovery Plan replaces the strategy session wording: where revenue is leaking, the 2 steps to take, which engine to turn on, an estimate of what is left on the table. No research runs at sign-up; it starts when they book. Everything in 1.0.8.
