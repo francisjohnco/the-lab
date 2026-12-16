@@ -42,9 +42,9 @@ Owners who have worked with him say the same thing in different words. Ryan Jurr
 
 The first step is free. The revenue leak check on sajmedia.co searches Google Maps from spots all around town and shows where the calls are going to competitors. It takes about a minute. From there, a call with Francis turns it into a Revenue Recovery Plan: what to keep, what to fix and what to stop paying for.
 
-## Not ready to call yet?
+## See how SAJMedia approaches marketing
 
-That's fine. Two easy reads first:
+These two short reads lay out the thinking behind the work.
 
 - [The 4 Pillars of a Growing Sioux Falls Business](/guides/four-pillars-local-business-growth-sioux-falls/) walks through the four things that decide your revenue, visibility, authority, reputation and retention, and how each one gets you found, chosen, trusted and called again.
 - [Why Blind Marketing Costs Sioux Falls Businesses Twice](/guides/why-blind-marketing-costs-sioux-falls-businesses-twice/) explains how marketing that misses the real problem costs you once in spend and again in lost jobs, and how to find the real leak first.
