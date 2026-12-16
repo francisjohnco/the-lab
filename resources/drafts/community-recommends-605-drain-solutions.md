@@ -72,4 +72,4 @@ Yes. 605 Drain Solutions is a SAJMedia client, and we help with their website an
 - Every price and service matches their approved Google profile (Dec 13).
 - Rental prices are left out on purpose, I could not confirm them today.
 - Building it: the Community Recommends page template has the Sioux Falls Roofs picture hard coded in its header. Adding 605 means a small change so each feature brings its own header picture, then a new plugin version (2.5.3). I will build that after you OK the copy and send the reason.
-- Conflict in TownScore: this task says 605 hosts someone else later, never SAJMedia, but SAJMedia's own December list also has "605 Drain Solutions features SAJMedia Marketing". Doing both makes it a link swap. Pick one; I would keep this one (SAJMedia hosts 605) and dismiss the other.
+- Dec 16: Francis chose this direction (SAJMedia hosts 605). The SAJMedia task where 605 hosts SAJMedia is dropped.
