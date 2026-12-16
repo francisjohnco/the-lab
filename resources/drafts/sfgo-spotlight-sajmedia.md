@@ -1,5 +1,5 @@
 ---
-status: "DRAFT, written Dec 16, 2026. Held so Sioux Falls Go spotlights are spaced out (605 went live Dec 16). Suggested publish date Dec 23."
+status: "DRAFT, written Dec 16, 2026, Who SAJMedia is for section added at Francis's request. Show it as a colored checklist box (new .who-for style in the guides page, Sioux Falls Go orange and river colors) when published. Held so Sioux Falls Go spotlights are spaced out (605 went live Dec 16). Suggested publish date Dec 23."
 host: "siouxfallsgo.com, replaces src/content/articles/spotlight-sajmedia-marketing.md (same address, updatedAt changes)"
 title: "How SAJMedia Marketing Helps Sioux Falls Trades Get Calls"
 category: "marketing-agencies"
@@ -18,6 +18,18 @@ Most home service owners in Sioux Falls don't need more reports. They need the p
 SAJMedia Marketing is a Sioux Falls marketing agency for home service businesses. HVAC, plumbing, roofing, electrical, lawn care and other trades, from Brandon to Harrisburg and Tea. The work is the stuff that brings in calls without paying for every one of them: the Google profile, reviews, business listings, local SEO and a contractor website with one page for each service.
 
 Clients see their calls, phone taps and form fills every month, so they know what is working before they spend another dollar.
+
+## Who SAJMedia is for
+
+SAJMedia is not for everyone. It is for owners who see themselves in one of these:
+
+- **You spend hundreds or thousands a month on marketing and can't point to the jobs it brought in.** The money goes out every month. The calls don't follow.
+- **You pay for SEO and nothing else.** Meanwhile your Google profile, your reviews and your website sit untouched, and those are often what decides who gets the call.
+- **You feel like you're marketing blind.** You can't say which dollar brought back a job and which one disappeared.
+- **Your customers are within driving distance.** If the work happens at a house or a shop in Sioux Falls, Brandon, Harrisburg or Tea, being found on Google Maps there matters more than anything else.
+- **You've bought leads that four other companies got too.** You end up racing competitors to the same phone number.
+- **You've had an agency send reports while the phone stayed quiet.** Charts are nice. Booked jobs are better.
+- **You do great work and most of it comes from word of mouth.** Then the slow months hit and the phone goes quiet.
 
 ## Meet Francis
 
