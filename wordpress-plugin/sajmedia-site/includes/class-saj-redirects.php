@@ -29,6 +29,8 @@ class SAJ_Redirects {
 			'window-siding-marketing'                           => '/home-service-marketing/window-and-siding-marketing/',
 			// found on the live site in December 2026 with no redirect yet
 			'local-authority-marketing-system'                  => '/website-designer/',
+			// 2.5.4: the old 17 question FAQ page, retired under the keyword map approved December 14, 2026
+			'sioux-falls-digital-marketing-local-seo-faqs'      => '/internet-marketing-service/',
 		);
 		// pages Francis points somewhere from the settings screen (old pages with no new home)
 		foreach ( (array) get_option( 'saj_extra_redirects', array() ) as $o => $n ) $map[ trim( preg_replace( '#[^a-z0-9/_-]#', '', strtolower( (string) $o ) ), '/' ) ] = '/' . trim( (string) $n, '/' ) . ( trim( (string) $n, '/' ) ? '/' : '' );
@@ -99,7 +101,7 @@ class SAJ_Redirects {
 	}
 
 	/* Utility pages (logins, password change, internal tools) by slug. */
-	public static function hidden_slugs() { return apply_filters( 'saj_hidden_slugs', array( 'change', 'citegrid', 'login', 'account', 'my-account', 'reset-password', 'lost-password' ) ); }
+	public static function hidden_slugs() { return apply_filters( 'saj_hidden_slugs', array( 'change', 'citegrid', 'login', 'registration', 'thank-you', 'account', 'my-account', 'reset-password', 'lost-password' ) ); }
 	public static function hidden_ids( $ids = array() ) {
 		$ids = (array) $ids;
 		foreach ( self::hidden_slugs() as $slug ) { $p = get_page_by_path( $slug ); if ( $p ) $ids[] = (int) $p->ID; }

@@ -252,6 +252,8 @@ class SAJ_Template {
 				'founder'    => array( '@type' => 'Person', 'name' => 'Francis John' ),
 				'knowsAbout' => array( 'Home service marketing', 'Local SEO', 'Google Business Profile optimization', 'Google review management', 'Business citations', 'Contractor website design', 'AI search visibility for local businesses' ),
 			);
+			// 2.5.4: opening hours as on the Google profile (Monday to Friday, 7 am to 5 pm, checked Dec 16, 2026)
+			$biz['openingHoursSpecification'] = array( array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ), 'opens' => '07:00', 'closes' => '17:00' ) );
 			if ( saj_phone() ) $biz['telephone'] = saj_tel() ? substr( saj_tel(), 4 ) : saj_phone();
 			$same = array_filter( array( saj_opt( 'linkedin' ), saj_opt( 'facebook' ) ) );
 			if ( $same ) $biz['sameAs'] = array_values( $same );

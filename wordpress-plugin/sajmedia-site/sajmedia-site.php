@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SAJMedia Site
  * Description: SAJMedia website: homepage, four category hubs mirroring the Google Business Profile, 19 service pages, redirects from old pages, daily article publishing and live Google rating. Adds the "SAJMedia Design (full page)" template.
- * Version: 2.5.3
+ * Version: 2.5.4
  * Author:      SAJMedia
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAJ_VER', '2.5.3' );
+define( 'SAJ_VER', '2.5.4' );
 define( 'SAJ_FILE', __FILE__ );
 define( 'SAJ_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAJ_URL', plugin_dir_url( __FILE__ ) );
@@ -306,6 +306,7 @@ require_once SAJ_DIR . 'includes/class-saj-menu.php';
 require_once SAJ_DIR . 'includes/class-saj-admin.php';
 require_once SAJ_DIR . 'includes/class-saj-redirects.php';
 require_once SAJ_DIR . 'includes/class-saj-ai.php';
+require_once SAJ_DIR . 'includes/class-saj-cleanup.php';
 
 SAJ_SEO::init();
 SAJ_Reviews::init();
@@ -318,6 +319,7 @@ SAJ_GBP::init();
 SAJ_Menu::init();
 SAJ_Redirects::init();
 SAJ_AI::init();
+SAJ_Cleanup::init();
 if ( is_admin() ) SAJ_Admin::init();
 
 /* 2.5.1: five approved FAQs on the homepage, the four category pages and the five town pages.
@@ -398,3 +400,24 @@ register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( SAJ_Reviews::HOOK );
 	wp_clear_scheduled_hook( SAJ_Publisher::HOOK );
 } );
+
+/* 2.5.4: the downtown Sioux Falls article (TownScore schedules it for Dec 19, 2026) is linked from the
+   Home Service Marketing and Internet Marketing Service hubs, right above their FAQs, once it is published.
+   Until then nothing shows. */
+function saj_downtown_article() {
+	static $url = null;
+	if ( null !== $url ) return $url;
+	$url = '';
+	$ids = get_posts( array( 'name' => 'downtown-sioux-falls-marketing', 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+	if ( ! $ids ) $ids = get_posts( array( 's' => 'Downtown Sioux Falls Marketing That Gets You Found', 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+	if ( $ids ) $url = get_permalink( $ids[0] );
+	return $url;
+}
+add_filter( 'the_content', function ( $html ) {
+	if ( ! in_array( saj_page_faq_key(), array( 'hub', 'hub-im' ), true ) ) return $html;
+	$url = saj_downtown_article();
+	if ( ! $url || false !== strpos( $html, $url ) ) return $html;
+	$box = '<section class="sec saj-read"><div class="wrap"><p><strong>Marketing downtown?</strong> Read our guide, <a href="' . esc_url( $url ) . '">Downtown Sioux Falls Marketing That Gets You Found Block by Block</a>.</p></div></section>';
+	$pos = strpos( $html, '<section class="z-faq">' );
+	return false !== $pos ? substr( $html, 0, $pos ) . $box . substr( $html, $pos ) : $html . $box;
+}, 10 );

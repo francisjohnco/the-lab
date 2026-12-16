@@ -127,6 +127,9 @@ class SAJ_Leads {
 		$body = 'New request for the ' . $o['name'] . ".\n\n" . implode( "\n", $lines ) . "\n\nSent from " . $back . ( is_wp_error( $id ) ? '' : "\nSaved in WordPress: " . admin_url( 'post.php?post=' . $id . '&action=edit' ) );
 		wp_mail( $to, 'New request, ' . $o['name'] . ', ' . $data['business'], $body, array( 'Reply-To: ' . $data['name'] . ' <' . $data['email'] . '>' ) );
 		self::to_townscore( $data, $o['name'], $lines, $back );
+		// 2.5.4: send successful requests to the thank-you page (the form goal) once it is live
+		$ty = get_page_by_path( 'thank-you' );
+		if ( $ty && 'publish' === $ty->post_status ) { wp_safe_redirect( add_query_arg( 'offer', $type, saj_url( '/thank-you/' ) ) ); exit; }
 		$go( 'ok' );
 	}
 

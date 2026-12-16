@@ -1,0 +1,79 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * 2.5.4: site-wide clean-up from the plan task "Fix H1s, long titles, dashes and utility pages".
+ *
+ * 1. No em or en dashes in what visitors read. Page and article text and titles are cleaned as they
+ *    are shown; nothing saved in WordPress is changed, so turning this off restores the old text.
+ *    " word — word " becomes "word, word" and number ranges like 3–5 become "3 to 5".
+ * 2. Exactly one H1 on every page and article. A second H1 (from the theme or an old post) is shown as
+ *    an H2. Pages listed in h1_pages() that have none get their first heading in the page body as the H1.
+ */
+class SAJ_Cleanup {
+
+	public static function init() {
+		if ( is_admin() ) return;
+		add_filter( 'the_content', array( __CLASS__, 'html' ), 100 );
+		add_filter( 'the_excerpt', array( __CLASS__, 'html' ), 100 );
+		add_filter( 'the_title', array( __CLASS__, 'text' ), 100 );
+		add_filter( 'single_post_title', array( __CLASS__, 'text' ), 100 );
+		add_filter( 'document_title', array( __CLASS__, 'text' ), 100 );
+		add_filter( 'pre_get_document_title', array( __CLASS__, 'text' ), 100 );
+		foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'rank_math/frontend/title', 'surerank_final_title', 'aioseo_title' ) as $f ) add_filter( $f, array( __CLASS__, 'text' ), 100 );
+		add_action( 'template_redirect', array( __CLASS__, 'buffer' ), 99 );
+	}
+
+	/* Pages that have no H1 today (TownScore page check, December 2026). */
+	public static function h1_pages() { return apply_filters( 'saj_h1_pages', array( 'about', 'pricing', 'revenue-calculator', 'website-terms' ) ); }
+
+	public static function text( $s ) {
+		if ( ! is_string( $s ) || '' === $s ) return $s;
+		$s = str_replace( array( '&#8212;', '&mdash;', '&#x2014;' ), "\u{2014}", $s );
+		$s = str_replace( array( '&#8211;', '&ndash;', '&#x2013;' ), "\u{2013}", $s );
+		if ( false === strpos( $s, "\u{2014}" ) && false === strpos( $s, "\u{2013}" ) ) return $s;
+		$orig = $s;
+		$s = preg_replace( '/(\d)\s*\x{2013}\s*(\d)/u', '$1 to $2', $s );
+		$s = preg_replace( '/\s*[\x{2014}\x{2013}]\s*(?=[\.\?\!:;,]|$)/u', '', $s );
+		$s = preg_replace( '/\s*[\x{2014}\x{2013}]\s*/u', ', ', $s );
+		$s = preg_replace( '/,\s*,/', ',', (string) $s );
+		return ( null === $s || '' === $s ) ? $orig : $s;
+	}
+
+	/* Only text between tags is changed, never attributes, scripts or styles. */
+	public static function html( $html ) {
+		if ( ! is_string( $html ) || '' === $html ) return $html;
+		$parts = preg_split( '#(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		foreach ( $parts as $i => $p ) if ( '' !== $p && '<' !== $p[0] ) $parts[ $i ] = self::text( $p );
+		return implode( '', $parts );
+	}
+
+	private static $want_h1 = false;
+
+	public static function buffer() {
+		if ( is_feed() || is_embed() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) return;
+		if ( ! is_singular() && ! is_home() ) return;
+		self::$want_h1 = is_page( self::h1_pages() );
+		ob_start( array( __CLASS__, 'one_h1' ) );
+	}
+
+	public static function one_h1( $html ) {
+		if ( false === stripos( $html, '<body' ) ) return $html;
+		$count = preg_match_all( '#<h1\b#i', $html );
+		if ( $count > 1 ) {
+			$n = 0;
+			$html = preg_replace_callback( '#<h1\b([^>]*)>(.*?)</h1>#is', function ( $m ) use ( &$n ) {
+				$n++;
+				return 1 === $n ? $m[0] : '<h2' . $m[1] . '>' . $m[2] . '</h2>';
+			}, $html );
+		} elseif ( 0 === $count && self::$want_h1 ) {
+			$start = false;
+			foreach ( array( 'entry-content', '<main' ) as $mark ) { $start = stripos( $html, $mark ); if ( false !== $start ) break; }
+			if ( false !== $start && preg_match( '#<h([2-3])\b([^>]*)>(.*?)</h\1>#is', $html, $m, PREG_OFFSET_CAPTURE, $start ) ) {
+				$new  = '<h1' . $m[2][0] . '>' . $m[3][0] . '</h1>';
+				$html = substr_replace( $html, $new, $m[0][1], strlen( $m[0][0] ) );
+			}
+		}
+		return $html;
+	}
+}

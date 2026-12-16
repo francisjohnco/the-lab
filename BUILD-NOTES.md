@@ -39,3 +39,18 @@ Started 2026-12-10 from the-lab.
 - Sioux Falls Go listing fixes for 605 and SAJMedia merged and live after his OK.
 - sajmedia-site 2.5.3: Community Recommends feature for 605 Drain Solutions at /community-recommends-605-drain-solutions/ (Francis approved Dec 16). The feature header picture now comes from each feature (Sioux Falls Roofs unchanged), plus a water drop mark for 605. After install, tap "Install everything" once so the new page is created. The 2.5.2 zip is removed so only the current file exists.
 - Sioux Falls Go spotlight for 605 published Dec 16 (siouxfallsgo.com/guides/spotlight-605-drain-solutions/).
+
+## December 16, 2026, sajmedia-site 2.5.4 (replaces 2.5.3, which was never installed)
+Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore page check of Dec 14. Francis asked for every Claude task done.
+- Exactly one H1: a second H1 (the /blog/ page and old posts) shows as an H2. /about/, /pricing/, /revenue-calculator/ and /website-terms/ had none; their first heading in the page body becomes the H1. Done as the page is shown, nothing saved changes.
+- No em or en dashes in what visitors read: page and article text and titles are cleaned as they are shown (" word, word", ranges "3 to 5"). Saved text is untouched.
+- Search titles tab: new list for 7 pages and 15 articles (titles under 60, no "Sioux Falls Marketing Agency | SAJMedia Marketing" suffix, descriptions 120 to 154). The tab now handles articles too, and an empty description keeps the current one. Francis taps "Apply all new titles"; each can be restored. Old entries for retired pages removed.
+- Hidden from Google and the sitemaps: /registration/ and the new /thank-you/ join /login/, /change/ and /citegrid/.
+- New /thank-you/ page (noindex, not linked). Form requests land there once it exists, so it can be the form goal.
+- Old 17 question FAQ page /sioux-falls-digital-marketing-local-seo-faqs/ redirects to /internet-marketing-service/ (keyword map approved Dec 14).
+- FAQs trimmed to 5 on /free-review-app/ and the Sioux Falls Roofs feature (were 11), keeping existing answers word for word. Community Recommends titles lose their colons and the hub title is under 60.
+- LocalBusiness schema gets opening hours Monday to Friday 7 to 5, matching the Google profile.
+- The downtown Sioux Falls article gets a link from the Home Service Marketing and Internet Marketing Service hubs once it is published (Dec 19).
+- 605 Drain Solutions feature (from 2.5.3) is in this version but stays hidden until Dec 30, 2026, per Francis (spaced two weeks after its Sioux Falls Go spotlight). Install everything after Dec 30 creates its page.
+- After install: tap Install everything once (thank-you page, FAQ trims), then Search titles, Apply all new titles.
+- Not done here, needs Francis: a privacy policy page (WordPress Settings, Privacy can start one), /in-the-press/ has 4 FAQs (needs one more or none), the article /local-seo-for-home-services/ has a cut-off title in WordPress ("Local SEO for Home Service Businesses (Why Your Last"), and the phone number setting if it is meant to show on the site and in the schema.

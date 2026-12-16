@@ -40,14 +40,8 @@ function saj_build_review_app() {
 	$faq = array(
 		array( 'Is the review app really free?', 'Yes. The manual version of the RankAPro review app is free. You request it, we build it for your business, then we call you to set it up and show you how to use it. There is no contract and nothing to pay.' ),
 		array( 'How do I send review requests with it?', 'You choose how to reach each customer. Send a text message, send an email, or show a QR code they can scan with their phone camera. Each one takes them straight to the place to leave your Google review.' ),
-		array( 'What does manual mean?', 'You decide when to send each request. Nothing goes out on its own. Many owners send the request right after finishing a job, while the customer is happy and the work is fresh in their mind.' ),
 		array( 'Is there a version that sends requests automatically?', 'Yes. Automated review requests are part of our paid plans. The free app is the manual version, so you can start building reviews today and decide later if you want it automated.' ),
-		array( 'How long does setup take?', 'We build the app after you request it, then call you to set it up together and walk you through sending your first request. The call usually takes just a few minutes.' ),
-		array( 'Do I need any technical skills?', 'No. If you can send a text message, you can use the app. We set it up for you and show you how it works on the call, and you can reach out any time you have a question.' ),
 		array( 'Is asking for reviews allowed by Google?', 'Yes. Google allows businesses to ask customers for reviews. What it does not allow is paying for reviews, offering rewards for them, or only asking happy customers. The app sends the same request to every customer you choose, which keeps you within the rules.' ),
-		array( 'Why do Google reviews matter so much?', 'Reviews are often what a homeowner looks at first when comparing two companies. A steady flow of recent, honest reviews helps you get chosen, and reviews are also one of the signals that can help your business show up in Google Maps.' ),
-		array( 'What kinds of businesses can use it?', 'Any local business that wants more Google reviews, and it fits home service businesses especially well, like HVAC, plumbing, roofing, cleaning, landscaping and garage door companies, where customers decide based on trust.' ),
-		array( 'Do I need a Google Business Profile?', 'Yes, the app sends customers to your Google Business Profile to leave a review, so you need a verified profile. If you do not have one set up yet, tell us on the form and we will point you in the right direction.' ),
 		array( 'What happens after I submit the form?', 'We build your app and then call you to set it up. On the call we show you how to send a request by text, email and QR code, and answer any questions you have.' ),
 	);
 	$h  = '<div class="rr">';

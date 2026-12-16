@@ -9,6 +9,14 @@ defined( 'ABSPATH' ) || exit;
  */
 
 function saj_community_features() {
+	$f = saj_community_features_all();
+	/* Francis, Dec 16, 2026: space the 605 feature out from its Sioux Falls Go spotlight (live Dec 16).
+	   It joins the hub and gets its page from Dec 30 on, the next time Install everything runs. */
+	if ( current_time( 'Y-m-d' ) < '2026-12-30' ) unset( $f['605-drain-solutions'] );
+	return $f;
+}
+
+function saj_community_features_all() {
 	return array(
 
 	'sioux-falls-roofs' => array(
@@ -28,7 +36,7 @@ function saj_community_features() {
 			array( 'Cost', 'Free to read' ),
 			array( 'Where', 'Sioux Falls and the surrounding towns' ),
 		),
-		'seo_title' => 'Community Recommend: Sioux Falls Roofs | SAJMedia',
+		'seo_title' => 'Community Recommend, Sioux Falls Roofs | SAJMedia',
 		'seo_desc'  => 'Why we recommend Sioux Falls Roofs, an independent roofing guide that helps Sioux Falls homeowners with hail damage, insurance claims and roof costs.',
 		'keyword'   => 'sioux falls roofs',
 		'article'   => <<<'ART'
@@ -64,14 +72,8 @@ ART
 ,
 		'faqs' => array(
 			array( 'Is Sioux Falls Roofs a roofing company?', 'No. Sioux Falls Roofs is an independent roofing guide for homeowners. It does not sell roofs or do inspections. It explains roofing topics in plain language so homeowners can make better decisions.' ),
-			array( 'Does Sioux Falls Roofs cost anything to use?', 'No. Every guide on the site is free to read, and there is no account or sign up needed.' ),
 			array( 'What topics does Sioux Falls Roofs cover?', 'Storm and hail damage, insurance claims, roof replacement costs, roofing materials, winter problems like ice dams, roof maintenance and how to hire a roofer you can trust.' ),
-			array( 'Is the information specific to Sioux Falls?', 'Yes. The guides are written for Sioux Falls homes and weather, including hail season, wind and hail deductibles in South Dakota and winter issues like ice dams.' ),
 			array( 'Can Sioux Falls Roofs help me after a hail storm?', 'Yes. Its storm guides cover the first days after a hail storm, how to spot damage from the ground and how to handle door to door storm chasers.' ),
-			array( 'Does it help with roof insurance claims?', 'Yes. Its insurance guides explain the claim process, actual cash value versus replacement cost coverage, deductibles and what to do if a claim is denied. It also reminds you to confirm details with your own policy.' ),
-			array( 'Will it tell me what a new roof costs?', 'It has a guide to roof replacement costs in Sioux Falls and another on comparing quotes line by line, so you can tell whether a quote is reasonable.' ),
-			array( 'Can it help me find a roofer?', 'Yes. When you are ready to hire, its Sioux Falls roofer guide and its tips on choosing a roofing contractor help you compare options and avoid red flags.' ),
-			array( 'What is the roof check?', 'It is a short tool on the Sioux Falls Roofs homepage. You answer two quick questions about your situation and it gives you your next three steps.' ),
 			array( 'Who runs Sioux Falls Roofs?', 'It is built and maintained by SAJMedia, a Sioux Falls local marketing company. We say so openly because we would rather you hear it from us.' ),
 			array( 'How do I get to Sioux Falls Roofs?', 'Visit siouxfallsroofs.com. A good first stop is the Complete Sioux Falls Roofing Guide, or the roof check on the homepage if something just happened to your roof.' ),
 		),

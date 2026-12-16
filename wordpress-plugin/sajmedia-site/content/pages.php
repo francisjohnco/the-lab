@@ -84,23 +84,32 @@ $pages['leakcheck'] = array(
 $pages['reviewapp'] = array(
 	'title' => 'Free Review App', 'nav' => 'Free Review App', 'slug' => 'free-review-app', 'kind' => 'landing',
 	'seo_title' => 'Free Review App for Google Reviews | SAJMedia',
-	'seo_desc'  => 'Ask customers for Google reviews by text, email or QR code with the free RankAPro review app. We build it for you and call to set it up. No cost, no contract.',
+	'seo_desc'  => 'Ask customers for Google reviews by text, email or QR code with the free RankAPro review app. We build it and call to set it up. No cost, no contract.',
 	'keyword'   => 'free review app',
 	'content'   => saj_build_review_app(),
 );
 require_once SAJ_DIR . 'content/community.php';
 $pages['community'] = array(
 	'title' => 'Community Recommends', 'nav' => 'Community Recommends', 'slug' => 'community-recommends', 'kind' => 'community',
-	'seo_title' => 'Community Recommends, Sioux Falls Businesses We Love | SAJMedia',
-	'seo_desc'  => 'Sioux Falls businesses and resources we think locals should know about, and why we recommend them. No paid placement.',
+	'seo_title' => 'Community Recommends, Sioux Falls Favorites | SAJMedia',
+	'seo_desc'  => 'Sioux Falls businesses and resources we think locals should know about, and why we recommend each one. No one pays for a spot on this page.',
 	'keyword'   => 'sioux falls businesses we recommend',
 	'content'   => saj_build_community_hub(),
 );
 foreach ( saj_community_features() as $key => $b ) {
 	$pages[ 'cr-' . $key ] = array(
-		'title' => 'Community Recommend: ' . $b['name'], 'nav' => 'Feature: ' . $b['name'], 'slug' => saj_cr_slug( $key ), 'kind' => 'feature',
+		'title' => 'Community Recommend, ' . $b['name'], 'nav' => 'Feature: ' . $b['name'], 'slug' => saj_cr_slug( $key ), 'kind' => 'feature',
 		'seo_title' => $b['seo_title'], 'seo_desc' => $b['seo_desc'], 'keyword' => $b['keyword'],
 		'content'   => saj_build_community_feature( $key ),
 	);
 }
+/* 2.5.4: thank-you page for the lead forms. Noindex, out of the sitemaps, not linked anywhere.
+   Successful form sends land here, so it can be the form goal in Google Analytics and TownScore. */
+$pages['thanks'] = array(
+	'title' => 'Thank You', 'nav' => 'Thank you (form goal)', 'slug' => 'thank-you', 'kind' => 'landing',
+	'seo_title' => 'Thank You | SAJMedia Marketing',
+	'seo_desc'  => 'Thanks for reaching out to SAJMedia Marketing. Your request is in, and we will be in touch to walk you through the next step for your business.',
+	'keyword'   => '',
+	'content'   => '<section class="sec"><div class="wrap" style="max-width:760px;text-align:center;padding:72px 0"><h1>Thanks, your request is in</h1><p>We have your details and will be in touch to walk you through the next step.</p><p><a class="btn btn-primary" href="/">Back to the homepage</a> <a class="btn" href="/home-service-marketing-articles/">Read the marketing guides</a></p></div></section>',
+);
 return $pages;

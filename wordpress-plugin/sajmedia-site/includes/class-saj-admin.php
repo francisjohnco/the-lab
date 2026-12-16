@@ -127,7 +127,7 @@ class SAJ_Admin {
 				$keys = 'title_all' === $do ? array_keys( $t ) : array( $key );
 				foreach ( $keys as $slug ) {
 					if ( ! isset( $t[ $slug ] ) ) continue;
-					$page = get_page_by_path( $slug, OBJECT, 'page' );
+					$page = get_page_by_path( $slug, OBJECT, array( 'page', 'post' ) );
 					if ( ! $page ) continue;
 					if ( 'title_restore' === $do ) {
 						$snap = get_post_meta( $page->ID, '_saj_title_prev', true );
@@ -135,7 +135,8 @@ class SAJ_Admin {
 					} else {
 						if ( 'title_all' === $do && get_post_meta( $page->ID, '_saj_title_prev', true ) ) continue;
 						if ( ! get_post_meta( $page->ID, '_saj_title_prev', true ) ) update_post_meta( $page->ID, '_saj_title_prev', SAJ_SEO::snapshot( $page->ID ) );
-						SAJ_SEO::set( $page->ID, $t[ $slug ][0], $t[ $slug ][1], $t[ $slug ][2] );
+						$cur = SAJ_SEO::get( $page->ID );
+						SAJ_SEO::set( $page->ID, $t[ $slug ][0], '' !== $t[ $slug ][1] ? $t[ $slug ][1] : $cur[1], $t[ $slug ][2] );
 						$msg[] = 'New search title on /' . $slug . '/';
 					}
 				}
@@ -384,13 +385,13 @@ class SAJ_Admin {
 		echo '<p>' . self::btn( 'title_all', 'Apply all new titles', '', true, 'Apply the new search title and description to every listed page that exists? Each one can be restored.' ) . '</p>';
 		echo '<table class="widefat striped" style="max-width:1250px"><thead><tr><th>Page</th><th>Current</th><th>New</th><th></th></tr></thead><tbody>';
 		foreach ( self::titles() as $slug => $t ) {
-			$page = get_page_by_path( $slug, OBJECT, 'page' );
+			$page = get_page_by_path( $slug, OBJECT, array( 'page', 'post' ) );
 			if ( ! $page ) { echo '<tr><td><code>/' . esc_html( $slug ) . '/</code></td><td colspan="3" style="color:#646970">This page was not found on the site, so it is skipped.</td></tr>'; continue; }
 			$cur = SAJ_SEO::get( $page->ID );
 			$done = (bool) get_post_meta( $page->ID, '_saj_title_prev', true );
 			echo '<tr><td><a href="' . esc_url( get_permalink( $page ) ) . '" target="_blank"><code>/' . esc_html( $slug ) . '/</code></a></td>';
 			echo '<td>' . ( $cur[0] || $cur[1] ? '<strong>' . esc_html( $cur[0] ) . '</strong><br><span style="color:#646970">' . esc_html( $cur[1] ) . '</span>' : '<span style="color:#646970">Not set</span>' ) . '</td>';
-			echo '<td><strong>' . esc_html( $t[0] ) . '</strong> <span style="color:#646970">(' . strlen( $t[0] ) . ' characters)</span><br><span style="color:#646970">' . esc_html( $t[1] ) . '</span></td><td>';
+			echo '<td><strong>' . esc_html( $t[0] ) . '</strong> <span style="color:#646970">(' . strlen( $t[0] ) . ' characters)</span><br><span style="color:#646970">' . esc_html( '' !== $t[1] ? $t[1] : 'Description stays as it is' ) . '</span></td><td>';
 			echo $done ? '<span style="color:#008a20">Applied</span><br>' . self::btn( 'title_restore', 'Restore old', $slug ) : self::btn( 'title_apply', 'Apply', $slug, true ); // phpcs:ignore
 			echo '</td></tr>';
 		}
