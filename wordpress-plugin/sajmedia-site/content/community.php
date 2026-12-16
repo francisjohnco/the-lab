@@ -77,6 +77,64 @@ ART
 		),
 	),
 
+	'605-drain-solutions' => array(
+		'name'     => '605 Drain Solutions',
+		'url'      => 'https://605drainsolutions.com/',
+		'domain'   => '605drainsolutions.com',
+		'kind'     => 'Drain cleaning and drain equipment rental',
+		'tagline'  => 'Flat price drain cleaning, or the same machines to rent and do it yourself.',
+		'blurb'    => 'A Sioux Falls drain company that will clear the clog for a flat price, or rent you the machine with a video that shows you how.',
+		'colors'   => array( 'bg' => '#0f2233', 'bg2' => '#1f4560', 'accent' => '#2f8fc4', 'soft' => '#a7cbe0' ),
+		'mark'     => 'drain',
+		'owned'    => false,
+		'mock'     => array(
+			'small' => 'Drain cleaning and rentals in Sioux Falls', 'line' => 'Clear the clog for a flat price,', 'em' => 'or rent the machine and do it yourself.',
+			'check_k' => 'Pick your way', 'check_b' => 'Done for you, or done yourself.', 'chips' => array( 'Single drain $140', 'Main line $190', 'Rent a machine' ),
+		),
+		'glance'   => array(
+			array( 'What it is', 'Drain cleaning and drain equipment rental in Sioux Falls' ),
+			array( 'Best for', 'A clogged sink, tub, toilet or main sewer line, done for you or done yourself' ),
+			array( 'Covers', 'Kitchen, bathroom, shower, laundry and floor drains, main sewer lines, commercial and rental properties' ),
+			array( 'Cost', '$140 flat for a single interior drain, $190 flat for a main line up to 100 feet, rentals priced on their site' ),
+			array( 'Where', 'Sioux Falls and nearby towns' ),
+		),
+		'seo_title' => 'Community Recommend, 605 Drain Solutions | SAJMedia',
+		'seo_desc'  => 'Why we recommend 605 Drain Solutions in Sioux Falls, flat price drain cleaning or rent the same machine with a how to video and clear it yourself.',
+		'keyword'   => '605 drain solutions',
+		'article'   => <<<'ART'
+<p class="cr-lede">A clogged drain never picks a good day. The kitchen sink stops on a Sunday, or the basement floor drain starts backing up the night before company comes. Most people in Sioux Falls have two choices at that point, and both feel like a gamble. Pay someone and hope the bill is fair, or rent a machine and hope you can figure it out. <a href="https://605drainsolutions.com/">605 Drain Solutions</a> takes the guessing out of both.</p>
+
+<h2>What 605 Drain Solutions is</h2>
+<p>605 Drain Solutions is a drain cleaning and drain equipment rental business in Sioux Falls, run by Jeff Mootz. Their crew will clear the drain for you at a flat price. Or you can rent the same kind of machine and clear it yourself.</p>
+
+<h2>What you will find there</h2>
+<p>On the done for you side, any single interior drain is $140 flat, and a main sewer line up to 100 feet is $190 flat. The price is set before they start, and you pay once the water is running again. They also clear drains for restaurants, businesses, commercial housing and property managers.</p>
+<p>On the do it yourself side, they rent drain snakes for sinks and tubs, a toilet auger, and a 100 foot machine for the main line with a hitch carrier and a ramp. Every rental comes with a step by step video for that exact machine. Their <a href="https://605drainsolutions.com/how-to-instructions/">how to page</a> has the videos in one place, so you can watch before you pick anything up.</p>
+
+<blockquote class="cr-pull">Have them clear it at a price set up front, or rent the machine and watch the video first.</blockquote>
+
+<h2>Why we like it</h2>
+<p>605 Drain Solutions is a top tier drain solution option in our community. We like highlighting excellent local services so our customers can find them when they need them. When a drain backs up, you can choose to have their crew clear it at a price set up front, or rent the machine and watch the video for it first.</p>
+
+<h2>Who it is for</h2>
+<p>Homeowners in Sioux Falls, Brandon, Harrisburg, Tea and the towns around them with a slow or backed up drain. Handy people who would rather do it themselves but have never run a drain machine. Landlords and property managers with more than one unit to keep running.</p>
+
+<h2>Full disclosure</h2>
+<p>605 Drain Solutions is a SAJMedia client. We help them with their website and Google profile. We are featuring them because we think Sioux Falls should know about them, and we would rather you hear about the relationship from us.</p>
+
+<h2>Take a look</h2>
+<p>If a drain is acting up, start at <a href="https://605drainsolutions.com/">605drainsolutions.com</a>. Watch the video for the machine you need, or call <a href="tel:+16052156356">(605) 215-6356</a> and have them clear it.</p>
+ART
+,
+		'faqs' => array(
+			array( 'What does 605 Drain Solutions do?', 'They clear clogged drains in Sioux Falls homes and businesses for a flat price, and they rent drain machines to people who want to clear the clog themselves.' ),
+			array( 'Is the price set before they start?', 'Yes. A single interior drain is $140 flat and a main sewer line up to 100 feet is $190 flat. They quote the job before the work starts, and you pay once the water is running.' ),
+			array( 'Do the rental machines come with instructions?', 'Every rental comes with a step by step video for that exact machine. Their how to page keeps all of the videos together, so you can watch the one you need before pickup.' ),
+			array( 'Which machine do I need for a toilet clog?', 'A toilet auger. It reaches the clog through the bowl without scratching the porcelain. If several drains in the house are backing up at once, the problem is more likely the main line.' ),
+			array( 'Is SAJMedia connected to 605 Drain Solutions?', 'Yes. 605 Drain Solutions is a SAJMedia client, and we help with their website and Google profile. We say so because you should know it when you read a recommendation.' ),
+		),
+	),
+
 	);
 }
 
@@ -85,6 +143,9 @@ ART
 function saj_cr_mark( $mark, $c ) {
 	if ( 'roof' === $mark ) {
 		return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="' . esc_attr( $c['accent'] ) . '"/><path d="M8 22 L20 11 L32 22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 20.5 V30 H27.5 V20.5" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';
+	}
+	if ( 'drain' === $mark ) {
+		return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="' . esc_attr( $c['accent'] ) . '"/><path d="M20 9 C20 9 12 18.5 12 23.5 A8 8 0 0 0 28 23.5 C28 18.5 20 9 20 9Z" fill="#fff"/></svg>';
 	}
 	return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="' . esc_attr( $c['accent'] ) . '"/><circle cx="20" cy="20" r="8" fill="#fff"/></svg>';
 }
@@ -134,9 +195,15 @@ function saj_build_community_feature( $key ) {
 	$h .= '<div class="cr-btns rv d3"><a class="cr-btn" href="' . esc_url( $b['url'] ) . '" target="_blank" rel="noopener">Visit ' . esc_html( $b['domain'] ) . ' ' . saj_icon( 'arrow' ) . '</a><a class="cr-btn cr-btn--line" href="#cr-story">Why we recommend it</a></div></div>';
 	$h .= '<div class="cr-browser rv d2" aria-hidden="true"><div class="cr-browser__bar"><i></i><i></i><i></i><span>' . esc_html( $b['domain'] ) . '</span></div><div class="cr-browser__body">';
 	$h .= '<div class="cr-site__nav"><span class="cr-site__logo">' . saj_cr_mark( $b['mark'], $c ) . '<b>' . esc_html( $b['name'] ) . '</b></span><span class="cr-site__links"><i></i><i></i><i></i></span><span class="cr-site__cta"></span></div>';
-	$h .= '<div class="cr-site__hero"><small>Sioux Falls roofing help for homeowners</small><b>Know what your roof needs <em>before anyone sells you one.</em></b></div>';
-	$h .= '<div class="cr-site__check"><small>Roof check</small><b>Two questions. Your next three steps.</b><div><span>Hail just hit</span><span>Water coming in</span><span>Quote in hand</span></div></div>';
-	$h .= '<svg class="cr-site__roofs" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 80 L40 46 L80 80 L140 30 L200 80 L250 52 L300 80 L350 40 L400 80Z" fill="rgba(255,255,255,.06)"/><path d="M190 80 V58 L240 26 L290 58 V80" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></svg>';
+	$m  = isset( $b['mock'] ) ? $b['mock'] : array(
+		'small' => 'Sioux Falls roofing help for homeowners', 'line' => 'Know what your roof needs', 'em' => 'before anyone sells you one.',
+		'check_k' => 'Roof check', 'check_b' => 'Two questions. Your next three steps.', 'chips' => array( 'Hail just hit', 'Water coming in', 'Quote in hand' ),
+	);
+	$h .= '<div class="cr-site__hero"><small>' . esc_html( $m['small'] ) . '</small><b>' . esc_html( $m['line'] ) . ' <em>' . esc_html( $m['em'] ) . '</em></b></div>';
+	$h .= '<div class="cr-site__check"><small>' . esc_html( $m['check_k'] ) . '</small><b>' . esc_html( $m['check_b'] ) . '</b><div>';
+	foreach ( $m['chips'] as $chip ) $h .= '<span>' . esc_html( $chip ) . '</span>';
+	$h .= '</div></div>';
+	if ( 'roof' === $b['mark'] ) $h .= '<svg class="cr-site__roofs" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 80 L40 46 L80 80 L140 30 L200 80 L250 52 L300 80 L350 40 L400 80Z" fill="rgba(255,255,255,.06)"/><path d="M190 80 V58 L240 26 L290 58 V80" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></svg>';
 	$h .= '</div></div></div><svg class="cr-hero__roofline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L120 40 L240 90 L380 20 L520 90 L640 52 L760 90 L920 26 L1080 90 L1200 48 L1320 90 L1440 60 L1440 90Z" fill="#fbf8f3"/></svg></section>';
 
 	$h .= '<section class="cr-body" id="cr-story"><div class="wrap cr-body__in"><article class="cr-article rv">' . $b['article'] . '</article>';

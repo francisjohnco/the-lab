@@ -37,3 +37,5 @@ Started 2026-12-10 from the-lab.
 - Google profile check: description, 20 services, 12 towns and 4 categories match the approved draft. Task done.
 - Community Recommends 605: Francis gave his reason (top tier drain option, we highlight excellent local services so customers find them). Kept SAJMedia hosting 605; the reverse task is dropped.
 - Sioux Falls Go listing fixes for 605 and SAJMedia merged and live after his OK.
+- sajmedia-site 2.5.3: Community Recommends feature for 605 Drain Solutions at /community-recommends-605-drain-solutions/ (Francis approved Dec 16). The feature header picture now comes from each feature (Sioux Falls Roofs unchanged), plus a water drop mark for 605. After install, tap "Install everything" once so the new page is created. The 2.5.2 zip is removed so only the current file exists.
+- Sioux Falls Go spotlight for 605 published Dec 16 (siouxfallsgo.com/guides/spotlight-605-drain-solutions/).

@@ -1,5 +1,5 @@
 ---
-status: "DRAFT, Francis gave his reason Dec 16, waiting for his OK on the full page"
+status: "APPROVED Dec 16, built into sajmedia-site 2.5.3"
 host: "sajmedia.co, /community-recommends-605-drain-solutions/ (new entry in content/community.php)"
 keyword: "605 drain solutions"
 seo_title: "Community Recommend, 605 Drain Solutions | SAJMedia"
