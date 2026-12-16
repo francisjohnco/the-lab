@@ -33,3 +33,7 @@ The free Revenue Recovery Plan replaces the strategy session wording: where reve
 ## SFBN Site 1.0.10 (Dec 16 2026)
 
 Reserved seats include a press release. How a reserved seat works is said the same way everywhere: held as long as nobody else in the industry asks; a business that asks can only claim it, never reserve it; the holder is told first and gets 7 days to decide. A second business trying to reserve a reserved seat is asked to claim instead, and TownScore emails the holder. Everything in 1.0.9.
+
+## SFBN Site 1.0.11 (Dec 16 2026)
+
+A business that claims a reserved seat sees that the holder gets 7 days, nothing is charged while they wait, and they will hear the outcome. Everything in 1.0.10.
