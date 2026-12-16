@@ -21,3 +21,7 @@ LAB Writer v1.0 replaces the Content Writer and Content Ranker. The skill ships 
 ## SFBN Site 1.0.7 (Dec 16 2026)
 
 Join page: SFBN Member price $79 a month, read from TownScore. Reserved seats can lock in $49.99 a month if claimed within 30 days (switch and numbers in the Office, SFBN News desk). Reserve, Claim and SAJMedia client side by side. New perk: sponsor a Sioux Falls Go article of your choice. Rank A Pro marked free. Seat board: Appliance repair added, Dentist opens into 8 practice areas. Member office untouched.
+
+## SFBN Site 1.0.8 (Dec 16 2026)
+
+Seat sign-ups go to TownScore signed with the SAJMedia Connect key (connect/seat), which sets the business up on its own: Rank A Pro with the Google review link matched from the place they picked, Premium for 30 days then the free app, a TownScore record, and a free map plus AI answers check for the Revenue Recovery Strategy prep. Falls back to the plain lead, then email. Join page lists 1 month of Rank A Pro Premium and the free strategy session; the thank-you screen links to the booking page. Homepage hero unchanged.
