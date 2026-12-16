@@ -46,8 +46,8 @@ The first step is free. The revenue leak check on sajmedia.co searches Google Ma
 
 That's fine. Two easy reads first:
 
-- [Which of your four revenue engines is leaking?](https://francisjohn.co/journal/which-revenue-engine-is-leaking-four-cylinders-diagnostic) walks through the four engines that decide your revenue, visibility, reputation, authority and retention, and how to tell which one is costing you jobs.
-- [Stop Marketing Blind]([LINK NEEDED]) shows how to see which dollar brings back a job before you spend the next one.
+- [The 4 Pillars of a Growing Sioux Falls Business](/guides/four-pillars-local-business-growth-sioux-falls/) walks through the four things that decide your revenue, visibility, authority, reputation and retention, and how each one gets you found, chosen, trusted and called again.
+- [Why Blind Marketing Costs Sioux Falls Businesses Twice](/guides/why-blind-marketing-costs-sioux-falls-businesses-twice/) explains how marketing that misses the real problem costs you once in spend and again in lost jobs, and how to find the real leak first.
 
 ## Full disclosure
 
