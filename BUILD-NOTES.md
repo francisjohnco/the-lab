@@ -60,3 +60,10 @@ Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore p
 - Search Console: TownScore roadmap still shows the property as https://sajmedia.co/ and the only sitemap send is Dec 13, so the sitemap is not yet in the www property. 3 of 30 pages indexed. Francis taps Send sitemap to Google, then the one week indexing check starts (task plan-8 marked working).
 - Facebook queue checked: 9 posts scheduled Dec 16 to Jan 7. Next week of Facebook posts to draft before Jan 7.
 - Google reviews checked through Windsor: no new reviews in December.
+
+## December 17, 2026, morning run
+- WordPress check: SAJMedia Site 2.5.4 is installed and active (sent Dec 16). The old 2.5.3 zip still sits in the WordPress tab as waiting; approving it would roll the site back to 2.5.3, so it should be left alone or dismissed.
+- Live pages read Dec 17: /thank-you/ and /login/ are still index, follow; /login/ still has the long title suffix; /pricing/ has one H1 but it is the template text "Write a short headline" with other placeholder text on the page; /about/ came back as an older stored copy with no H1. The 2.5.4 follow-up taps (Install everything, then Search titles, Apply all new titles) look not done yet.
+- /pricing/ needs real headline copy from Francis or a LAB Writer session; not filled in here.
+- Search Console: property still https://sajmedia.co/ and last sitemap send is still Dec 13. 3 of 30 pages indexed.
+- Google reviews: none new. Google posts live Dec 14, 15, 16; Dec 17 post not out yet at the time of the check.
