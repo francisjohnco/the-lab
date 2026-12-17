@@ -12,3 +12,7 @@
 - Google post on 605's profile announcing the feature, Learn more to the spotlight (Francis asked for it Dec 16).
 - SAJMedia Community Recommends feature for 605 built into sajmedia-site 2.5.3 (client/sajmedia), waiting for Francis to approve and install in the Office.
 - Later: a press release on the features, once the sajmedia.co page is live (Francis Dec 16).
+
+## December 17, 2026, morning run
+- Google reviews: none new since Nov 15.
+- Google post live Dec 17 reads only "How to unclog a kitchen sink drain" (34 characters), under the 100 character minimum for Google updates. Not made by this run. Left up; Francis to decide whether to replace it.
