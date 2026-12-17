@@ -80,3 +80,5 @@ Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore p
 - The two Google post landing buttons that fell back to /pricing/ now fall back to the Revenue Recovery Plan.
 - Plumber marketing FAQ, Francis's approved wording: "Our plans start at $299 a month. On a free growth call we will tell you which one fits your goals." (dropped "every plan is listed on our pricing page").
 - SFBN note: Francis installed sfbn-site 1.0.18, the newest. 1.0.17, 1.0.16, 1.0.13, 1.0.11 and 1.0.10 are still listed as waiting and should not be approved.
+- 2.5.6 installed by Francis Dec 17. Checked live: /pricing/ lands on the Revenue Recovery Plan, footer has no Pricing link.
+- Plan task 6 is finished except the privacy step: /privacy-policy/ and /privacy/ do not load and nothing links to a privacy page. Needs a real privacy policy from Francis (not written here, it is legal text).
