@@ -57,3 +57,8 @@ Ready for the Google Business Profile: one name everywhere (site title now Sioux
 ## SFBN Site 1.0.16 (Dec 17 2026)
 
 Two service pages matching the Google profile services: /business-referral-network/ and /local-business-promotion/. Each has one H1, its own title and meta, 5 FAQs, a Try it free box (reserve your seat), and describes other groups in general terms, never by name. Meetings: members decide later, no weekly requirement claimed. Linked from the footer (with About), not the top menu. Everything in 1.0.15.
+
+## SFBN Site 1.0.17 (Dec 17 2026)
+- Referrals between members. Any member page has a "Send a referral" card that opens a short form: customer name, phone or email, what they need, how soon. The receiving member gets an email with the customer and three buttons (I reached out, We won the job, Not a fit). The sender is told every step. Unanswered referrals get one reminder after 2 days. Customer details stay in WordPress; TownScore only logs who sent what to whom and the outcome.
+- Member back office: a Referrals card with received, won, work from referrals in dollars, and sent, with the status of each.
+- Resources: a /resources/ hub and a new article page for TownScore articles, kept apart from the press releases in the Newsroom. Header photo with credit, contents list, byline, read time, Article and breadcrumb schema, related guides. Newsroom no longer lists articles.
