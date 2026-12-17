@@ -76,3 +76,9 @@ Two service pages matching the Google profile services: /business-referral-netwo
 
 ## SFBN Site 1.0.20 (Dec 17 2026)
 - Three more on the seat board (16 tiles): Pet care (pet grooming, veterinarian, pet supplies and accessories), Photography and events (photography, videography, event planning, event venue) and Coffee shop as a single seat. Everything in 1.0.19.
+
+## SFBN Site 1.0.21 (Dec 17 2026)
+- Real Terms of Use (/terms-and-conditions/, was "ENTER YOUR SITE TERMS AND CONDITIONS HERE") and a new Privacy Policy (/privacy-policy/, did not exist), so Google's profile review finds both. Built on SAJMedia Marketing's Website Terms of Use, rewritten for this site: seats, reserve and claim rules, $79 monthly through Stripe, what the sign-up, contact, referral and Showcase forms collect, who it is shared with (SAJMedia, TownScore, Rank A Pro, Stripe, Google, Sioux Falls Go). Footer shows Privacy and Terms.
+- Francis to confirm: Amphibia LLC as the company behind SFBN; cancel any time by email with no refund for a partial month; a refund of the unused month if we end a membership that was not the member's fault; answering privacy requests within 30 days.
+- Phone menu trimmed to Seats, Members, Newsroom, Guides, Member sign in and Join the network. Contact and Community stay in the footer.
+- Member pages: also clears square grids drawn on a layer inside the top band or on the page behind it (1.0.20 added the triangles but the squares still showed).
