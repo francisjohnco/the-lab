@@ -88,3 +88,6 @@ Two service pages matching the Google profile services: /business-referral-netwo
 - Custom home builder added to the Construction group.
 - Terms and Privacy name SAJMedia Marketing only (Amphibia LLC removed, per Francis).
 - Price kept where people decide (the Claim choice, the comparison, the questions, the Start your membership page and the Terms). It is already off the homepage and the benefits box.
+
+## Articles saved Dec 17 2026
+- Business Networking Groups in Sioux Falls Compared (for Dec 29) and Best Value Business Network in Sioux Falls, Our Take (opinion, for Jan 5) saved to TownScore for Francis to approve. Copies in resources/drafts.
