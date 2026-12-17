@@ -82,3 +82,9 @@ Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore p
 - SFBN note: Francis installed sfbn-site 1.0.18, the newest. 1.0.17, 1.0.16, 1.0.13, 1.0.11 and 1.0.10 are still listed as waiting and should not be approved.
 - 2.5.6 installed by Francis Dec 17. Checked live: /pricing/ lands on the Revenue Recovery Plan, footer has no Pricing link.
 - Plan task 6 is finished except the privacy step: /privacy-policy/ and /privacy/ do not load and nothing links to a privacy page. Needs a real privacy policy from Francis (not written here, it is legal text).
+
+## December 17, 2026, sajmedia-site 2.5.7
+- Francis asked where his privacy and terms pages went. Found: /website-terms/ is still live (Website Terms of Use, last updated 2/12/2022, with a Privacy Policy & Security section). /privacy-policy/ does not load. Nothing in the plugin deleted or drafted either page.
+- Cause: the plugin footer (since 2.0) replaced the theme footer and only linked Privacy when WordPress Settings, Privacy has a page set (it does not), and never linked the terms page.
+- 2.5.7 footer legal line: Privacy (from Settings, Privacy, or a live /privacy-policy/ or /privacy/ page) and Website terms. With no separate privacy page it shows one link, "Terms and privacy", to /website-terms/.
+- Francis to check Pages for a draft or trashed Privacy Policy page; if found and published, the footer picks it up by itself.

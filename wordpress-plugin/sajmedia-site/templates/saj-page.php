@@ -72,7 +72,17 @@ while ( have_posts() ) {
 				<?php endif; ?>
 			</div>
 		</div>
-		<div class="legal"><span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> SAJMedia Marketing, Sioux Falls, SD</span><span><?php $saj_pp = get_privacy_policy_url(); if ( $saj_pp ) echo '<a href="' . esc_url( $saj_pp ) . '">Privacy</a>'; ?></span></div>
+		<div class="legal"><span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> SAJMedia Marketing, Sioux Falls, SD</span><span><?php
+			// 2.5.7: the legal links the old theme footer had. Privacy from Settings, Privacy (or a live privacy page),
+			// and the Website Terms page, which also holds the privacy section when there is no separate privacy page.
+			$saj_live = function ( $slugs ) { foreach ( $slugs as $sl ) { $pg = get_page_by_path( $sl ); if ( $pg && 'publish' === $pg->post_status ) return get_permalink( $pg ); } return ''; };
+			$saj_pp   = get_privacy_policy_url(); if ( ! $saj_pp ) $saj_pp = $saj_live( array( 'privacy-policy', 'privacy' ) );
+			$saj_tos  = $saj_live( array( 'website-terms', 'terms-of-use', 'terms', 'terms-of-service', 'terms-and-conditions' ) );
+			$saj_leg  = array();
+			if ( $saj_pp ) $saj_leg[] = '<a href="' . esc_url( $saj_pp ) . '">Privacy</a>';
+			if ( $saj_tos ) $saj_leg[] = '<a href="' . esc_url( $saj_tos ) . '">' . ( $saj_pp ? 'Website terms' : 'Terms and privacy' ) . '</a>';
+			echo implode( ' <span aria-hidden="true">&middot;</span> ', $saj_leg ); // phpcs:ignore
+		?></span></div>
 	</div>
 </footer>
 
