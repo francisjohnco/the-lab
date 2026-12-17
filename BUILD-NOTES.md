@@ -107,3 +107,4 @@ Two service pages matching the Google profile services: /business-referral-netwo
 - Sioux Falls only (Francis: no towns outside Sioux Falls). The homepage map drops Dell Rapids, Brandon, Hartford, Tea, Harrisburg, Lennox and Canton and shows Sioux Falls on the Big Sioux River.
 - Phone 605-799-7953 and hours Monday to Friday, 9 a.m. to 3 p.m., the same as the Google profile: on the Contact page, in the footer, and in the homepage LocalBusiness details (telephone and opening hours). Still no street address anywhere; it stays a service area business.
 - Google profile draft saved again with Sioux Falls as the only town and the description changed to match. Category page draft: the Brandon, Harrisburg and Tea question replaced with a Sioux Falls only one.
+- Francis confirmed the member rating bar is 4.8 or better, as the site already says. The 4.7 in the strategy brief is out of date.

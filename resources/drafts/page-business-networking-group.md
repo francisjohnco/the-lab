@@ -70,7 +70,7 @@ You hear about it first. You get 7 days to claim the seat as a paying member or 
 Yes. Seats are for business professionals in Sioux Falls, and the promotion runs on Sioux Falls Go, which covers the city. Holding the seat for your industry means you are the one member in that trade people in Sioux Falls are pointed to.
 
 **How do I find out if my industry's seat is open?**
-Use the seat check on the site. Type your trade and it shows whether the seat is open, reserved or claimed. If it is open, you can reserve it free in about a minute.
+Use the seat check on the site. Type your trade and it shows whether the seat is open, reserved or claimed. If it is open, you can reserve it free.
 
 **What happens to my member page if I leave the network?**
 Your old member page forwards to your news page in the SFBN Newsroom, and every press release about your business stays live. Your member office closes. If you come back, your page comes back with you.
@@ -83,6 +83,5 @@ Your old member page forwards to your news page in the SFBN Newsroom, and every 
 
 Quality Score: 86/100
 
-## Check before it goes live
-- "reserve it free in about a minute": confirm that matches the join form.
-- The rating bar: the brief says 4.7, the site says 4.8. This page does not mention it, but the two should match.
+## Settled with Francis, Dec 17 2026
+- Sioux Falls only. No time given for reserving a seat. The rating bar is 4.8 (the strategy brief's 4.7 is out of date).
