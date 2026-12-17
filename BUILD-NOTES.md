@@ -91,3 +91,9 @@ Two service pages matching the Google profile services: /business-referral-netwo
 
 ## Articles saved Dec 17 2026
 - Business Networking Groups in Sioux Falls Compared (for Dec 29) and Best Value Business Network in Sioux Falls, Our Take (opinion, for Jan 5) saved to TownScore for Francis to approve. Copies in resources/drafts.
+
+## Google profile draft saved Dec 17 2026
+- Saved to TownScore for Francis to approve: primary category Business networking company (no additional categories yet), five services matched to live pages (/join/, /business-referral-network/, /local-business-promotion/, /newsroom/, /members/), service area Sioux Falls, Brandon, Harrisburg, Tea, Hartford, Lennox, Dell Rapids, Canton, and a 684 character business description. No rule flags.
+- Address is hidden in the draft only until Francis gives the street address, phone, hours and who comes there. Once he does, the site (contact page, footer, homepage LocalBusiness details) and the draft get the same name, address and phone before anything goes to Google.
+- The website plan from the draft needs one new page, the category hub at /business-networking-company/. Its copy has to be written with LAB Writer and approved first.
+- Still open from earlier: research and brief approval, the TownScore tracker on the WordPress site, and three old plugin zips (1.0.16, 1.0.17, 1.0.19) still waiting in the Office that 1.0.22 already includes.
