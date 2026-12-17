@@ -82,3 +82,9 @@ Two service pages matching the Google profile services: /business-referral-netwo
 - Francis to confirm: Amphibia LLC as the company behind SFBN; cancel any time by email with no refund for a partial month; a refund of the unused month if we end a membership that was not the member's fault; answering privacy requests within 30 days.
 - Phone menu trimmed to Seats, Members, Newsroom, Guides, Member sign in and Join the network. Contact and Community stay in the footer.
 - Member pages: also clears square grids drawn on a layer inside the top band or on the page behind it (1.0.20 added the triangles but the squares still showed).
+
+## SFBN Site 1.0.22 (Dec 17 2026)
+- Member sign in comes off the phone menu; it stays in the footer. Phone menu: Seats, Members, Newsroom, Guides and Join the network.
+- Custom home builder added to the Construction group.
+- Terms and Privacy name SAJMedia Marketing only (Amphibia LLC removed, per Francis).
+- Price kept where people decide (the Claim choice, the comparison, the questions, the Start your membership page and the Terms). It is already off the homepage and the benefits box.
