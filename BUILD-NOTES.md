@@ -118,3 +118,6 @@ Two service pages matching the Google profile services: /business-referral-netwo
 ## SFBN Site 1.0.25 (Dec 17 2026)
 - The category page moves to /business-networking-group/. The homepage owns "business networking company" (its H1), so the hub's address uses the reworded search, matching its H1 Business Networking Group in Sioux Falls, SD. /business-networking-company/ forwards there with a 301 (it was never indexed). Sitemap updated. Includes 1.0.24, which can be discarded.
 - Google profile draft: hubPages sets the hub to /business-networking-group/, so the TownScore website plan matches. No words Google sees changed.
+
+## SFBN Site 1.0.26 (Dec 17 2026)
+- The category page is linked now: "Networking group" leads the top menu and the phone menu (/business-networking-group/), and the homepage has a "What we do" block under the SAJMedia band with the exact category name as its heading (Business networking company), a 62 word summary, an inline link and a button to the category page. Mockups sent to Francis before install. Includes 1.0.25 and 1.0.24.
