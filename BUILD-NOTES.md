@@ -97,3 +97,8 @@ Two service pages matching the Google profile services: /business-referral-netwo
 - Address is hidden in the draft only until Francis gives the street address, phone, hours and who comes there. Once he does, the site (contact page, footer, homepage LocalBusiness details) and the draft get the same name, address and phone before anything goes to Google.
 - The website plan from the draft needs one new page, the category hub at /business-networking-company/. Its copy has to be written with LAB Writer and approved first.
 - Still open from earlier: research and brief approval, the TownScore tracker on the WordPress site, and three old plugin zips (1.0.16, 1.0.17, 1.0.19) still waiting in the Office that 1.0.22 already includes.
+
+## Dec 17 2026, later
+- Francis confirmed SFBN stays a service area business on Google: the street address is on the Google profile for verification but hidden, and never goes on the site or in the schema. Hours on the Google profile are 9 to 3 (days to confirm).
+- Francis approved the strategy brief and the Google profile draft in chat. They still need his tap in the Office, since the tools here cannot approve.
+- Category page copy drafted for his OK: resources/drafts/page-business-networking-group.md (/business-networking-company/, H1 Business Networking Group in Sioux Falls, SD).
