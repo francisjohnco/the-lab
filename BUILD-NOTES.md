@@ -102,3 +102,8 @@ Two service pages matching the Google profile services: /business-referral-netwo
 - Francis confirmed SFBN stays a service area business on Google: the street address is on the Google profile for verification but hidden, and never goes on the site or in the schema. Hours on the Google profile are 9 to 3 (days to confirm).
 - Francis approved the strategy brief and the Google profile draft in chat. They still need his tap in the Office, since the tools here cannot approve.
 - Category page copy drafted for his OK: resources/drafts/page-business-networking-group.md (/business-networking-company/, H1 Business Networking Group in Sioux Falls, SD).
+
+## SFBN Site 1.0.23 (Dec 17 2026)
+- Sioux Falls only (Francis: no towns outside Sioux Falls). The homepage map drops Dell Rapids, Brandon, Hartford, Tea, Harrisburg, Lennox and Canton and shows Sioux Falls on the Big Sioux River.
+- Phone 605-799-7953 and hours Monday to Friday, 9 a.m. to 3 p.m., the same as the Google profile: on the Contact page, in the footer, and in the homepage LocalBusiness details (telephone and opening hours). Still no street address anywhere; it stays a service area business.
+- Google profile draft saved again with Sioux Falls as the only town and the description changed to match. Category page draft: the Brandon, Harrisburg and Tea question replaced with a Sioux Falls only one.

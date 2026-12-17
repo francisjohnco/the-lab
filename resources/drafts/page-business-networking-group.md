@@ -66,8 +66,8 @@ No. Each industry has one seat. Bigger fields are split into trades, so Home ser
 **What happens if another business wants my reserved seat?**
 You hear about it first. You get 7 days to claim the seat as a paying member or let it go, and nothing is charged while you decide. Once you claim it, the seat stays with you as long as you are a member.
 
-**Can a business in Brandon, Harrisburg or Tea join?**
-Yes. The network is for businesses across the Sioux Falls area, including Brandon, Harrisburg, Tea, Hartford, Lennox, Dell Rapids and Canton. Your seat covers your industry for the whole area, so a plumber in Tea and a plumber in Sioux Falls would be after the same seat.
+**Is the network only for Sioux Falls businesses?**
+Yes. Seats are for business professionals in Sioux Falls, and the promotion runs on Sioux Falls Go, which covers the city. Holding the seat for your industry means you are the one member in that trade people in Sioux Falls are pointed to.
 
 **How do I find out if my industry's seat is open?**
 Use the seat check on the site. Type your trade and it shows whether the seat is open, reserved or claimed. If it is open, you can reserve it free in about a minute.
@@ -84,6 +84,5 @@ Your old member page forwards to your news page in the SFBN Newsroom, and every 
 Quality Score: 86/100
 
 ## Check before it goes live
-- "a plumber in Tea and a plumber in Sioux Falls would be after the same seat": confirm seats cover the whole area, not one per town.
 - "reserve it free in about a minute": confirm that matches the join form.
 - The rating bar: the brief says 4.7, the site says 4.8. This page does not mention it, but the two should match.
