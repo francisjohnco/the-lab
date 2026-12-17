@@ -50,15 +50,27 @@ class SAJ_Cleanup {
 
 	private static $want_h1 = false;
 
+	/* 2.5.5: utility pages (thank-you, login, citegrid and the rest in SAJ_Redirects::hidden_slugs()).
+	   SureRank prints its own robots tag, so the wp_robots filter alone left them index, follow.
+	   On those pages every robots meta tag in the finished page is set to noindex, follow. */
+	private static $hide = false;
+
 	public static function buffer() {
 		if ( is_feed() || is_embed() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) return;
 		if ( ! is_singular() && ! is_home() ) return;
 		self::$want_h1 = is_page( self::h1_pages() );
+		self::$hide    = class_exists( 'SAJ_Redirects' ) && is_page( SAJ_Redirects::hidden_slugs() );
+		if ( self::$hide && ! headers_sent() ) header( 'X-Robots-Tag: noindex, follow', true );
 		ob_start( array( __CLASS__, 'one_h1' ) );
 	}
 
 	public static function one_h1( $html ) {
 		if ( false === stripos( $html, '<body' ) ) return $html;
+		if ( self::$hide ) {
+			$tag  = '<meta name="robots" content="noindex, follow" />';
+			$html = preg_replace( '#<meta\s+[^>]*name=["\']robots["\'][^>]*>#i', $tag, $html, -1, $n );
+			if ( ! $n ) $html = preg_replace( '#<head\b[^>]*>#i', '$0' . "\n" . $tag, $html, 1 );
+		}
 		$count = preg_match_all( '#<h1\b#i', $html );
 		if ( $count > 1 ) {
 			$n = 0;

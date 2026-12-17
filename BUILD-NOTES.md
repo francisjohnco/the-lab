@@ -67,3 +67,8 @@ Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore p
 - /pricing/ needs real headline copy from Francis or a LAB Writer session; not filled in here.
 - Search Console: property still https://sajmedia.co/ and last sitemap send is still Dec 13. 3 of 30 pages indexed.
 - Google reviews: none new. Google posts live Dec 14, 15, 16; Dec 17 post not out yet at the time of the check.
+
+## December 17, 2026, sajmedia-site 2.5.5
+- Francis ran Install everything and Apply all new titles for 2.5.4. Checked live: post titles are short (for example How Plumbers Win More Emergency Calls from Google), pricing now has one H1.
+- Found: thank-you, login and citegrid still said index, follow. SureRank prints its own robots tag, so the wp_robots filter in 2.5.4 never reached the page. 2.5.5 rewrites the robots tag to noindex, follow on every utility page in SAJ_Redirects::hidden_slugs() and sends an X-Robots-Tag header. Tested on sample pages.
+- Still open: the pricing page H1 is the Kadence template text "Write a short headline" (the 2.5.4 H1 fix promoted the first heading, which is placeholder). The page needs real headline and plan copy from Francis; nothing is filled in here.
