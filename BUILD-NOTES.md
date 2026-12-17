@@ -114,3 +114,7 @@ Two service pages matching the Google profile services: /business-referral-netwo
 - Community Champion profile replaces "premium page" and "premium listing" wording for Sioux Falls Go everywhere (homepage, join page, homepage meta), to match the Google description Francis wrote.
 - The plugin's own pages (/business-networking-company/, /business-referral-network/, /local-business-promotion/, /resources/) are added to the WordPress page sitemap. They were missing, which is why TownScore did not count the referral and promotion pages as live.
 - Canonical link on every page WordPress leaves without one, and og:image (logo, or the page's photo) plus og:type, og:site_name and og:description on every page.
+
+## SFBN Site 1.0.25 (Dec 17 2026)
+- The category page moves to /business-networking-group/. The homepage owns "business networking company" (its H1), so the hub's address uses the reworded search, matching its H1 Business Networking Group in Sioux Falls, SD. /business-networking-company/ forwards there with a 301 (it was never indexed). Sitemap updated. Includes 1.0.24, which can be discarded.
+- Google profile draft: hubPages sets the hub to /business-networking-group/, so the TownScore website plan matches. No words Google sees changed.

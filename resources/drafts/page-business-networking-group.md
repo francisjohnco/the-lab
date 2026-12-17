@@ -1,8 +1,8 @@
 # Category page: Business Networking Group in Sioux Falls, SD
 
-**Address:** /business-networking-company/
+**Address:** /business-networking-group/
 **Keyword:** business networking group sioux falls
-**Status:** Approved by Francis Dec 17 2026. Live in SFBN Site 1.0.24.
+**Status:** Approved by Francis Dec 17 2026. Live in SFBN Site 1.0.25.
 
 ---
 
