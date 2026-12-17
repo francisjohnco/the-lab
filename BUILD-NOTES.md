@@ -73,3 +73,6 @@ Two service pages matching the Google profile services: /business-referral-netwo
 - Top menu: Seats, Members, Newsroom, Guides (the /resources/ hub) and the Check your seat button. Community and Member sign in moved to the phone menu and the footer.
 - Join page leads with Reserve: "Test drive it free", the form says Reserve your seat, and on phones the form comes before the benefits list. The benefits box no longer shows a price; the $79 price stays on the Claim choice and in the questions.
 - Member pages: the floating triangles from the other pages replace ProNetwork's static squares at the top. ProNetwork draws that part, so the script finds the tiled background around the member's name and swaps it; check the look after install.
+
+## SFBN Site 1.0.20 (Dec 17 2026)
+- Three more on the seat board (16 tiles): Pet care (pet grooming, veterinarian, pet supplies and accessories), Photography and events (photography, videography, event planning, event venue) and Coffee shop as a single seat. Everything in 1.0.19.
