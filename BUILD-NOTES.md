@@ -49,3 +49,7 @@ After paying through the Stripe checkout links ($79, or $49.99 lock-in), members
 ## SFBN Site 1.0.14 (Dec 16 2026)
 
 New Start your membership page at /start-membership/ (noindex): seat from ?seat=, lock-in rate from ?rate=lock, everything included, and a button to the Stripe checkout. The join thank-you screen links to it for claims and offers the lock-in to reserved seats. Everything in 1.0.13.
+
+## SFBN Site 1.0.15 (Dec 16 2026)
+
+Ready for the Google Business Profile: one name everywhere (site title now Sioux Falls Business Network, not SF Professional Network), a real Contact page (email siouxfallsbusinessnetwork@gmail.com, Sioux Falls SD, a note form that goes to TownScore leads) and a real About page (Francis, his member photo, what the network does), replacing the theme template text. LocalBusiness business details on the homepage only, with the email and Sioux Falls as the area served. No phone or hours yet: Francis has not set them. Everything in 1.0.14.
