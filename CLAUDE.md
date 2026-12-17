@@ -43,6 +43,18 @@ Read this before touching anything. These rules come from DoubleStack LAB (SETUP
 - Zero JavaScript files. No em dashes or en dashes in the copy.
 - The TownScore tracker is on every page of a client site (`townscore.trackerKey`).
 
+## The same steps on WordPress plugin sites (learned on SFBN, Dec 17 2026)
+
+Every project runs the order above. These are the parts the Astro build checks for itself but a WordPress site does not, so check them by hand every time:
+- The primary category's hub page gets the reworded search as its address and H1 (SFBN: /business-networking-group/, "Business Networking Group in Sioux Falls, SD"), never the homepage's words. Set it in the Google profile draft with hubPages; TownScore flags a hub that reuses the homepage's words.
+- The hub is linked: first in the main menu, and a block on the homepage headed with the exact Google category name, a 50 to 75 word summary, an inline link and a button to the hub.
+- Pages a plugin draws itself (no WordPress page behind them) go into the WordPress sitemap, or Google and TownScore never see them. Canonical and og:image on every page, plugin pages included.
+- Service area business: the street address stays hidden on Google and never goes on the site or in the schema. Phone and hours match the Google profile exactly on the Contact page, the footer and the homepage LocalBusiness details.
+- Before Francis installs anything new he can see (a page, a section, an Office screen), send phone and desktop mockups made from the real code and styles.
+- One plugin version waits at a time: each new zip includes the one before, and the note says which older ones to discard.
+- Heat map searches: the main search is the primary category plus the city; the 4 extra come from the approved draft's service searches (the Office fills them in). Skip ones nobody types into Google Maps, like press releases.
+- Search Console: Francis can connect it himself as a partner with any Google account that is an Owner or Full user on the property (Set up, Google sign in tile). Then pick the property, Read the site again, Send sitemap.
+
 ## Rules the build cannot check
 
 - Claude never writes the copy in the build step. Copy comes from `resources/copy.md` word for word. If a field is missing, ask; never fill it in. New copy is written in a separate LAB Writer session and approved before it goes into copy.md.
