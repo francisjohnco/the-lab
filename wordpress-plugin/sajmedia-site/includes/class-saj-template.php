@@ -227,7 +227,8 @@ class SAJ_Template {
 
 	/* Footer is grouped by result, the menu by Google Business Profile category. */
 	public static function footer_cols() {
-		$pick = function ( $list ) { $o = array(); foreach ( $list as $l ) if ( saj_link_ok( $l[1] ) ) $o[] = $l; return $o; };
+		$moved = class_exists( 'SAJ_Redirects' ) ? SAJ_Redirects::map() : array();
+		$pick = function ( $list ) use ( $moved ) { $o = array(); foreach ( $list as $l ) { if ( isset( $moved[ trim( (string) wp_parse_url( (string) $l[1], PHP_URL_PATH ), '/' ) ] ) ) continue; if ( saj_link_ok( $l[1] ) ) $o[] = $l; } return $o; };
 		return array(
 			'Services'  => $pick( array( array( 'Home service marketing', saj_opt( 'hub_url' ) ), array( 'Internet marketing service', '/internet-marketing-service/' ), array( 'Website designer', '/website-designer/' ), array( 'Marketing consultant', '/marketing-consultant/' ) ) ),
 			'Start here' => $pick( array( array( 'Free revenue leak check', saj_opt( 'rra_url' ) ), array( 'Revenue Recovery Plan', saj_opt( 'book_url' ) ), array( 'Free review app', '/free-review-app/' ), array( 'Pricing', saj_opt( 'pricing_url' ) ) ) ),

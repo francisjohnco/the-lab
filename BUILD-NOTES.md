@@ -73,3 +73,10 @@ Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore p
 - Found: thank-you, login and citegrid still said index, follow. SureRank prints its own robots tag, so the wp_robots filter in 2.5.4 never reached the page. 2.5.5 rewrites the robots tag to noindex, follow on every utility page in SAJ_Redirects::hidden_slugs() and sends an X-Robots-Tag header. Tested on sample pages.
 - Still open: the pricing page H1 is the Kadence template text "Write a short headline" (the 2.5.4 H1 fix promoted the first heading, which is placeholder). The page needs real headline and plan copy from Francis; nothing is filled in here.
 - 2.5.5 installed by Francis Dec 17 and cache cleared. Checked live: /thank-you/, /login/ and /citegrid/ now read noindex, follow. The 2.5.3 zip is still listed as waiting in TownScore and should not be approved.
+
+## December 17, 2026, sajmedia-site 2.5.6
+- Francis took the pricing page down (it had template placeholder copy and he does not want pricing live right now). /pricing/ now 301 redirects to /marketing-consultant/revenue-recovery-plan/, his pick. The page goes to draft on the next WordPress admin visit (old content kept, can be published again from Pages), which also drops it from the sitemap.
+- Footer "Pricing" link is skipped: the footer no longer lists any page that is in the redirect map.
+- The two Google post landing buttons that fell back to /pricing/ now fall back to the Revenue Recovery Plan.
+- Plumber marketing FAQ, Francis's approved wording: "Our plans start at $299 a month. On a free growth call we will tell you which one fits your goals." (dropped "every plan is listed on our pricing page").
+- SFBN note: Francis installed sfbn-site 1.0.18, the newest. 1.0.17, 1.0.16, 1.0.13, 1.0.11 and 1.0.10 are still listed as waiting and should not be approved.

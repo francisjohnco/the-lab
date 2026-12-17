@@ -69,7 +69,7 @@ return array(
 	'faq' => array(
 		array( 'Can you help me rank for "plumber near me"?', '"Near me" results come mostly from the map pack, which is driven by your Google Business Profile, your distance from the searcher, your reviews and your website. We work on every part you can control. Nobody can guarantee a position, and you should be wary of anyone who does.' ),
 		array( 'Should I list emergency service on my profile?', 'Only if you actually answer the phone after hours. Listing hours you do not keep leads to missed calls and bad reviews. If you do offer it, we make sure it is clear on your profile and website.' ),
-		array( 'What does plumber marketing cost?', 'Our plans start at $299 a month, and every plan is listed on our pricing page. On a free growth call we will tell you which one fits your goals.' ),
+		array( 'What does plumber marketing cost?', 'Our plans start at $299 a month. On a free growth call we will tell you which one fits your goals.' ),
 	),
 ),
 

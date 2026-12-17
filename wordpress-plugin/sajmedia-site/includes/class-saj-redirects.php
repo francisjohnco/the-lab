@@ -31,6 +31,9 @@ class SAJ_Redirects {
 			'local-authority-marketing-system'                  => '/website-designer/',
 			// 2.5.4: the old 17 question FAQ page, retired under the keyword map approved December 14, 2026
 			'sioux-falls-digital-marketing-local-seo-faqs'      => '/internet-marketing-service/',
+			// 2.5.6: Francis took the pricing page down Dec 17, 2026 (placeholder copy, not wanted live).
+			// The page goes to draft on the next admin visit and can be published again from Pages.
+			'pricing'                                           => '/marketing-consultant/revenue-recovery-plan/',
 		);
 		// pages Francis points somewhere from the settings screen (old pages with no new home)
 		foreach ( (array) get_option( 'saj_extra_redirects', array() ) as $o => $n ) $map[ trim( preg_replace( '#[^a-z0-9/_-]#', '', strtolower( (string) $o ) ), '/' ) ] = '/' . trim( (string) $n, '/' ) . ( trim( (string) $n, '/' ) ? '/' : '' );

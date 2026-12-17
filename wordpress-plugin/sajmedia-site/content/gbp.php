@@ -56,7 +56,7 @@ return array(
 	'type' => 'service', 'image' => 'gbp-07-websites.jpg',
 	'title' => 'Websites Built to Get Calls',
 	'text'  => 'Most contractor websites look fine and still do not get calls. We build Sioux Falls home service websites around what homeowners need on a phone, a clear service list, real project photos, fast pages and a tap to call button on every screen.',
-	'button' => 'See website options', 'url' => '/website-designer/', 'fallback' => '/pricing/',
+	'button' => 'See website options', 'url' => '/website-designer/', 'fallback' => '/marketing-consultant/revenue-recovery-plan/',
 ),
 
 'gbp-plumber-emergency' => array(
@@ -70,7 +70,7 @@ return array(
 	'type' => 'offer', 'offer' => 'growth', 'image' => 'gbp-09-growth-strategy.jpg',
 	'title' => 'Free Growth Strategy Call',
 	'text'  => 'Not sure what your business needs next, more calls, more reviews or a better website? Book a free 20 minute growth strategy call. We look at where you show up today and the fastest path to more booked jobs.',
-	'button' => 'Get my Revenue Recovery Plan', 'url' => '/call/', 'fallback' => '/pricing/',
+	'button' => 'Get my Revenue Recovery Plan', 'url' => '/call/', 'fallback' => '/marketing-consultant/revenue-recovery-plan/',
 ),
 
 'gbp-citations' => array(
