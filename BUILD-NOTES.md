@@ -53,3 +53,7 @@ New Start your membership page at /start-membership/ (noindex): seat from ?seat=
 ## SFBN Site 1.0.15 (Dec 16 2026)
 
 Ready for the Google Business Profile: one name everywhere (site title now Sioux Falls Business Network, not SF Professional Network), a real Contact page (email siouxfallsbusinessnetwork@gmail.com, Sioux Falls SD, a note form that goes to TownScore leads) and a real About page (Francis, his member photo, what the network does), replacing the theme template text. LocalBusiness business details on the homepage only, with the email and Sioux Falls as the area served. No phone or hours yet: Francis has not set them. Everything in 1.0.14.
+
+## SFBN Site 1.0.16 (Dec 17 2026)
+
+Two service pages matching the Google profile services: /business-referral-network/ and /local-business-promotion/. Each has one H1, its own title and meta, 5 FAQs, a Try it free box (reserve your seat), and describes other groups in general terms, never by name. Meetings: members decide later, no weekly requirement claimed. Linked from the footer (with About), not the top menu. Everything in 1.0.15.
