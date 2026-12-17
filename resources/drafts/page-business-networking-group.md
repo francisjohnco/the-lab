@@ -2,13 +2,15 @@
 
 **Address:** /business-networking-company/
 **Keyword:** business networking group sioux falls
-**Status:** Draft for Francis's OK. Not on the site yet.
+**Status:** Approved by Francis Dec 17 2026. Live in SFBN Site 1.0.24.
 
 ---
 
 ## Hero
 
 **H1:** Business Networking Group in Sioux Falls, SD
+
+**Big line:** One seat for your trade. Promotion across Sioux Falls.
 
 You can spend a year of breakfasts trading business cards, or you can hold the one seat for your trade and have the network promote you across Sioux Falls.
 
@@ -30,7 +32,7 @@ Here each industry gets one seat. Members send each other customers, and we prom
 
 Comparing groups usually means a price list, a tier chart and extra fees that show up after you join. It is hard to tell what you are actually paying for.
 
-One membership covers everything here. You get a premium Sioux Falls Go page, a member page, your news in the SFBN Newsroom and introductions to the other members. There are no tiers, and the seat for your industry is yours while you are a member.
+One membership covers everything here. You get a Community Champion profile on Sioux Falls Go, a member page, your news in the SFBN Newsroom and introductions to the other members. There are no tiers, and the seat for your industry is yours while you are a member.
 
 ## Business referral network
 
@@ -42,7 +44,7 @@ With one business per industry, every member knows exactly who to send for your 
 
 Being known by the people at a meeting does not help when a customer across town is searching for your trade tonight.
 
-Members get a premium Sioux Falls Go page with top placement in their category, a badge for the window and website, spotlight campaigns and a feature in a Sioux Falls Go article or guide. The promotion runs whether or not you made it to a meeting that week.
+Members get a Community Champion profile and a Spotlight article on Sioux Falls Go, a Sioux Falls Go article they sponsor, and a badge for the window and website. The promotion runs whether or not you made it to a meeting that week.
 
 ## Business press releases
 

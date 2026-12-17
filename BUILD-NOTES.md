@@ -108,3 +108,9 @@ Two service pages matching the Google profile services: /business-referral-netwo
 - Phone 605-799-7953 and hours Monday to Friday, 9 a.m. to 3 p.m., the same as the Google profile: on the Contact page, in the footer, and in the homepage LocalBusiness details (telephone and opening hours). Still no street address anywhere; it stays a service area business.
 - Google profile draft saved again with Sioux Falls as the only town and the description changed to match. Category page draft: the Brandon, Harrisburg and Tea question replaced with a Sioux Falls only one.
 - Francis confirmed the member rating bar is 4.8 or better, as the site already says. The 4.7 in the strategy brief is out of date.
+
+## SFBN Site 1.0.24 (Dec 17 2026)
+- New category page at /business-networking-company/ (H1 Business Networking Group in Sioux Falls, SD), the hub for the Business networking company category, copy from resources/drafts/page-business-networking-group.md as Francis approved it. Links only down to its five service pages and the join page. 5 FAQs, none repeated elsewhere.
+- Community Champion profile replaces "premium page" and "premium listing" wording for Sioux Falls Go everywhere (homepage, join page, homepage meta), to match the Google description Francis wrote.
+- The plugin's own pages (/business-networking-company/, /business-referral-network/, /local-business-promotion/, /resources/) are added to the WordPress page sitemap. They were missing, which is why TownScore did not count the referral and promotion pages as live.
+- Canonical link on every page WordPress leaves without one, and og:image (logo, or the page's photo) plus og:type, og:site_name and og:description on every page.
