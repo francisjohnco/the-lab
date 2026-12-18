@@ -131,3 +131,9 @@ Two service pages matching the Google profile services: /business-referral-netwo
 
 ## SFBN Site 1.0.28 (Dec 18 2026)
 - SFBN icon as the favicon: the copper and white network triangle on navy (favicon.ico 16/32/48, 32 PNG, 192 and 512 icons) and the full SFBN icon as the phone home screen icon. Replaces the WordPress Site Icon everywhere, including /favicon.ico. Includes 1.0.27.
+
+## SFBN Site 1.0.29 (Dec 18 2026)
+- Guides are now by the Sioux Falls Business Network: the byline shows the SFBN icon and name, and the Article schema author is the Organization. Francis asked to leave the author on guides already live, so anything dated before Dec 19 2026 (the two live guides) keeps Francis John.
+- Every guide links to the other guides: the first time a guide mentions a topic another live guide covers (BNI, referral groups, networking events, member page, Google rating and so on), that phrase links to it. Up to 4 links, one per guide, never in headings, existing links or Sources. Scheduled guides pick up their links the day they go live, and live guides link to them from then on. The phrase list is ARTICLE_PHRASES in sfbn-site.php; a new guide also links by its TownScore keyword.
+- Every guide has a call to action before its questions: "Put your business in front of Sioux Falls", Reserve my seat free and See which seats are open. It applies to the guides already live too, with no change to their text in WordPress.
+- AI search ready: all checks pass for the guide pages (indexable, snippet allowed, one H1, links and call to action in the page HTML, no special AI markup).
