@@ -128,3 +128,6 @@ Two service pages matching the Google profile services: /business-referral-netwo
 
 ## Google posts (Dec 17 2026)
 - Francis asked for a Google post for every page and every article, daily through Jan 3, then every other day. 21 graphics (1200x900, SFBN colors and fonts) are hosted at https://mytownscore.com/m/sfbn/. First post (the category page) went out Dec 17. The scheduled task "SFBN daily Google post" posts the rest at 10:17 am Chicago time and writes article posts from the live article on the day.
+
+## SFBN Site 1.0.28 (Dec 18 2026)
+- SFBN icon as the favicon: the copper and white network triangle on navy (favicon.ico 16/32/48, 32 PNG, 192 and 512 icons) and the full SFBN icon as the phone home screen icon. Replaces the WordPress Site Icon everywhere, including /favicon.ico. Includes 1.0.27.
