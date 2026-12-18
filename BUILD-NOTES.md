@@ -122,3 +122,6 @@ Two service pages matching the Google profile services: /business-referral-netwo
 ## SFBN Site 1.0.26 (Dec 17 2026)
 - The category page is linked now: "Networking group" leads the top menu and the phone menu (/business-networking-group/), and the homepage has a "What we do" block under the SAJMedia band with the exact category name as its heading (Business networking company), a 62 word summary, an inline link and a button to the category page. Mockups sent to Francis before install. Includes 1.0.25 and 1.0.24.
 - Francis approved the homepage What we do text and the 1.0.26 mockups on Dec 17 2026.
+
+## SFBN Site 1.0.27 (Dec 17 2026)
+- Google Search Console ownership tag (HTML tag method, property https://siouxfallsbusinessnetwork.com/ under sajmediaco@gmail.com) on every page. Never remove it. Includes 1.0.26.
