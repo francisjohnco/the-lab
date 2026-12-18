@@ -52,7 +52,7 @@ Every project runs the order above. These are the parts the Astro build checks f
 - Service area business: the street address stays hidden on Google and never goes on the site or in the schema. Phone and hours match the Google profile exactly on the Contact page, the footer and the homepage LocalBusiness details.
 - Before Francis installs anything new he can see (a page, a section, an Office screen), send phone and desktop mockups made from the real code and styles.
 - One plugin version waits at a time: each new zip includes the one before, and the note says which older ones to discard.
-- Heat map searches: the main search is the primary category plus the city; the 4 extra come from the approved draft's service searches (the Office fills them in). Skip ones nobody types into Google Maps, like press releases.
+- Heat map searches: the main search is the primary category plus the city. Every extra search is its own paid scan of 169 spots, so keep extras to the 1 or 2 service searches that matter most (the Office fills in 2 and asks before scanning). Skip ones nobody types into Google Maps, like press releases.
 - Search Console: Francis can connect it himself as a partner with any Google account that is an Owner or Full user on the property (Set up, Google sign in tile). Then pick the property, Read the site again, Send sitemap.
 
 ## Rules the build cannot check
