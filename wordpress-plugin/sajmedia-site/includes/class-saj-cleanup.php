@@ -86,6 +86,22 @@ class SAJ_Cleanup {
 				$html = substr_replace( $html, $new, $m[0][1], strlen( $m[0][0] ) );
 			}
 		}
-		return $html;
+		return self::body_dashes( $html );
+	}
+
+	/* 2.5.8: text that never passes through the_content (calculator blocks, theme parts, widgets) still had
+	   dashes, for example on /revenue-calculator/. The visible text of the whole body is cleaned the same way.
+	   Tags, attributes, scripts and styles are left alone. If anything goes wrong the page is sent unchanged. */
+	public static function body_dashes( $html ) {
+		$b = stripos( $html, '<body' );
+		$e = strripos( $html, '</body>' );
+		if ( false === $b || false === $e || $e <= $b ) return $html;
+		$body = substr( $html, $b, $e - $b );
+		if ( false === strpos( $body, "\u{2014}" ) && false === strpos( $body, "\u{2013}" )
+			&& false === stripos( $body, '&#8212;' ) && false === stripos( $body, '&#8211;' )
+			&& false === stripos( $body, '&mdash;' ) && false === stripos( $body, '&ndash;' ) ) return $html;
+		$clean = self::html( $body );
+		if ( ! is_string( $clean ) || '' === $clean ) return $html;
+		return substr( $html, 0, $b ) . $clean . substr( $html, $e );
 	}
 }

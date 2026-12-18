@@ -88,3 +88,11 @@ Plan task "Fix H1s, long titles, dashes and utility pages", from the TownScore p
 - Cause: the plugin footer (since 2.0) replaced the theme footer and only linked Privacy when WordPress Settings, Privacy has a page set (it does not), and never linked the terms page.
 - 2.5.7 footer legal line: Privacy (from Settings, Privacy, or a live /privacy-policy/ or /privacy/ page) and Website terms. With no separate privacy page it shows one link, "Terms and privacy", to /website-terms/.
 - Francis to check Pages for a draft or trashed Privacy Policy page; if found and published, the footer picks it up by itself.
+
+## December 18, 2026, morning run, sajmedia-site 2.5.8
+- TownScore's Dec 17 site read (after 2.5.7) shows no H1 or title length notes left. Login, change, registration, citegrid and thank-you no longer show in the page list. 2.5.7 confirmed installed and active.
+- One flag left from plan task 6: /revenue-calculator/ still has an em or en dash. That text never passes through the_content (calculator block or theme part), so the 2.5.4 clean-up missed it.
+- 2.5.8 cleans the visible text of the whole page body the same way (word, word and 3 to 5). Tags, attributes, scripts and styles are left alone; if anything fails the page goes out unchanged. Tested locally with PHP. Nothing visible changes except dashes, so no mockup needed.
+- Other duplicate title notes in the read come from the 13 old posts that now redirect (TownScore reads the page they land on). Not real duplicates.
+- The 2.5.3 zip is still listed as waiting in TownScore. Do not approve it; it would roll the site back.
+- Downtown article: TownScore lists it as draft for Dec 19, not scheduled. Francis to confirm in WordPress Posts that it shows Scheduled for Dec 19.
