@@ -125,3 +125,6 @@ Two service pages matching the Google profile services: /business-referral-netwo
 
 ## SFBN Site 1.0.27 (Dec 17 2026)
 - Google Search Console ownership tag (HTML tag method, property https://siouxfallsbusinessnetwork.com/ under sajmediaco@gmail.com) on every page. Never remove it. Includes 1.0.26.
+
+## Google posts (Dec 17 2026)
+- Francis asked for a Google post for every page and every article, daily through Jan 3, then every other day. 21 graphics (1200x900, SFBN colors and fonts) are hosted at https://mytownscore.com/m/sfbn/. First post (the category page) went out Dec 17. The scheduled task "SFBN daily Google post" posts the rest at 10:17 am Chicago time and writes article posts from the live article on the day.
